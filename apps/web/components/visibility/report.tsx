@@ -20,30 +20,31 @@ function AnswerText({
   citations?: Citation[];
 }) {
   const characters = [...text];
+  const fragments: { text: string; citation: Citation }[] = [];
   let cursor = 0;
-  const fragments = [...citations]
-    .sort((a, b) => a.end - b.end)
-    .flatMap((citation, index) => {
-      if (
-        !citation.url.startsWith('https://') ||
-        citation.end < cursor ||
-        citation.end > characters.length
-      )
-        return [];
-      const phrase = characters.slice(cursor, citation.end).join('');
-      cursor = citation.end;
-      return (
+  for (const citation of [...citations].sort((a, b) => a.end - b.end)) {
+    if (
+      !citation.url.startsWith('https://') ||
+      citation.end < cursor ||
+      citation.end > characters.length
+    )
+      continue;
+    fragments.push({
+      text: characters.slice(cursor, citation.end).join(''),
+      citation,
+    });
+    cursor = citation.end;
+  }
+  return (
+    <p>
+      {fragments.map(({ text, citation }, index) => (
         <Fragment key={index}>
-          {phrase}{' '}
+          {text}{' '}
           <a href={citation.url} target="_blank" rel="noreferrer">
             {citation.title || citation.url}
           </a>
         </Fragment>
-      );
-    });
-  return (
-    <p>
-      {fragments}
+      ))}
       {characters.slice(cursor).join('')}
     </p>
   );
