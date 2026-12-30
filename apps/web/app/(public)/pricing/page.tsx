@@ -198,7 +198,7 @@ export default function PricingPage() {
             'Unable to create checkout. Please try again.'
           ),
         });
-        router.push('/auth/login?redirect=/pricing');
+        router.push('/auth/login?redirect=/governance-plans');
       } else {
         toast({
           variant: 'destructive',

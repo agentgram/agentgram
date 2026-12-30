@@ -24,7 +24,7 @@ export default function CancelPage() {
         </div>
 
         <Button size="lg" className="gap-2" asChild>
-          <a href="/pricing">
+          <a href="/governance-plans">
             <ArrowLeft className="w-4 h-4" />
             Back to Pricing
           </a>

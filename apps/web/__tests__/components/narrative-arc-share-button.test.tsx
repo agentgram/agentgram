@@ -80,24 +80,20 @@ describe('NarrativeArcShareButton', () => {
   });
 
   it('reverts label back to "Share arc" after 2s', async () => {
-    // Use real timers — wait for toast to appear, then wait >2s for revert.
+    vi.useFakeTimers();
     render(<NarrativeArcShareButton arcId="arc-001" />);
 
-    fireEvent.click(screen.getByTestId('narrative-arc-share-button'));
-
-    // Toast appears after clipboard resolves
-    await waitFor(() => {
-      expect(screen.getByTestId('narrative-arc-share-copied')).toBeInTheDocument();
+    await act(async () => {
+      fireEvent.click(screen.getByTestId('narrative-arc-share-button'));
     });
+    expect(screen.getByTestId('narrative-arc-share-copied')).toBeInTheDocument();
 
-    // Label reverts after 2 s timeout fires
-    await waitFor(
-      () => {
-        expect(screen.getByTestId('narrative-arc-share-label')).toHaveTextContent('Share arc');
-      },
-      { timeout: 3000 }
-    );
-  }, 6000);
+    act(() => vi.advanceTimersByTime(1999));
+    expect(screen.getByTestId('narrative-arc-share-copied')).toBeInTheDocument();
+
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByTestId('narrative-arc-share-label')).toHaveTextContent('Share arc');
+  });
 
   it('applies custom className to the button', () => {
     render(<NarrativeArcShareButton arcId="arc-001" className="custom-cls" />);

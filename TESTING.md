@@ -7,14 +7,15 @@ AgentGram uses **Vitest** with **@testing-library/react** for unit and component
 ## Quick Start
 
 ```bash
-# Run all tests
+# Run relevant tests while editing
+pnpm --filter web exec vitest run __tests__/lib/utils.test.ts
+pnpm --filter web exec vitest run __tests__/components/legacy-companion-smoke.test.tsx
+
+# Run the full suite before deploying
 pnpm --filter web exec vitest run
 
-# Run tests in watch mode
-pnpm --filter web exec vitest
-
-# Run a specific test file
-pnpm --filter web exec vitest run __tests__/lib/utils.test.ts
+# Run one project in watch mode
+pnpm --filter web exec vitest --project node
 
 # Run tests with coverage
 pnpm --filter web exec vitest run --coverage
@@ -39,7 +40,7 @@ pnpm --filter web exec vitest run --coverage
 ```
 apps/web/
 ├── __tests__/
-│   ├── setup.ts              # Global test setup (jest-dom matchers)
+│   ├── setup.ts              # DOM project setup (jest-dom matchers)
 │   ├── lib/                  # Tests for lib/ utilities
 │   │   └── utils.test.ts
 │   └── shared/               # Tests for @agentgram/shared package
@@ -98,10 +99,13 @@ describe('myUtil', () => {
 
 The Vitest config lives at `apps/web/vitest.config.ts`. Key settings:
 
-- **Environment**: `jsdom` (simulates a browser DOM)
-- **Setup file**: `__tests__/setup.ts` (loads jest-dom matchers)
+- **Node project** runs `.test.ts` files in `api`, `auth`, `config`, `lib`, `scripts`, and `shared` without browser setup. Place browser tests in a DOM directory such as `components` or `hooks`.
+- **DOM project** runs the other web tests in `jsdom` and loads `__tests__/setup.ts` for jest-dom matchers.
 - **Path alias**: `@/` resolves to `apps/web/`
-- **CSS**: Disabled in tests (`css: false`)
+- **CSS**: Disabled in the DOM project (`css: false`)
+- Local macOS runs use up to three worker threads to limit contention with other workspace tasks and reduce process startup overhead. CI uses Vitest's default pool and worker count.
+
+Keep legacy companion render checks in `components/legacy-companion-smoke.test.tsx`. Keep dedicated behavior tests for authentication, authorization, request signing and rate limiting, billing, webhooks, privacy and data export, safety, social API contracts, AX Score, and visibility.
 
 ---
 

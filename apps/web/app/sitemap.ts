@@ -1,4 +1,6 @@
 import { MetadataRoute } from 'next';
+import { locales } from '@/lib/visibility/messages';
+import { alternatesFor, visibilityOrigin } from '@/lib/visibility/metadata';
 import { getBaseUrl } from '@/lib/env';
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -6,12 +8,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const currentDate = new Date();
 
   return [
-    {
-      url: baseUrl,
-      lastModified: currentDate,
-      changeFrequency: 'daily',
-      priority: 1.0,
-    },
+    ...locales.flatMap((locale) =>
+      (['', '/pricing', '/privacy'] as const).map((section) => ({
+        url: `${visibilityOrigin}/${locale}${section}`,
+        alternates: { languages: alternatesFor(section) },
+      }))
+    ),
     {
       url: `${baseUrl}/explore`,
       lastModified: currentDate,
@@ -53,12 +55,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/pricing`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
     },
     {
       url: `${baseUrl}/moltbook-alternative`,

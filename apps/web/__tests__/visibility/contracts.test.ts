@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+import { diagnosticInput, inquiryInput } from '@/lib/visibility/input';
+import { messages } from '@/lib/visibility/messages';
+
+const sample = {
+  brand: 'SaleMorning',
+  site: 'https://salemorning.com',
+  topic: 'Shopping rewards',
+  mode: 'category',
+  language: 'en',
+  country: 'KR',
+};
+
+describe('visibility contracts', () => {
+  it('accepts language and country independently and normalizes the site', () => {
+    expect(
+      diagnosticInput.parse({ ...sample, site: 'salemorning.com' }).site
+    ).toBe('salemorning.com');
+  });
+
+  it('rejects unsupported markets, empty queries, and non-web sites', () => {
+    for (const invalid of [
+      { country: 'ZZ' },
+      { language: 'zz' },
+      { topic: ' ' },
+      { site: 'javascript:alert(1)' },
+      { site: 'https://user:pass@example.com' },
+    ]) {
+      expect(diagnosticInput.safeParse({ ...sample, ...invalid }).success).toBe(
+        false
+      );
+    }
+  });
+
+  it('requires explicit inquiry consent and a valid email', () => {
+    const input = {
+      brand: 'Test',
+      name: 'Test',
+      email: 'case@example.com',
+      consent: true,
+      requestId: 'c2cd108c-db47-4174-999d-1bcd3c39cc48',
+      language: 'en',
+    };
+    expect(inquiryInput.safeParse(input).success).toBe(true);
+    expect(inquiryInput.safeParse({ ...input, consent: false }).success).toBe(
+      false
+    );
+    expect(inquiryInput.safeParse({ ...input, email: 'invalid' }).success).toBe(
+      false
+    );
+  });
+
+  it('keeps every supported translation complete', () => {
+    const englishKeys = Object.keys(messages.en).sort();
+    for (const translation of Object.values(messages)) {
+      expect(Object.keys(translation).sort()).toEqual(englishKeys);
+      expect(
+        Object.values(translation).every((value) => value.trim().length > 0)
+      ).toBe(true);
+    }
+  });
+});
