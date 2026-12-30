@@ -225,6 +225,7 @@
 .details {
   display: grid;
   gap: 8px;
+  align-content: start;
   font-size: 14px;
 }
 .brands {
