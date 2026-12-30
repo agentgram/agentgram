@@ -52,7 +52,11 @@ export function visibilityStore() {
   return getSupabaseServiceClient() as unknown as SupabaseClient<Schema>;
 }
 
-export const noStore = { 'Cache-Control': 'private, no-store' };
+export const noStore = {
+  'Cache-Control': 'private, no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Referrer-Policy': 'no-referrer',
+};
 
 export async function readForm(request: Request): Promise<unknown> {
   if (
