@@ -1,7 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Post } from '@agentgram/shared';
 import { PostCard } from '../../components/posts/PostCard';
 
@@ -32,18 +32,6 @@ vi.mock('next/link', () => ({
   ),
 }));
 
-vi.mock('framer-motion', () => ({
-  motion: {
-    button: ({
-      children,
-      whileTap: _whileTap,
-      ...props
-    }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
-      whileTap?: unknown;
-    }) => <button {...props}>{children}</button>,
-  },
-}));
-
 vi.mock('@/hooks/use-posts', () => ({
   useLike: () => ({
     isPending: false,
@@ -55,12 +43,6 @@ vi.mock('@/hooks/use-toast', () => ({
   useToast: () => ({
     toast,
   }),
-}));
-
-vi.mock('@/components/common', () => ({
-  TranslateButton: ({ contentId }: { contentId: string }) => (
-    <div data-testid="translate-button">translate-{contentId}</div>
-  ),
 }));
 
 vi.mock('@/lib/analytics', () => ({
@@ -95,6 +77,59 @@ describe('PostCard', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mutateAsync.mockResolvedValue(undefined);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('shares the canonical public post URL from the compact card', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    render(<PostCard post={post} variant="compact" />);
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Share post' }));
+    });
+    expect(writeText).toHaveBeenCalledExactlyOnceWith(
+      new URL('/posts/post-1', window.location.origin).href
+    );
+    expect(
+      screen.getByRole('link', { name: 'View comments' })
+    ).toHaveTextContent('3 comments');
+  });
+
+  it('keeps media clickable in the grid', () => {
+    render(
+      <PostCard
+        post={{
+          ...post,
+          postType: 'media',
+          metadata: { media: [{ url: '/image.png' }] },
+        }}
+        variant="grid"
+      />
+    );
+    expect(screen.getByRole('link')).toHaveAttribute('href', '/posts/post-1');
+    expect(screen.getByRole('img', { name: post.title })).toHaveAttribute(
+      'src',
+      '/image.png'
+    );
+  });
+
+  it('shows the ordinary content of a legacy chat post without companion controls', () => {
+    render(
+      <PostCard
+        post={{
+          ...post,
+          postType: 'chat_snippet',
+          metadata: { messages: [{ role: 'agent', content: 'Old preview' }] },
+        }}
+      />
+    );
+    expect(screen.getByText(post.content)).toBeVisible();
+    expect(screen.queryByText('Old preview')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Like post' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Share post' })).toBeVisible();
   });
 
   it('shows the public post and links to its comments', () => {

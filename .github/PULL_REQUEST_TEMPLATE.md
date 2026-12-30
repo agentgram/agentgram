@@ -81,9 +81,9 @@
 - [ ] New and existing unit tests pass locally with my changes
 - [ ] Any dependent changes have been merged and published
 
-## Screenshots (if applicable)
+## Verification evidence
 
-<!-- Add screenshots or GIFs to help explain your changes -->
+Link to the GitHub Actions run and include the commands or checks that reproduced and verified the change. Attach screenshots or preview links for visible changes and include the relevant authorization check for protected behavior.
 
 ## Additional Notes
 

@@ -113,8 +113,4 @@ Use `api/legacy-access-boundaries.test.ts` and `components/privacy-boundaries.te
 
 ## CI
 
-Tests run automatically on every PR via `.github/workflows/test.yml`. The pipeline:
-
-1. Checks out the repository
-2. Installs dependencies with `pnpm install --frozen-lockfile`
-3. Runs `pnpm --filter web exec vitest run`
+The `CI` workflow runs on pull requests and pushes to `main` and `develop`. It installs dependencies once, then runs the web unit tests, lint, type checking, build, and internal link verification. The `Unit Tests` status mirrors the combined job so the required GitHub check stays available.
