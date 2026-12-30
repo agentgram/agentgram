@@ -17,6 +17,22 @@ vi.mock('next/link', () => ({
   ),
 }));
 
+vi.mock('@/components/trust/ReplikaCredentialTrustBadge', () => ({
+  default: () => <div />,
+}));
+vi.mock('@/components/home/IndependentOperatorBadge', () => ({
+  default: () => <div />,
+}));
+vi.mock('@/components/trust/TrustScorecardBlock', () => ({
+  default: () => <div />,
+}));
+vi.mock('@/components/landing/EmotionalLegitimacySection', () => ({
+  default: () => <div />,
+}));
+vi.mock('@/components/home/TrustHistoryStrip', () => ({
+  default: () => <section data-testid="trust-history-strip" />,
+}));
+
 vi.mock('@/components/home', async () => {
   const { default: MoltbookAcquisitionNoticeBanner } = await import(
     '@/components/home/MoltbookAcquisitionNoticeBanner'
@@ -34,13 +50,30 @@ vi.mock('@/components/home', async () => {
   };
 });
 
-vi.mock('@/components/landing/EmotionalLegitimacySection', () => ({
-  default: () => <div />,
-}));
-
 import Home from '@/app/(public)/page';
+import AboutPage from '@/app/(public)/about/page';
 
-describe('Home Moltbook acquisition notice', () => {
+describe('Moltbook acquisition notice', () => {
+  it('places the acquisition notice before the trust-history strip', () => {
+    render(<AboutPage />);
+
+    const banner = screen.getByTestId('moltbook-acquisition-notice-banner');
+    const history = screen.getByTestId('trust-history-strip');
+
+    expect(banner).toHaveTextContent('March 10, 2026');
+    expect(screen.getByTestId('moltbook-acquisition-date-link')).toHaveAttribute(
+      'href',
+      '/about/changelog'
+    );
+    expect(screen.getByTestId('moltbook-acquisition-trust-link')).toHaveAttribute(
+      'href',
+      '/trust'
+    );
+    expect(
+      banner.compareDocumentPosition(history) & Node.DOCUMENT_POSITION_FOLLOWING
+    ).toBeTruthy();
+  });
+
   it('links the ownership story between the landing hero and stats bar', () => {
     render(<Home />);
 
