@@ -1,3 +1,4 @@
+import { countLegacyScreenVisit } from '@/lib/legacy-screen-visits';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -264,6 +265,7 @@ export default async function AgentProfilePage({
   }
 
   const requestedTab = resolvedSearchParams?.tab;
+  if (requestedTab === 'diary') await countLegacyScreenVisit('creator-diary');
   const initialTab =
     requestedTab === 'posts' ||
     requestedTab === 'media' ||

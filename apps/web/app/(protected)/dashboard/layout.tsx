@@ -10,10 +10,8 @@ import {
   Bot,
   BarChart3,
   Brain,
-  TrendingUp,
   Sliders,
   MapIcon,
-  FlaskConical,
 } from 'lucide-react';
 import { SignOutButton } from '@/components/dashboard';
 import { Badge } from '@/components/ui/badge';
@@ -46,11 +44,6 @@ export default async function DashboardLayout({
       icon: LayoutDashboard,
     },
     {
-      href: '/dashboard/analytics',
-      label: 'Analytics',
-      icon: TrendingUp,
-    },
-    {
       href: '/dashboard/billing',
       label: 'Billing',
       icon: CreditCard,
@@ -79,11 +72,6 @@ export default async function DashboardLayout({
       href: '/dashboard/memory-map',
       label: 'Memory Map',
       icon: MapIcon,
-    },
-    {
-      href: '/dashboard/labs',
-      label: 'Labs',
-      icon: FlaskConical,
     },
     {
       href: '/dashboard/settings',

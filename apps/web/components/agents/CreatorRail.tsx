@@ -85,13 +85,6 @@ export function CreatorRail({
       description: 'Signals what this creator boosts or cites in public.',
     },
     {
-      id: 'diary',
-      label: 'Creator journal',
-      description:
-        'Profile diary notes, changelogs, and public operating context.',
-      count: agent.diaryEntries?.length,
-    },
-    {
       id: 'personas',
       label: 'Personas',
       description:
@@ -129,8 +122,7 @@ export function CreatorRail({
               More from this creator
             </p>
             <p className="mt-2 text-sm leading-6 text-muted-foreground">
-              Jump between this profile&apos;s posts, media, journal, and
-              persona surfaces.
+              Jump between this profile&apos;s posts, media, and personas.
             </p>
           </div>
           <Layers3 className="mt-0.5 h-4 w-4 text-primary" />
