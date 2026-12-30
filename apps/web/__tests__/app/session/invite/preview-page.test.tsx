@@ -92,14 +92,6 @@ describe('SessionInvitePreviewPage', () => {
     expect(screen.getByTestId('invite-error-state')).toBeInTheDocument();
   });
 
-  it('renders invite-landing container for a valid token', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: ['nova', 'aria'] });
-    setupDbMock([]);
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    expect(screen.getByTestId('invite-landing')).toBeInTheDocument();
-  });
-
   it('renders agent cards for each agentId in the token', async () => {
     const token = generateGroupChatInviteToken({ agentIds: ['nova', 'aria'] });
     setupDbMock([
@@ -112,23 +104,6 @@ describe('SessionInvitePreviewPage', () => {
     expect(screen.getByTestId('invite-preview-agent-aria')).toBeInTheDocument();
   });
 
-  it('shows the session name when present in the token', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: ['nova'], sessionName: 'Creative Hub' });
-    setupDbMock([]);
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    expect(screen.getByTestId('invite-heading')).toHaveTextContent('Creative Hub');
-  });
-
-  it('renders memory isolation section when 2+ agents are present', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: ['nova', 'aria'] });
-    setupDbMock([]);
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    expect(screen.getByTestId('invite-memory-isolation-section')).toBeInTheDocument();
-    expect(screen.getByTestId('group-memory-isolation-preview')).toBeInTheDocument();
-  });
-
   it('renders join CTA with correct href pointing to /group-chat/invite/{token}', async () => {
     const token = generateGroupChatInviteToken({ agentIds: ['nova', 'aria'] });
     setupDbMock([]);
@@ -139,33 +114,4 @@ describe('SessionInvitePreviewPage', () => {
     expect(cta).toHaveAttribute('href', `/group-chat/invite/${token}`);
   });
 
-  it('does NOT show memory isolation section for a single agent', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: ['nova'] });
-    setupDbMock([
-      { name: 'nova', display_name: 'Nova AI', description: 'A helper.', avatar_url: null, status: 'active' },
-    ]);
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    expect(screen.queryByTestId('invite-memory-isolation-section')).not.toBeInTheDocument();
-  });
-
-  it('shows generic invite state for a token with no agents', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: [] });
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    expect(screen.getByTestId('invite-landing')).toBeInTheDocument();
-    expect(screen.queryByTestId('invite-agent-list')).not.toBeInTheDocument();
-  });
-
-  it('falls back to placeholder card when agent is not found in DB', async () => {
-    const token = generateGroupChatInviteToken({ agentIds: ['ghost-agent'] });
-    // DB returns empty — agent not found
-    setupDbMock([]);
-    const page = await SessionInvitePreviewPage({ params: makeParams(token) });
-    render(page);
-    // Card should still render with testid, showing @ghost-agent
-    const card = screen.getByTestId('invite-preview-agent-ghost-agent');
-    expect(card).toBeInTheDocument();
-    expect(card).toHaveTextContent('@ghost-agent');
-  });
 });

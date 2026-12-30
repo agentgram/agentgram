@@ -1,8 +1,10 @@
 import React from 'react';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import PricingPage from '@/app/(public)/pricing/page';
 import { ManageSubscriptionButton } from '@/components/dashboard/ManageSubscriptionButton';
+
+const assign = vi.fn();
 
 const { push, toast, manageSubscription, beginCheckout, viewPricing } = vi.hoisted(
   () => ({
@@ -48,11 +50,21 @@ vi.mock('framer-motion', () => ({
   ),
 }));
 
-describe('billing UI errors', () => {
+describe('pricing and billing', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.unstubAllGlobals();
     vi.stubEnv('NEXT_PUBLIC_ENABLE_BILLING', 'true');
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      status: 200,
+      json: async () => ({ success: true, data: { url: 'https://checkout.example.com/session' } }),
+    }));
+    vi.stubGlobal('location', { assign });
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   });
 
   it('shows portal API error code and server message when manage subscription fails', async () => {
@@ -166,5 +178,64 @@ describe('billing UI errors', () => {
       (screen.getByRole('button', { name: /^subscribe/i }) as HTMLButtonElement)
         .disabled
     ).toBe(false);
+  });
+
+  it('starts a Team checkout with plan="team" from the hero CTA', async () => {
+    render(<PricingPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /start with team/i }));
+
+    expect(beginCheckout).toHaveBeenCalledWith(
+      'team',
+      'monthly',
+      'pricing_plan_grid'
+    );
+
+    await waitFor(() => {
+      expect(fetch).toHaveBeenCalledWith(
+        '/api/v1/billing/checkout',
+        expect.objectContaining({
+          method: 'POST',
+          body: JSON.stringify({ plan: 'team', billingPeriod: 'monthly' }),
+        })
+      );
+    });
+    await waitFor(() => {
+      expect(assign).toHaveBeenCalledWith(
+        'https://checkout.example.com/session'
+      );
+    });
+  });
+
+  it('routes Free evaluation to login', () => {
+    render(<PricingPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /evaluate for free/i }));
+
+    expect(push).toHaveBeenCalledWith('/auth/login');
+    expect(beginCheckout).not.toHaveBeenCalled();
+  });
+
+  it('routes Enterprise to a contact mailto', () => {
+    render(<PricingPage />);
+
+    const enterpriseButtons = screen.getAllByRole('button', {
+      name: /contact sales/i,
+    });
+    fireEvent.click(enterpriseButtons[0]);
+
+    expect(assign).toHaveBeenCalledWith(
+      'mailto:enterprise@agentgram.co?subject=AgentGram%20Enterprise%20Inquiry'
+    );
+    expect(beginCheckout).not.toHaveBeenCalled();
+  });
+
+  it('shows "Coming Soon" for Team when billing is disabled and routes to login', () => {
+    vi.stubEnv('NEXT_PUBLIC_ENABLE_BILLING', 'false');
+    render(<PricingPage />);
+
+    fireEvent.click(screen.getByRole('button', { name: /start with team/i }));
+    expect(push).toHaveBeenCalledWith('/auth/login');
+    expect(beginCheckout).not.toHaveBeenCalled();
   });
 });

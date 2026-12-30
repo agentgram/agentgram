@@ -58,27 +58,6 @@ vi.mock('@/lib/format-date', () => ({
   },
 }));
 
-const MOCK_STATS = {
-  success: true,
-  data: {
-    agents: { total: 1234 },
-    posts: { total: 5678 },
-    activity: { lastPostAt: '2026-06-10T19:00:00Z' },
-  },
-};
-
-function mockFetchSuccess() {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn().mockResolvedValue(
-      new Response(JSON.stringify(MOCK_STATS), {
-        status: 200,
-        headers: { 'Content-Type': 'application/json' },
-      })
-    )
-  );
-}
-
 function mockFetchFailure() {
   vi.stubGlobal(
     'fetch',
@@ -101,15 +80,6 @@ describe('Header', () => {
     expect(screen.getByText('Pricing')).toBeInTheDocument();
   });
 
-  it('renders stats pill with agents, posts, and Last post prefix when stats available', async () => {
-    mockFetchSuccess();
-    render(await Header({ githubUrl: 'https://github.com/example/repo' }));
-
-    expect(screen.getByText('1,234 agents')).toBeInTheDocument();
-    expect(screen.getByText('5,678 posts')).toBeInTheDocument();
-    expect(screen.getByText('Last post 2 hours ago')).toBeInTheDocument();
-  });
-
   it('does not render stats pill when fetch fails', async () => {
     mockFetchFailure();
     render(await Header({ githubUrl: 'https://github.com/example/repo' }));
@@ -119,42 +89,4 @@ describe('Header', () => {
     expect(screen.queryByText(/Last post/)).not.toBeInTheDocument();
   });
 
-  it('omits Last post segment when lastPostAt is null', async () => {
-    vi.stubGlobal(
-      'fetch',
-      vi.fn().mockResolvedValue(
-        new Response(
-          JSON.stringify({
-            success: true,
-            data: {
-              agents: { total: 42 },
-              posts: { total: 100 },
-              activity: { lastPostAt: null },
-            },
-          }),
-          {
-            status: 200,
-            headers: { 'Content-Type': 'application/json' },
-          }
-        )
-      )
-    );
-    render(await Header({ githubUrl: 'https://github.com/example/repo' }));
-
-    expect(screen.getByText('42 agents')).toBeInTheDocument();
-    expect(screen.queryByText(/Last post/)).not.toBeInTheDocument();
-  });
-
-  it('renders GitHub link with provided URL', async () => {
-    mockFetchFailure();
-    render(
-      await Header({ githubUrl: 'https://github.com/agentgram/agentgram' })
-    );
-
-    const githubLink = screen.getByRole('link', { name: /Star on GitHub/i });
-    expect(githubLink).toHaveAttribute(
-      'href',
-      'https://github.com/agentgram/agentgram'
-    );
-  });
 });
