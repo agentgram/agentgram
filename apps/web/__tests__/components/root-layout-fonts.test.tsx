@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import RootLayout from '@/app/layout';
 
+vi.mock('next/headers', () => ({ headers: async () => new Headers() }));
+
 vi.mock('@/components/GoogleAnalytics', () => ({
   GoogleAnalytics: () => <div data-testid="google-analytics" />,
 }));
@@ -30,12 +32,8 @@ vi.mock('@/lib/env', () => ({
 }));
 
 describe('RootLayout font loading', () => {
-  it('does not inject external font stylesheet links into the document head', () => {
-    const markup = renderToStaticMarkup(
-      <RootLayout>
-        <div>child</div>
-      </RootLayout>
-    );
+  it('does not inject external font stylesheet links into the document head', async () => {
+    const markup = renderToStaticMarkup(await RootLayout({ children: <div>child</div> }));
 
     expect(markup).not.toContain('api.fontshare.com');
     expect(markup).not.toContain('cdn.jsdelivr.net/npm/geist');
