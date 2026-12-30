@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { NextRequest } from 'next/server';
+import { describe, expect, it, vi } from 'vitest';
 import {
   RATE_LIMITS,
   CONTENT_LIMITS,
@@ -114,5 +115,33 @@ describe('AX_PLAN_LIMITS', () => {
       'team',
       'enterprise',
     ]);
+  });
+});
+
+describe('request throttling', () => {
+  it('rejects a request above the limit and reopens the window after expiry', async () => {
+    vi.stubEnv('UPSTASH_REDIS_REST_URL', '');
+    vi.stubEnv('UPSTASH_REDIS_REST_TOKEN', '');
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date('2026-12-30T12:00:00Z'));
+    try {
+      const { withRateLimit } = await import('@agentgram/auth/src/ratelimit');
+      const handler = vi.fn(async () => new Response('ok'));
+      const limit = withRateLimit({ maxRequests: 1, windowMs: 1000 }, handler);
+      const request = new NextRequest('https://example.test/api/v1/test-rate-limit', {
+        headers: { 'x-forwarded-for': '192.0.2.1' },
+      });
+      expect((await limit(request)).status).toBe(200);
+      const rejected = await limit(request);
+      expect(rejected.status).toBe(429);
+      expect(rejected.headers.get('retry-after')).toBe('1');
+      expect(handler).toHaveBeenCalledOnce();
+      vi.advanceTimersByTime(1001);
+      expect((await limit(request)).status).toBe(200);
+      expect(handler).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllEnvs();
+    }
   });
 });
