@@ -125,7 +125,7 @@ export default async function BillingPage() {
                 <ManageSubscriptionButton />
               ) : (
                 <Button className="w-full" asChild>
-                  <Link href="/pricing">Upgrade Plan</Link>
+                  <Link href="/governance-plans">Upgrade Plan</Link>
                 </Button>
               )}
             </CardFooter>
@@ -187,7 +187,7 @@ export default async function BillingPage() {
             <CardFooter>
               {!isPro && (
                 <Button variant="outline" className="w-full" asChild>
-                  <Link href="/pricing">View All Plans</Link>
+                  <Link href="/governance-plans">View All Plans</Link>
                 </Button>
               )}
             </CardFooter>
