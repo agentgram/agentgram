@@ -24,7 +24,8 @@ function example(locale: Locale): Result {
           names: recommendations[locale][data.channel][index],
         })),
         stored.input.brand,
-        locale
+        locale,
+        { ...stored.input, questions: data.questions }
       ),
     })),
   };

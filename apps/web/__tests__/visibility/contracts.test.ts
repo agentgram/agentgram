@@ -98,3 +98,20 @@ describe('measured example', () => {
     }
   });
 });
+
+it('validates optional aliases, extra hosts and excluded path boundaries', () => {
+  const input = diagnosticInput.parse({
+    ...sample,
+    aliases: 'Fern, 푸른솔',
+    extraSites: 'www.docs.fern.example',
+    excludedPaths: 'https://docs.fern.example/guest/',
+  });
+  expect(input.aliases).toEqual(['Fern', '푸른솔']);
+  expect(input.extraSites).toEqual(['docs.fern.example']);
+  expect(input.excludedPaths).toEqual(['docs.fern.example/guest']);
+  expect(diagnosticInput.parse(input)).toEqual(input);
+  expect(
+    diagnosticInput.safeParse({ ...sample, aliases: Array(11).fill('Fern') })
+      .success
+  ).toBe(false);
+});

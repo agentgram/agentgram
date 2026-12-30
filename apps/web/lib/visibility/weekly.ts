@@ -11,7 +11,12 @@ export type WeeklySample = {
   recommended: boolean;
   ownCited: boolean;
   grounded: boolean;
-  competitors: { name: string; mentioned: boolean; recommended: boolean }[];
+  competitors: {
+    prompted?: boolean;
+    name: string;
+    mentioned: boolean;
+    recommended: boolean;
+  }[];
   citations: Citation[];
 };
 export type WeeklyMeasurement = {
@@ -40,6 +45,7 @@ export type WeeklyChannel = {
   questions: (ComparedMetrics & { question: number })[];
   models: (ComparedMetrics & { model: string })[];
   competitors: {
+    prompted?: boolean;
     name: string;
     mentions: Compared;
     recommendations: Compared;
@@ -209,6 +215,11 @@ export function compareWeeks(
             ...metrics((row) => row.model === model),
           })),
         competitors: names.map((name) => ({
+          ...(now.some((row) =>
+            row.competitors.some((item) => item.name === name && item.prompted)
+          )
+            ? { prompted: true }
+            : {}),
           name,
           mentions: rival(name, 'mentioned'),
           recommendations: rival(name, 'recommended'),

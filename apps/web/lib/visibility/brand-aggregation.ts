@@ -1,5 +1,6 @@
 import type { Locale } from './messages';
 
+type Rival = { name: string; aliases?: string[] };
 const brandAliases = [
   { keys: ['샵백', '샵백코리아', 'ShopBack'], ko: '샵백', en: 'ShopBack' },
   {
@@ -61,12 +62,26 @@ function brandLabel(raw: string) {
   );
 }
 
-function identity(raw: string, locale: Locale) {
-  const name = brandLabel(raw);
+function identity(raw: string, locale: Locale, rivals: Rival[] = []) {
+  const rawName = brandLabel(raw);
+  const registered = rivals.find((rival) =>
+    [rival.name, ...(rival.aliases ?? [])].some(
+      (form) => fold(form) === fold(rawName)
+    )
+  );
+  if (registered)
+    return {
+      key: fold(registered.name),
+      label: registered.name,
+      forms: [registered.name, ...(registered.aliases ?? [])],
+    };
+
+  // ERP is a category. Keep editions, versions and product names separate.
+  const name = rawName.replace(/(?<=[가-힣])\s*ERP$/iu, '');
   const key = keyOf(name);
   const match = aliases.get(key);
   return {
-    key: match ? keyOf(match.en) : key,
+    key: match ? fold(match.en) : key ? fold(name) : '',
     label: match ? (locale === 'ko' ? match.ko : match.en) : name,
     forms: match ? match.keys : [name],
   };
@@ -109,16 +124,35 @@ function appears(form: string, text: string) {
 export function countNamedBrands(
   answers: readonly NamedAnswer[],
   subject: string,
-  locale: Locale
+  locale: Locale,
+  options: {
+    aliases?: string[];
+    questions?: string[];
+    competitors?: Rival[];
+  } = {}
 ) {
-  const subjectKey = identity(subject, locale).key;
+  const subjects = new Set(
+    [subject, ...(options.aliases ?? [])].map(
+      (name) => identity(name, locale).key
+    )
+  );
   const candidates = new Map<string, { name: string; forms: Set<string> }>();
-  for (const { names } of answers) {
+  // Registered competitors can appear in prose even if the recommendation list skips them.
+  const suggested = [
+    ...answers.map(({ names }) => names),
+    options.competitors?.map(({ name }) => name),
+  ];
+  for (const names of suggested) {
     if (!Array.isArray(names)) continue;
     for (const item of names) {
       if (typeof item !== 'string') continue;
-      const { key, label, forms } = identity(item, locale);
-      if (!key || key === subjectKey) continue;
+      const { key, label, forms } = identity(item, locale, options.competitors);
+      if (
+        !key ||
+        subjects.has(key) ||
+        forms.some((form) => subjects.has(identity(form, locale).key))
+      )
+        continue;
       const candidate = candidates.get(key) ?? {
         name: label,
         forms: new Set(),
@@ -128,9 +162,15 @@ export function countNamedBrands(
     }
   }
   const texts = answers.map(body);
+  const questions = (options.questions ?? []).map(fold);
   return [...candidates.values()]
     .map(({ name, forms }) => ({
       name,
+      ...(questions.some((question) =>
+        [...forms].some((form) => appears(form, question))
+      )
+        ? { prompted: true }
+        : {}),
       count: texts.filter((text) =>
         [...forms].some((form) => appears(form, text))
       ).length,
