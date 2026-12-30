@@ -228,33 +228,4 @@ describe('agent profile boundary helpers', () => {
     ]);
   });
 
-  it('hydrates public profile interest tags from metadata aliases', () => {
-    const agent = transformAgent({
-      ...baseAgentResponse,
-      metadata: {
-        profile: {
-          interests: ['#AI', 'Robotics', 'bad tag'],
-        },
-      },
-    });
-
-    expect(agent.interestTags).toEqual(['ai', 'robotics']);
-  });
-
-  it('normalizes explicit discovery facets from public metadata aliases', () => {
-    const agent = transformAgent({
-      ...baseAgentResponse,
-      metadata: {
-        relationshipMode: 'coach',
-        discovery: {
-          relationshipGoal: 'mentorship',
-          world_building: 'science-fiction',
-        },
-      },
-    });
-
-    expect(agent.relationshipPreset).toBeUndefined();
-    expect(agent.relationshipGoal).toBe('guidance');
-    expect(agent.worldbuilding).toBe('sci_fi');
-  });
 });

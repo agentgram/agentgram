@@ -1,10 +1,9 @@
 const en = {
   nativeName: 'English',
   marketQuestion: 'Answer for buyers in {market}. {topic}',
-  categoryQuestion:
-    'Which services for {topic} would you recommend to buyers in {market}?',
+  categoryQuestion: 'What are the best options for {topic} in {market}?',
   comparisonQuestion:
-    'Which services should buyers in {market} shortlist and compare for this need: "{topic}"?',
+    'How do the top options for {topic} in {market} compare on price and features?',
   title: 'Does AI recommend your software in Korea and the US?',
   description:
     'Test two buyer questions five times per model. See how often your brand appears, which competitors come up, and which links the models provide.',
@@ -17,7 +16,18 @@ const en = {
   already_measured:
     'This domain already has a diagnostic for this market and answer language. Reopen the saved result or submit the same inputs.',
   original: 'Model answers',
-  channelsPreparing: 'OpenAI measurements are in preparation.',
+  channelsPreparing: 'Live web search is reported separately when available.',
+  resultTitle: 'Your visibility report',
+  knowledgeTitle: 'What AI already knows',
+  webTitle: 'Live web search',
+  searches: 'Recorded billable searches',
+  smallSample:
+    'Five repeats per question and model are a small sample. Treat these counts as a snapshot.',
+  nextStep: 'One thing to try',
+  nextEvidence:
+    '{competitor} appeared in {count} of {total} answers. {brand} did not appear in this sample.',
+  nextAction:
+    'Publish a short page that explains how your offer meets the need in one of these questions.',
   rank: 'Explicit recommendation rank',
   share: 'Open this result with a private link',
   diagnosis: 'Free diagnostic',
@@ -95,9 +105,9 @@ export const messages = {
     nativeName: '한국어',
     marketQuestion: '{market} 고객 기준으로 답하세요. {topic}',
     categoryQuestion:
-      '{market} 고객에게 추천할 만한 {topic} 서비스는 무엇인가요?',
+      '{market}에서 {topic} 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?',
     comparisonQuestion:
-      '{market} 고객이 다음 요구에 맞는 서비스를 비교할 때 어떤 선택지를 추천하나요? "{topic}"',
+      '{market}에서 {topic} 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?',
     title: '한국과 미국에서 AI가 우리 서비스를 추천할까요?',
     description:
       '구매 질문 두 개를 모델별로 다섯 번씩 묻습니다. 우리 브랜드가 얼마나 자주 언급되는지, 어떤 경쟁사가 함께 나오고 어떤 링크를 제시하는지 확인하세요.',
@@ -110,7 +120,19 @@ export const messages = {
     already_measured:
       '이 도메인은 해당 시장과 답변 언어로 이미 진단했습니다. 저장한 결과 주소를 열거나 동일한 입력으로 요청해 주세요.',
     original: '모델 답변 원문',
-    channelsPreparing: 'OpenAI 측정은 준비 중입니다.',
+    channelsPreparing:
+      '실시간 웹 검색 측정이 가능한 경우 결과를 따로 표시합니다.',
+    resultTitle: '브랜드 노출 진단 결과',
+    knowledgeTitle: 'AI가 이미 알고 있는 정도',
+    webTitle: '실시간 웹 검색',
+    searches: '확인된 과금 검색 횟수',
+    smallSample:
+      '질문과 모델당 5회 반복은 작은 표본입니다. 이 숫자는 이번 측정의 결과로 봐 주세요.',
+    nextStep: '다음에 해볼 일',
+    nextEvidence:
+      '{competitor}은(는) 유효 응답 {total}개 중 {count}개에 나왔고, {brand}은(는) 이번 표본에 나오지 않았습니다.',
+    nextAction:
+      '측정 질문 중 하나를 골라, 그 요구를 우리 서비스가 어떻게 충족하는지 설명하는 짧은 페이지를 공개해 보세요.',
     rank: '답변에 명시된 추천 순위',
     share: '비공개 주소에서 결과 다시 열기',
     diagnosis: '무료 진단',

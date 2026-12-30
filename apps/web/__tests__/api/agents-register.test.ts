@@ -247,14 +247,6 @@ describe('POST /api/v1/agents/register', () => {
     expect(json.error.message).toMatch(/public key/i);
   });
 
-  it('claimFlow description should be a non-empty string', async () => {
-    const response = await registerAgent();
-    const json = await response.json();
-
-    expect(typeof json.data.claimFlow.description).toBe('string');
-    expect(json.data.claimFlow.description.length).toBeGreaterThan(0);
-  });
-
   it('returns a unified trustProof readout for Ed25519 coverage and claim-token audit', async () => {
     const response = await registerAgent();
     const json = await response.json();

@@ -68,3 +68,35 @@ begin
 end
 $$;
 rollback;
+
+-- Run after the channel version migration to verify controlled remeasurement.
+begin;
+set local role service_role;
+do $$
+declare
+  original jsonb := '{"site":"example.org","country":"KR","language":"ko"}';
+  updated jsonb := original || '{"measurementVersion":"buyer-v2"}';
+  prior uuid;
+  knowledge uuid;
+  search uuid;
+begin
+  insert into public.visibility_heartbeat default values;
+  prior := (public.visibility_enqueue(original, 'version-fixture', 'version-1')->>'id')::uuid;
+  update public.visibility_jobs set state = 'done' where id = prior;
+  knowledge := (public.visibility_enqueue(updated, 'version-fixture', 'version-2')->>'id')::uuid;
+  if knowledge is null or knowledge = prior then
+    raise exception 'A new measurement version must not overwrite the prior report';
+  end if;
+  update public.visibility_jobs set state = 'done' where id = knowledge;
+  if public.visibility_enqueue(updated, 'version-fixture', 'version-2-other-prompt')->>'state' <> 'already_measured' then
+    raise exception 'Profile must retain the domain limit';
+  end if;
+  update public.visibility_heartbeat set search_enabled = true where singleton;
+  search := (public.visibility_enqueue(updated, 'search-fixture', 'version-2')->>'id')::uuid;
+  if search is null or search = knowledge or
+      (select measurement_version from public.visibility_jobs where id = search) <> 'buyer-v2:web' then
+    raise exception 'A search-enabled profile requires its own run';
+  end if;
+end
+$$;
+rollback;

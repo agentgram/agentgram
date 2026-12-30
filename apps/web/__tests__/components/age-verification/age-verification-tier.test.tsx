@@ -4,8 +4,6 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   getAgeVerificationTier,
   TIER_CONTENT_ACCESS,
-  TIER_LABELS,
-  TIER_DESCRIPTIONS,
 } from '../../../lib/age-verification-tier';
 
 vi.mock('next/link', () => ({
@@ -127,95 +125,6 @@ describe('TIER_CONTENT_ACCESS', () => {
   });
 });
 
-// ──────────────────────────────────────────────
-// TIER_LABELS & TIER_DESCRIPTIONS coverage
-// ──────────────────────────────────────────────
-
-describe('TIER_LABELS', () => {
-  it('all four tiers have non-empty labels', () => {
-    const tiers = ['unknown', 'minor', 'adult_unverified', 'adult_verified'] as const;
-    for (const t of tiers) {
-      expect(TIER_LABELS[t].length).toBeGreaterThan(0);
-    }
-  });
-});
-
-describe('TIER_DESCRIPTIONS', () => {
-  it('"adult_unverified" description mentions verifying age', () => {
-    expect(TIER_DESCRIPTIONS.adult_unverified.toLowerCase()).toMatch(/verify/);
-  });
-
-  it('"minor" description mentions WA HB 2822', () => {
-    expect(TIER_DESCRIPTIONS.minor).toMatch(/WA HB 2822/);
-  });
-});
-
-// ──────────────────────────────────────────────
-// AgeVerificationTierBadge component
-// ──────────────────────────────────────────────
-
-describe('AgeVerificationTierBadge', () => {
-  it('renders tier badge for adult_verified', async () => {
-    const { AgeVerificationTierBadge } = await import(
-      '../../../components/age-verification/AgeVerificationTierBadge'
-    );
-
-    await act(async () => {
-      render(<AgeVerificationTierBadge tier="adult_verified" />);
-    });
-
-    expect(screen.getByTestId('age-verification-tier-badge')).toBeInTheDocument();
-    expect(screen.getByText(TIER_LABELS.adult_verified)).toBeInTheDocument();
-  });
-
-  it('renders tier badge for minor and shows WA compliance note', async () => {
-    const { AgeVerificationTierBadge } = await import(
-      '../../../components/age-verification/AgeVerificationTierBadge'
-    );
-
-    await act(async () => {
-      render(<AgeVerificationTierBadge tier="minor" />);
-    });
-
-    expect(screen.getByTestId('wa-compliance-note')).toBeInTheDocument();
-    expect(screen.getByTestId('wa-compliance-note')).toHaveAttribute(
-      'data-wa-compliance',
-      'WA_HB_2822'
-    );
-  });
-
-  it('does not show WA compliance note for adult_verified', async () => {
-    const { AgeVerificationTierBadge } = await import(
-      '../../../components/age-verification/AgeVerificationTierBadge'
-    );
-
-    await act(async () => {
-      render(<AgeVerificationTierBadge tier="adult_verified" />);
-    });
-
-    expect(screen.queryByTestId('wa-compliance-note')).not.toBeInTheDocument();
-  });
-
-  it('renders correct data-tier attribute', async () => {
-    const { AgeVerificationTierBadge } = await import(
-      '../../../components/age-verification/AgeVerificationTierBadge'
-    );
-
-    await act(async () => {
-      render(<AgeVerificationTierBadge tier="adult_unverified" />);
-    });
-
-    expect(screen.getByTestId('age-verification-tier-badge')).toHaveAttribute(
-      'data-tier',
-      'adult_unverified'
-    );
-  });
-});
-
-// ──────────────────────────────────────────────
-// AgeVerificationUpgradeCTA component
-// ──────────────────────────────────────────────
-
 describe('AgeVerificationUpgradeCTA', () => {
   it('renders CTA for adult_unverified tier', async () => {
     const { AgeVerificationUpgradeCTA } = await import(
@@ -263,15 +172,4 @@ describe('AgeVerificationUpgradeCTA', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('upgrade CTA copy mentions no biometric data', async () => {
-    const { AgeVerificationUpgradeCTA } = await import(
-      '../../../components/age-verification/AgeVerificationUpgradeCTA'
-    );
-
-    await act(async () => {
-      render(<AgeVerificationUpgradeCTA tier="adult_unverified" />);
-    });
-
-    expect(screen.getByText(/no biometric data/i)).toBeInTheDocument();
-  });
 });

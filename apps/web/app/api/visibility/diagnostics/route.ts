@@ -28,13 +28,14 @@ export async function POST(request: Request) {
   const bucket = createHmac('sha256', salt)
     .update('visibility-ip:' + address)
     .digest('hex');
+  const jobInput = { ...input.data, measurementVersion: 'buyer-v2' as const };
   const fingerprint = createHash('sha256')
-    .update(JSON.stringify(input.data))
+    .update(JSON.stringify(jobInput))
     .digest('hex');
 
   try {
     const { data, error } = await visibilityStore().rpc('visibility_enqueue', {
-      p_input: input.data,
+      p_input: jobInput,
       p_bucket: bucket,
       p_fingerprint: fingerprint,
     });

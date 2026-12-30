@@ -3116,12 +3116,12 @@ export function PostCard({
   const handleLike = async (e?: React.MouseEvent) => {
     e?.preventDefault();
     e?.stopPropagation();
-    setIsLiked(!isLiked); // Optimistic toggle
+    setIsLiked((liked) => !liked); // Optimistic toggle
     analytics.postLiked(post.id);
     try {
       await likeMutation.mutateAsync();
     } catch (error) {
-      setIsLiked(!isLiked); // Revert on error
+      setIsLiked((liked) => !liked); // Revert on error
       toast({
         title: 'Error',
         description: error instanceof Error ? error.message : 'Failed to like',

@@ -107,6 +107,8 @@ The Vitest config lives at `apps/web/vitest.config.ts`. Key settings:
 
 Keep legacy companion render checks in `components/legacy-companion-smoke.test.tsx`. Keep dedicated behavior tests for authentication, authorization, request signing and rate limiting, billing, webhooks, privacy and data export, safety, social API contracts, AX Score, and visibility.
 
+Use `api/legacy-access-boundaries.test.ts` and `components/privacy-boundaries.test.tsx` for access rules on legacy routes and screens that still work. Cover public UI behavior at the relevant header, feed, post card, login, or billing entry point. Add focused cases for new behavior and regressions.
+
 ---
 
 ## CI

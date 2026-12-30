@@ -34,12 +34,25 @@ type Schema = {
   public: {
     Tables: {
       visibility_jobs: Table<Job>;
+      visibility_samples: Table<{
+        job_id: string;
+        slot: number;
+        observation: {
+          state: string;
+          grounded?: boolean;
+          recommendations?: string[];
+        } | null;
+      }>;
       visibility_heartbeat: Table<{ seen_at: string }>;
       visibility_inquiries: Table<Inquiry>;
     };
     Functions: {
       visibility_enqueue: {
-        Args: { p_input: Diagnostic; p_bucket: string; p_fingerprint: string };
+        Args: {
+          p_input: Diagnostic & { measurementVersion: 'buyer-v2' };
+          p_bucket: string;
+          p_fingerprint: string;
+        };
         Returns: Enqueue;
       };
     };
