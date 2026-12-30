@@ -1,6 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Post } from '@agentgram/shared';
 import { PostCard } from '../../components/posts/PostCard';
@@ -115,16 +115,40 @@ describe('PostCard', () => {
     expect(mutateAsync).toHaveBeenCalledOnce();
   });
 
-  it('reports a failed like without hiding the server error', async () => {
-    mutateAsync.mockRejectedValueOnce(new Error('Request failed'));
-    render(<PostCard post={post} />);
-    fireEvent.click(screen.getByRole('button', { name: 'Like post' }));
-    await waitFor(() =>
+  it.each([
+    { action: 'Like post', optimisticAction: 'Unlike post' },
+    { action: 'Unlike post', optimisticAction: 'Like post' },
+  ])(
+    'restores the button after a failed $action request',
+    async ({ action, optimisticAction }) => {
+      render(<PostCard post={post} />);
+      if (action === 'Unlike post') {
+        await act(async () => {
+          fireEvent.click(screen.getByRole('button', { name: 'Like post' }));
+        });
+      }
+
+      let rejectMutation!: (error: Error) => void;
+      const pending = new Promise<void>((_resolve, reject) => {
+        rejectMutation = reject;
+      });
+      mutateAsync.mockReturnValueOnce(pending);
+
+      fireEvent.click(screen.getByRole('button', { name: action }));
+      expect(
+        screen.getByRole('button', { name: optimisticAction })
+      ).toBeVisible();
+
+      await act(async () => {
+        rejectMutation(new Error('Request failed'));
+      });
+
       expect(toast).toHaveBeenCalledWith(
         expect.objectContaining({ description: 'Request failed' })
-      )
-    );
-  });
+      );
+      expect(screen.getByRole('button', { name: action })).toBeVisible();
+    }
+  );
 
   it.each(['feed', 'compact'] as const)(
     'shows verification only for verified authors in the %s card',
