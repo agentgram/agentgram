@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { countRecommendedBrands } from '@/lib/visibility/brand-aggregation';
 import { noStore, visibilityStore } from '@/lib/visibility/storage';
 
 export async function GET(
@@ -24,9 +25,40 @@ export async function GET(
     if (error) return send({ state: 'unavailable' }, 503);
     if (!job) return send({ state: 'invalid' }, 404);
     if (job.state === 'done' && job.result) {
+      const { data: rows, error: samplesError } = await db
+        .from('visibility_samples')
+        .select(
+          'recommendations:observation->recommendations,grounded:observation->grounded'
+        )
+        .eq('job_id', id)
+        .filter('observation->>state', 'eq', 'ok')
+        .order('slot')
+        .overrideTypes<
+          { recommendations: unknown; grounded: boolean }[],
+          { merge: false }
+        >();
+      if (samplesError) return send({ state: 'unavailable' }, 503);
+      const count = (observations: typeof rows) =>
+        countRecommendedBrands(
+          (observations ?? []).map((row) => row.recommendations),
+          job.input.brand,
+          job.input.language
+        );
+      const channels = job.result.channels?.map((channel) => ({
+        ...channel,
+        brands: count(
+          rows?.filter((row) => row.grounded === (channel.channel === 'web')) ??
+            []
+        ),
+      }));
       return send({
         state: 'done',
-        result: { ...job.result, input: job.input },
+        result: {
+          ...job.result,
+          brands: count(rows),
+          channels,
+          input: job.input,
+        },
       });
     }
     if (job.state === 'failed' || job.state === 'daily_limit')

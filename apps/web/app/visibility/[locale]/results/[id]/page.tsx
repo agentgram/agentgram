@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   return {
-    title: messages[locale].diagnosis,
+    title: messages[locale].resultTitle,
     robots: { index: false, follow: false },
     alternates: { canonical: null },
   };
@@ -24,8 +24,8 @@ export default async function SavedDiagnostic({ params }: Props) {
     <>
       <VisibilityNavigation locale={locale} section={`/results/${id}`} />
       <div className={styles.content}>
-        <section className={styles.example}>
-          <h1>{messages[locale].diagnosis}</h1>
+        <section className={styles.savedReport}>
+          <h1>{messages[locale].resultTitle}</h1>
           <div className={styles.card}>
             <DiagnosticForm locale={locale} initialId={id} />
           </div>
