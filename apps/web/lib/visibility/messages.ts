@@ -79,8 +79,6 @@ const en = {
   sitePlaceholder: 'salemorning.com',
   topicPlaceholder: 'e.g. shopping rewards apps',
   legacy: 'Account and billing',
-  samplePending:
-    'The measured example will appear after the benchmark is complete.',
 };
 
 type Messages = Record<keyof typeof en, string>;
