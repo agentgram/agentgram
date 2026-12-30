@@ -233,6 +233,7 @@ function ChannelReport({
               {data.brands.map((brand) => (
                 <li key={brand.name}>
                   {brand.name}{' '}
+                  {brand.prompted && <small>({copy.prompted}) </small>}
                   <span>
                     {brand.count}/{data.samples}
                   </span>
@@ -341,6 +342,7 @@ export function VisibilityReport({
       ))}
       <div className={styles.shared}>
         <p className={styles.note}>{copy.smallSample}</p>
+        <p className={styles.note}>{copy.countRule}</p>
         {step && (
           <NextStepCard
             step={step}
@@ -354,7 +356,14 @@ export function VisibilityReport({
           <div>
             <dt>{copy.brand}</dt>
             <dd>
-              {input.brand} · {input.site}
+              {[input.brand, ...(input.aliases ?? [])].join(' / ')} ·{' '}
+              {[input.site, ...(input.extraSites ?? [])].join(', ')}
+              {!!input.excludedPaths?.length && (
+                <small>
+                  {' '}
+                  · {copy.excludedPaths} ({input.excludedPaths.join(', ')})
+                </small>
+              )}
             </dd>
           </div>
           <div>

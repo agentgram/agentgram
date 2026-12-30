@@ -22,14 +22,16 @@ export async function GET(
     const db = visibilityStore();
     const { data: job, error } = await db
       .from('visibility_jobs')
-      .select('state,created_at,result,input')
+      .select('state,created_at,result,input,recount')
       .eq('id', id)
       // Weekly measurements belong to one customer and open only through their report link.
       .not('measurement_version', 'like', 'weekly-%')
       .maybeSingle();
     if (error) return send({ state: 'unavailable' }, 503);
     if (!job) return send({ state: 'invalid' }, 404);
-    if (job.state === 'done' && job.result) {
+    const result = job.recount ?? job.result;
+    const input = job.recount?.input ?? job.input;
+    if (job.state === 'done' && result) {
       const { data: rows, error: samplesError } = await db
         .from('visibility_samples')
         .select(
@@ -44,12 +46,11 @@ export async function GET(
         >();
       if (samplesError) return send({ state: 'unavailable' }, 503);
       const count = (observations: typeof rows) =>
-        countNamedBrands(
-          observations ?? [],
-          job.input.brand,
-          job.input.language
-        );
-      const channels = job.result.channels?.map((channel) => ({
+        countNamedBrands(observations ?? [], input.brand, input.language, {
+          ...input,
+          questions: result?.questions,
+        });
+      const channels = result.channels?.map((channel) => ({
         ...channel,
         brands: count(
           rows?.filter((row) => row.grounded === (channel.channel === 'web')) ??
@@ -59,10 +60,10 @@ export async function GET(
       return send({
         state: 'done',
         result: {
-          ...job.result,
+          ...result,
           brands: count(rows),
           channels,
-          input: job.input,
+          input,
         },
       });
     }

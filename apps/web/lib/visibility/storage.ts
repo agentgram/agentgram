@@ -11,6 +11,7 @@ type Job = {
   created_at: string;
   result: Omit<Result, 'input'> | null;
   input: Diagnostic;
+  recount: Result | null;
   measurement_version: string;
 };
 type Inquiry = {
@@ -39,6 +40,9 @@ type Panel = {
   country: Diagnostic['country'];
   language: Diagnostic['language'];
   version: number;
+  aliases: string[];
+  extra_sites: string[];
+  excluded_paths: string[];
   questions: string[];
 };
 type Run = {

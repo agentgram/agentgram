@@ -24,7 +24,7 @@ export type Measurement = {
   samples: number;
   planned: number;
   budgetStopped: boolean;
-  brands: { name: string; count: number }[];
+  brands: { name: string; count: number; prompted?: boolean }[];
   sources: Source[];
   modelLinks: Source[];
   searchRequests?: number;

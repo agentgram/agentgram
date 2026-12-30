@@ -1131,6 +1131,7 @@ export type Database = {
           id: string
           input: NonNullable<Json>
           measurement_version: string
+          recount: Json | null
           result: Json | null
           started_at: string | null
           state: string
@@ -1144,6 +1145,7 @@ export type Database = {
           id?: string
           input: NonNullable<Json>
           measurement_version?: string
+          recount?: Json | null
           result?: Json | null
           started_at?: string | null
           state?: string
@@ -1156,6 +1158,7 @@ export type Database = {
           id?: string
           input?: NonNullable<Json>
           measurement_version?: string
+          recount?: Json | null
           result?: Json | null
           started_at?: string | null
           state?: string
@@ -1170,6 +1173,8 @@ export type Database = {
           country: string
           created_at: string
           customer_id: string
+          excluded_paths: NonNullable<Json>
+          extra_sites: NonNullable<Json>
           id: string
           language: string
           questions: NonNullable<Json>
@@ -1182,6 +1187,8 @@ export type Database = {
           country: string
           created_at?: string
           customer_id: string
+          excluded_paths?: NonNullable<Json>
+          extra_sites?: NonNullable<Json>
           id?: string
           language: string
           questions: NonNullable<Json>
@@ -1193,6 +1200,8 @@ export type Database = {
           country?: string
           created_at?: string
           customer_id?: string
+          excluded_paths?: NonNullable<Json>
+          extra_sites?: NonNullable<Json>
           id?: string
           language?: string
           questions?: NonNullable<Json>
@@ -1678,6 +1687,7 @@ export type Database = {
           id: string
           input: NonNullable<Json>
           measurement_version: string
+          recount: Json | null
           result: Json | null
           started_at: string | null
           state: string

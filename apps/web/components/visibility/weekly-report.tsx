@@ -148,7 +148,9 @@ function ChannelComparison({
         <ComparisonTable
           caption={copy.trackedCompetitors}
           groups={data.competitors.map((item) => ({
-            title: item.name,
+            title: item.prompted
+              ? item.name + ' (' + copy.prompted + ')'
+              : item.name,
             rows: [
               { label: copy.mentionShort, value: item.mentions },
               { label: copy.recommendShort, value: item.recommendations },
@@ -220,6 +222,22 @@ function MarketSection({
             timeZone: 'Asia/Seoul',
           }).format(new Date(market.measuredAt))}{' '}
           KST
+        </p>
+      )}
+      <p className={styles.note}>{copy.countRule}</p>
+      {!!market.rules?.aliases?.length && (
+        <p>
+          {copy.aliases} · {market.rules.aliases.join(', ')}
+        </p>
+      )}
+      {!!market.rules?.extraSites?.length && (
+        <p>
+          {copy.extraSites} · {market.rules.extraSites.join(', ')}
+        </p>
+      )}
+      {!!market.rules?.excludedPaths?.length && (
+        <p>
+          {copy.excludedPaths} · {market.rules.excludedPaths.join(', ')}
         </p>
       )}
       {market.measuredQuestions < market.questions.length && (

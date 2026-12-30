@@ -25,6 +25,8 @@ begin
   exception when check_violation then null;
   end;
 
+  update public.visibility_panels set extra_sites = '["extra.example"]',
+    excluded_paths = '["docs.example.com/guest"]' where id = first_panel;
   if public.visibility_weekly_start(first_panel)->>'state' <> 'unavailable' then
     raise exception 'Missing worker must reject a weekly run';
   end if;
@@ -48,6 +50,10 @@ begin
     where measurement_version = 'weekly-v1';
   select * into claimed from public.visibility_claim();
   weekly_job := claimed.id;
+  if claimed.input->'extraSites' is distinct from '["extra.example"]'::jsonb
+     or claimed.input->'excludedPaths' is distinct from '["docs.example.com/guest"]'::jsonb then
+    raise exception 'Missing panel citation rules';
+  end if;
   if claimed.measurement_version is distinct from 'weekly-v1' or claimed.input->'questions' <> '["one"]' then
     raise exception 'A weekly question must stay in the queue for the day';
   end if;

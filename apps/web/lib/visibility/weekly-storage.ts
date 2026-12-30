@@ -15,6 +15,7 @@ import {
 export type MarketReport = {
   country: Diagnostic['country'];
   language: Diagnostic['language'];
+  rules: Pick<Diagnostic, 'aliases' | 'extraSites' | 'excludedPaths'>;
   questions: string[];
   measuredQuestions: number;
   measuredAt: string | null;
@@ -67,7 +68,9 @@ export async function loadWeeklyReport(
 
   const { data: panels } = await db
     .from('visibility_panels')
-    .select('id,country,language,version,questions')
+    .select(
+      'id,country,language,version,questions,aliases,extra_sites,excluded_paths'
+    )
     .eq('customer_id', customer.id)
     .order('version', { ascending: false })
     .throwOnError();
@@ -205,6 +208,11 @@ export async function loadWeeklyReport(
         {
           country: current.panel.country,
           language: current.panel.language,
+          rules: {
+            aliases: current.panel.aliases,
+            extraSites: current.panel.extra_sites,
+            excludedPaths: current.panel.excluded_paths,
+          },
           questions: current.panel.questions,
           measuredQuestions: now.measuredQuestions,
           measuredAt: now.measuredAt,
