@@ -4,6 +4,16 @@ The localized landing and inquiry pages are at /ko and /en. Visitors select an a
 
 The worker uses each confirmed question five times per active model. It stores the question version, market, response timestamp, provider usage, answer, and failure reason for each sample. The report's mention and recommendation denominators include only valid answers. A recommendation uses the model's explicit list. Ranks are shown only when the answer explicitly labels them. Website citations use provider-grounded annotations when available.
 
+## Counting rules
+
+The free form accepts up to ten comma-separated entries per optional field. The API also accepts arrays in `aliases`, `extraSites` and `excludedPaths`. Only the confirmed questions go to the models. Use names that unambiguously refer to the same brand. A mention needs one of these names in the answer body. A recommendation also needs a matching entry in the closing list. A link alone cannot establish either.
+
+An answer with at least one citation on the primary or additional domains (including subdomains) counts once. Exclude a host or a complete path segment and its descendants, for example `docs.example.com/guest`. Other sources in that answer still qualify. Shared hosting requires human review. The report shows the rules used.
+
+Competitor counts exclude the subject and its aliases. They count answers, so two spellings in one answer contribute once. A trailing ERP category on a Korean label can be omitted. Keep editions and product lines separate unless an operator has confirmed equivalent names in the competitor alias list. A label shows when a name appeared in either question. The count still uses the answer body.
+
+Operators can review a completed diagnostic from its saved observations and store a revised result including its counting inputs in the nullable `recount` field. Keep the initial input, result, timestamps, observations and costs intact. The report prefers that revision when present.
+
 ## Provider scope
 
 Gemini 3.5 Flash-Lite and 3.1 Flash-Lite measure what the model already knows without a search tool. In-call probe results for native Grounding were not stored. Google requires showing grounded results and suggestions together to the requesting user and restricts analyzing and collecting them separately. API response metadata may omit chargeable search queries and Gemini's monthly spend cap has a processing delay. Keep native Grounding off. [Gemini terms](https://ai.google.dev/gemini-api/terms#grounding-with-google-search) · [Billed queries](https://ai.google.dev/gemini-api/docs/google-search#counting-billed-search-queries) · [Billing caps](https://ai.google.dev/gemini-api/docs/billing#spend-caps).
@@ -30,7 +40,7 @@ The report suggests one step at most. `apps/web/lib/visibility/next-step.ts` pic
 An operator registers a brand and up to five questions per market, then runs the measurement by hand. The customer opens `/ko/reports/<token>` or `/en/reports/<token>`.
 
 - **Access.** The token holds 256 random bits and the database stores only its SHA-256 hash. The operator sees the link once and can replace it, which disables the old one. The page is rendered on the server from rows that belong to that customer, and it returns 404 for an unknown or closed link. It carries `noindex`, `no-store` and `no-referrer`. The public diagnostics endpoint does not return weekly measurements.
-- **Setup versions.** A panel fixes the market, language, questions, aliases and competitors. An edit creates a new version and a new baseline.
+- **Setup versions.** A panel fixes the market, language, questions, aliases, competitors and source attribution rules. An edit creates a new version and a new baseline.
 - **Comparison.** A change in percentage points appears only when both weeks used the same panel version, measurement version, questions and models. Otherwise the change is blank and the page says why. Last week means exactly one week earlier. Model knowledge and live search are never added together.
 - **Budget.** Each question is one job in the existing queue. Weekly samples use the same reservation and the same USD 3 daily limit. Free diagnostics go first. When the limit stops a run, the operator repeats the command the next day of the same week and only the missing questions are measured.
 - **Sample data.** A customer row marked `is_sample` shows a notice on every page and cannot be measured.

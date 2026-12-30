@@ -168,6 +168,26 @@ export function DiagnosticForm({
               />
             </label>
           </div>
+          <details>
+            <summary>{copy.countOptions}</summary>
+            <p>{copy.countHint}</p>
+            <label>
+              {copy.aliases}
+              <input name="aliases" maxLength={810} />
+            </label>
+            <label>
+              {copy.extraSites}
+              <input name="extraSites" maxLength={2510} />
+            </label>
+            <label>
+              {copy.excludedPaths}
+              <input
+                name="excludedPaths"
+                maxLength={2510}
+                placeholder="docs.example.com/guest"
+              />
+            </label>
+          </details>
           <label>
             {copy.topic}
             <input
@@ -223,6 +243,21 @@ export function DiagnosticForm({
           <p>
             {copy.industry} · {draft.topic}
           </p>
+          {!!draft.aliases?.length && (
+            <p>
+              {copy.aliases} · {draft.aliases.join(', ')}
+            </p>
+          )}
+          {!!draft.extraSites?.length && (
+            <p>
+              {copy.extraSites} · {draft.extraSites.join(', ')}
+            </p>
+          )}
+          {!!draft.excludedPaths?.length && (
+            <p>
+              {copy.excludedPaths} · {draft.excludedPaths.join(', ')}
+            </p>
+          )}
           {prompts.map((question, index) => (
             <label key={index}>
               {copy.question} {index + 1}

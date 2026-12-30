@@ -86,6 +86,15 @@ const en = {
   sent: 'Inquiry received',
   sending: 'Sending…',
   brandPlaceholder: 'e.g. SaleMorning',
+  countRule:
+    'Citations include the listed domains and subdomains except the excluded paths. A hosted page can have a different author.',
+  countOptions: 'Other names and citation rules (optional)',
+  aliases: 'Other names for this brand',
+  extraSites: 'Additional domains you own',
+  excludedPaths: 'Domains or paths to exclude',
+  countHint:
+    'Separate entries with commas, up to 10 per field. We count citations on each domain and its subdomains. Exclude hosts or paths with third-party content. Enter public information only.',
+  prompted: 'Named in the question',
   sitePlaceholder: 'salemorning.com',
   topicPlaceholder: 'e.g. shopping rewards apps',
   legacy: 'Account and billing',
@@ -237,6 +246,15 @@ export const messages = {
     sent: '문의가 접수되었습니다',
     sending: '보내는 중…',
     brandPlaceholder: '예. 세일모닝',
+    countRule:
+      '자사 인용은 등록 도메인과 하위 도메인에서 제외 주소를 뺀 값입니다. 글쓴이를 자동으로 구별할 수 없어 다른 회사의 글도 포함될 수 있습니다.',
+    countOptions: '다른 이름과 인용 기준 (선택)',
+    aliases: '같은 브랜드의 다른 이름',
+    extraSites: '추가 자사 도메인',
+    excludedPaths: '제외할 도메인 또는 경로',
+    countHint:
+      '칸마다 쉼표로 구분해 10개까지 입력하세요. 등록한 도메인과 하위 도메인의 인용을 셉니다. 다른 사람이 올린 글도 포함되므로 해당 주소나 경로를 제외해 주세요.',
+    prompted: '질문에 있던 이름',
     sitePlaceholder: 'salemorning.com',
     topicPlaceholder: '예. 쇼핑 리워드 앱',
     legacy: '계정 및 결제',
