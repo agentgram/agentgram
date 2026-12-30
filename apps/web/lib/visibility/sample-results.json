@@ -1,0 +1,1162 @@
+{
+  "ko": {
+    "models": ["gemini-3.5-flash-lite", "gpt-6-luna"],
+    "answers": [],
+    "planned": 20,
+    "samples": 20,
+    "sources": [],
+    "channels": [
+      {
+        "models": ["gemini-3.5-flash-lite"],
+        "answers": [
+          {
+            "rank": null,
+            "text": "대한민국에서 가장 많이 쓰이고 인기 있는 쇼핑 적립 및 리워드 앱으로는 네이버페이, 토스, 샵백, 머지포인트(현재 제한적), 그리고 다양한 신용카드사 앱(예: KB Pay, 신한플레이)이 있습니다. 특히 네이버페이는 네이버 쇼핑과 연계되어 범용성이 매우 높고, 샵백은 해외 직구 및 국내 오픈마켓 경유 적립으로 인기가 많으며, 토스는 만보기와 버튼 클릭 등 간단한 미션을 통해 포인트를 쌓을 수 있어 대중적으로 널리 사용됩니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 1,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 가장 많이 쓰이고 인기 있는 쇼핑 적립 및 리워드 앱으로는 네이버페이, 토스, 그리고 샵백코리아가 있습니다. 네이버페이는 네이버 쇼핑 이용 시 가장 범용적으로 적립이 가능하고, 토스는 만보기와 브랜드 캐시백 등 다양한 방식으로 포인트를 모을 수 있으며, 샵백은 해외직구 및 국내 오픈마켓 이용 시 경유 적립으로 현금 환급이 가능하여 많은 소비자들이 애용하고 있습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 2,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 가장 많이 쓰이고 인기 있는 쇼핑 적립 및 리워드 앱으로는 네이버페이, 토스, 카카오페이, 그리고 샵백코리아가 있습니다. 이 앱들은 평소 온라인 쇼핑이나 오프라인 결제 시 포인트를 적립하거나 캐시백을 받을 수 있어 많은 소비자들이 활용하고 있습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 3,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 가장 많이 쓰이고 인기 있는 쇼핑 적립 및 리워드 앱으로는 네이버페이, 토스, 카카오페이, 그리고 샵백코리아가 있습니다. 이 앱들은 온라인 쇼핑 시 경유만 해도 캐시백을 주거나 결제 금액의 일정 비율을 포인트로 적립해 주어 실속 있는 쇼핑을 돕습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 4,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 가장 많이 쓰이고 인기 있는 쇼핑 적립 및 리워드 앱으로는 네이버페이, 토스, 카카오페이, 그리고 오퀴즈 등이 있습니다. 이 앱들은 일상적인 쇼핑이나 결제 시 포인트를 적립해 주어 혜택이 큽니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 5,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 쇼핑 적립 앱을 고를 때는 먼저 연회비나 이용료가 없는 무료 서비스인지 비용 측면을 확인해야 합니다. 기능 측면에서는 평소 자주 이용하는 오픈마켓, 소셜커머스, 여행 플랫폼 등 제휴 쇼핑몰의 다양성과 적립률을 비교하는 것이 중요합니다. 또한 적립된 포인트를 현금으로 환급받을 수 있는지(캐시백 기능), 최소 환급금 기준은 얼마인지, 그리고 모바일 앱의 UI 편의성과 쿠폰 자동 적용 기능이 있는지를 종합적으로 고려하여 선택하는 것이 좋습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 1,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 쇼핑 적립 앱을 고를 때는 먼저 연회비나 숨겨진 수수료가 없는 무료 서비스인지 확인해야 합니다. 그 후에는 적립률(캐시백 비율), 제휴 가맹점의 다양성(네이버쇼핑, 쿠팡, 오픈마켓 등), 적립금 인출 조건(최소 출금 가능 금액), 그리고 출금 수수료 여부를 비교해야 합니다. 자주 사용하는 쇼핑몰이 제휴되어 있는지와 포인트 유효기간도 중요한 기능적 비교 요소입니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 2,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 쇼핑 적립 앱을 고를 때는 먼저 연회비나 이용료가 없는 무료 서비스인지 확인해야 합니다. 그 후 자신이 주로 이용하는 쇼핑몰(네이버쇼핑, 쿠팡, 오픈마켓 등)과의 제휴 여부, 적립률, 그리고 최소 출금 금액과 출금 수수료 조건을 비교하는 것이 좋습니다. 대표적으로 네이버페이, 페이코, 토스 등이 다양한 쇼핑 적립 기능을 제공하여 유용합니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 3,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 쇼핑 적립 앱을 고를 때는 먼저 연회비나 숨겨진 이용료가 없는 완전 무료 서비스인지 확인해야 합니다. 또한 쿠팡, 네이버쇼핑, 11번가, G마켓 등 평소 자주 이용하는 주요 쇼핑몰이 제휴되어 있는지, 적립률이 얼마나 되는지 비교해보세요. 최소 출금 금액(환급 기준)이 낮을수록 현금화가 유리하며, 친구 초대나 출석체크 같은 부가 기능이 유용한지도 살펴보는 것이 좋습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 4,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 쇼핑 적립 앱을 고를 때는 먼저 연회비나 이용료가 없는 무료 서비스인지 확인해야 합니다. 그 다음으로 적립률, 포인트 사용처(현금화 가능 여부, 기프티콘 교환 등), 그리고 자주 이용하는 오픈마켓이나 제휴 쇼핑몰이 많이 포함되어 있는지를 비교하는 것이 좋습니다. 대표적인 적립 앱으로는 샵백코리아, 네이버페이, 그리고 토스페이 등이 있습니다.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 5,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          }
+        ],
+        "channel": "knowledge",
+        "planned": 10,
+        "samples": 10,
+        "sources": [],
+        "mentions": 0,
+        "questions": [
+          "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+          "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?"
+        ],
+        "measuredAt": "2026-12-30T12:54:02.015774+00:00",
+        "modelLinks": [
+          {
+            "url": "https://www.naver.com",
+            "title": "네이버페이"
+          },
+          {
+            "url": "https://www.shopback.co.kr",
+            "title": "샵백코리아"
+          },
+          {
+            "url": "https://toss.im",
+            "title": "토스"
+          },
+          {
+            "url": "https://pay.naver.com",
+            "title": "네이버페이"
+          },
+          {
+            "url": "https://www.kakaopay.com",
+            "title": "카카오페이"
+          },
+          {
+            "url": "https://new-m.pay.naver.com/",
+            "title": "네이버페이"
+          },
+          {
+            "url": "https://toss.im/",
+            "title": "토스"
+          },
+          {
+            "url": "https://www.kakaopay.com/",
+            "title": "카카오페이"
+          },
+          {
+            "url": "https://www.payco.com",
+            "title": "페이코"
+          }
+        ],
+        "ownCitations": 0,
+        "budgetStopped": false,
+        "groundedSamples": 0,
+        "recommendations": 0
+      },
+      {
+        "models": ["gpt-6-luna"],
+        "answers": [
+          {
+            "rank": null,
+            "text": "대한민국에서 많이 고려하는 쇼핑 적립 선택지는 다음과 같아요.\n\n- 네이버페이: 네이버쇼핑을 자주 쓴다면 가장 무난한 선택입니다. 적립 대상 상품과 결제 조건이 있으니 구매 전 적립 표시를 확인하세요. 네이버플러스 멤버십은 대상 상품에서 추가 적립을 제공합니다. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n- 토스쇼핑: 앱에서 상품을 둘러보거나 구매하면서 혜택을 모으는 방식에 잘 맞습니다. ([toss.support](https://www.toss.support/service/shopping?utm_source=openai))\n- 샵백(ShopBack): 제휴 쇼핑몰에 앱을 통해 들어가 구매하면 캐시백을 받는 방식입니다. 구매 확인까지 시간이 걸릴 수 있고, 스토어별 적립 조건이 다릅니다. ([play.google.com](https://play.google.com/store/apps/details?_branch_match_id=1662247759786341583&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXTywo0CvOyC9ISkzO1kvOz9UvyEms1C0uyS9K1c0usq8rSk1LLSrKzEuPTyrKLy9OLbJ1zijKz00FAKU%2BR%2BBAAAAA&hl=ko_kr&id=com.shopback.app&utm_source=openai))\n- OK캐쉬백: 쇼핑뿐 아니라 제휴 매장·이벤트 등에서 포인트를 모으고 쓰고 싶을 때 고려해 볼 만합니다. ([play.google.com](https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.skmc.okcashbag.home_google&utm_source=openai))\n\n처음에는 평소 자주 쓰는 쇼핑몰에 맞춰 네이버페이와 샵백부터 살펴보세요. 적립률만 보지 말고 쿠폰·배송비를 포함한 최종 가격을 비교하고, 적립 제외 상품이나 취소·반품 시 포인트 회수 조건도 확인하는 게 좋습니다.\n",
+            "model": "gpt-6-luna",
+            "repeat": 1,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [
+              {
+                "end": 224,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 147,
+                "title": "[활용백서]포인트 적립"
+              },
+              {
+                "end": 350,
+                "url": "https://www.toss.support/service/shopping",
+                "start": 273,
+                "title": "토스"
+              },
+              {
+                "end": 725,
+                "url": "https://play.google.com/store/apps/details?_branch_match_id=1662247759786341583&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXTywo0CvOyC9ISkzO1kvOz9UvyEms1C0uyS9K1c0usq8rSk1LLSrKzEuPTyrKLy9OLbJ1zijKz00FAKU%2BR%2BBAAAAA&hl=ko_kr&id=com.shopback.app",
+                "start": 444,
+                "title": "샵백 ShopBack - 쇼핑하고 돌려받는 현금 캐시백 - Google Play 앱"
+              },
+              {
+                "end": 913,
+                "url": "https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.skmc.okcashbag.home_google",
+                "start": 786,
+                "title": "OK캐쉬백 [즐거움이 포인트다] - Google Play 앱"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 많이 쓰이는 쇼핑 적립 선택지로는 **네이버페이**, **OK캐쉬백**, **캐시워크**가 무난합니다. 어떤 쇼핑을 자주 하는지에 따라 고르면 좋아요.\n\n- **네이버페이**: 네이버쇼핑을 자주 이용한다면 우선 고려할 만해요. 결제·구매·이벤트 등으로 포인트를 모을 수 있고, 네이버플러스 멤버십은 대상 상품에서 추가 적립을 제공합니다. 적립률과 제외 품목은 상품·결제 조건에 따라 달라요. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n- **OK캐쉬백**: 온라인 쇼핑뿐 아니라 제휴 매장·이벤트 등 여러 경로로 포인트를 모으고 쓰고 싶을 때 적합해요. 가맹점마다 적립 조건이 다르니 구매 전에 확인하세요. ([play.google.com](https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.skmc.okcashbag.home_google&utm_source=openai))\n- **캐시워크**: 걸음 수나 앱 활동으로 캐시를 모아 모바일 교환권·쇼핑에 쓰는 앱테크형 선택지예요. 쇼핑 구매액에 비례해 적립받는 앱과는 성격이 조금 다릅니다. ([play.google.com](https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk&utm_source=openai))\n\n간단히 말하면 **네이버쇼핑 위주면 네이버페이**, **여러 제휴처 포인트를 원하면 OK캐쉬백**, **걷기 보상도 함께 모으려면 캐시워크**를 추천해요. 적립만 보지 말고 포인트 사용처와 유효기간도 확인하세요.\n",
+            "model": "gpt-6-luna",
+            "repeat": 2,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [
+              {
+                "end": 303,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 226,
+                "title": "[활용백서]포인트 적립"
+              },
+              {
+                "end": 528,
+                "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.skmc.okcashbag.home_google",
+                "start": 401,
+                "title": "OK캐쉬백 [즐거움이 포인트다] - Google Play 앱"
+              },
+              {
+                "end": 740,
+                "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk",
+                "start": 622,
+                "title": "캐시워크 - 캐시가 쌓이는 잠금화면 만보기 - Google Play 앱"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "많이 쓰기 편한 선택지는 **네이버페이, 토스, 캐시워크, OK캐쉬백**입니다. 쇼핑 방식에 따라 골라 보세요.\n\n- **네이버페이**: 네이버쇼핑을 자주 이용한다면 가장 무난해요. Npay 표시 상품은 기본 적립이 있고, 네이버플러스 멤버십은 대상 상품·구매 조건에 따라 추가 적립을 제공합니다. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n- **토스**: 토스쇼핑에서 상품을 둘러보거나 구매하며 포인트를 모으고 싶을 때 선택지예요. 구매 없이 상품을 구경해도 포인트를 받을 수 있다고 안내합니다. ([toss.support](https://www.toss.support/service/shopping?utm_source=openai))\n- **캐시워크**: 걷기 보상도 함께 원하는 분께 적합해요. 모은 캐시를 모바일 교환권이나 쇼핑 결제 등에 쓸 수 있습니다. ([play.google.com](https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk&utm_source=openai))\n- **OK캐쉬백**: 제휴 쇼핑몰을 경유해 구매하고 포인트를 적립하는 방식이 편한 분께 추천해요. 구매 전 적립 대상·적립률을 확인하세요. ([ccwww.okcashbag.com](https://ccwww.okcashbag.com/online/frugalShoppingMall/frugalShoppingMallList.do?utm_source=openai))\n\n간단히 고르면 **네이버 쇼핑 중심은 네이버페이**, **걷기 앱테크는 캐시워크**, **제휴몰 경유 적립은 OK캐쉬백**부터 써 보세요. 앱마다 적립 제외 상품과 조건이 있으니 결제 직전에 확인하는 게 좋습니다.\n",
+            "model": "gpt-6-luna",
+            "repeat": 3,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [
+              {
+                "end": 244,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 167,
+                "title": "[활용백서]포인트 적립"
+              },
+              {
+                "end": 411,
+                "url": "https://www.toss.support/service/shopping",
+                "start": 334,
+                "title": "토스"
+              },
+              {
+                "end": 601,
+                "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk",
+                "start": 483,
+                "title": "캐시워크 - 캐시가 쌓이는 잠금화면 만보기 - Google Play 앱"
+              },
+              {
+                "end": 803,
+                "url": "https://ccwww.okcashbag.com/online/frugalShoppingMall/frugalShoppingMallList.do",
+                "start": 681,
+                "title": "쇼핑 적립 | OK캐쉬백"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "대한민국에서 많이 쓰기 좋은 선택지는 쇼핑 습관에 따라 달라요.\n\n- **네이버페이·네이버쇼핑**: 네이버에서 자주 산다면 가장 무난한 기본 선택입니다. 대상 상품을 네이버페이로 결제하면 기본 적립이 있고, 네이버플러스 멤버십은 조건에 따라 추가 적립을 제공합니다. 적립률과 제외 상품을 결제 전에 확인하세요. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n- **OK캐쉬백**: 여러 제휴처에서 포인트를 모으고 쓰는 용도에 적합합니다. 앱에 쇼핑 혜택과 적립 기능이 함께 있습니다. ([play.google.com](https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.skmc.okcashbag.home_google&utm_source=openai))\n- **캐시워크**: 쇼핑 전용이라기보다는 걸음 수·앱 활동으로 캐시를 모아 모바일 교환권이나 포인트 전환 상품에 쓰는 앱입니다. ([play.google.com](https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk&utm_source=openai))\n\n처음 시작한다면 **네이버페이**를 기본으로 쓰고, 오프라인 제휴 적립까지 챙기고 싶을 때 **OK캐쉬백**을 더해 보세요. 걷기로 소액 리워드 모으는 방식이 괜찮다면 캐시워크도 선택지입니다. 실제 적립은 상품·결제수단·이벤트 조건에 따라 달라질 수 있어요.\n",
+            "model": "gpt-6-luna",
+            "repeat": 4,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [
+              {
+                "end": 251,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 174,
+                "title": "[활용백서]포인트 적립"
+              },
+              {
+                "end": 450,
+                "url": "https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.skmc.okcashbag.home_google",
+                "start": 323,
+                "title": "OK캐쉬백 [즐거움이 포인트다] - Google Play 앱"
+              },
+              {
+                "end": 642,
+                "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk",
+                "start": 524,
+                "title": "캐시워크 - 캐시가 쌓이는 잠금화면 만보기 - Google Play 앱"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "많이 쓰는 쇼핑 적립 선택지는 **네이버페이**, **토스**, 그리고 쇼핑몰을 거쳐 캐시백을 받는 **에누리** 같은 경유형 앱입니다. 적립 방식이 달라서, 평소 쇼핑하는 곳에 맞춰 고르는 게 좋아요.\n\n- **네이버페이**: 네이버쇼핑을 자주 이용한다면 가장 간편한 기본 선택지예요. 결제와 구매확정에 따라 포인트가 쌓이고, 네이버플러스 멤버십은 대상 상품에 추가 적립을 제공합니다. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n- **토스**: 토스쇼핑 상품을 둘러보거나 토스페이를 자주 쓴다면 편리해요. 상품 구경·구매 혜택이 있고, 토스프라임은 별도 유료 멤버십이므로 적립률과 월 이용료를 비교해 보세요. ([toss.support](https://www.toss.support/service/shopping?utm_source=openai))\n- **에누리**: 앱에서 제휴 쇼핑몰로 이동해 구매하는 경유형 적립 방식이에요. 구매확정 뒤 e머니가 적립되며, 쇼핑몰·상품별 제외 조건이 있습니다. ([enuri.com](https://www.enuri.com/event/new_member.jsp?utm_source=openai))\n\n**간단 추천:** 네이버쇼핑 중심이면 네이버페이, 토스 이용이 잦으면 토스, 여러 제휴몰의 추가 캐시백을 챙기고 싶으면 에누리를 비교해 보세요. 적립률은 상품·결제수단·이벤트에 따라 달라지고, 경유형은 구매 전 앱 안의 적립 조건을 확인하는 게 안전합니다.\n",
+            "model": "gpt-6-luna",
+            "repeat": 5,
+            "question": "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+            "citations": [
+              {
+                "end": 294,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 217,
+                "title": "[활용백서]포인트 적립"
+              },
+              {
+                "end": 474,
+                "url": "https://www.toss.support/service/shopping",
+                "start": 397,
+                "title": "토스"
+              },
+              {
+                "end": 635,
+                "url": "https://www.enuri.com/event/new_member.jsp",
+                "start": 560,
+                "title": "에누리(가격비교) eNuri.com"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "비교할 때는 광고에 나온 ‘최대 적립률’보다 실제로 내 손에 남는 금액을 보세요.\n\n1. 내 쇼핑처부터 확인하세요. 자주 쓰는 쇼핑몰이 제휴돼 있는지, 특정 앱을 거쳐 결제해야 하는지 확인합니다. 경유형 앱은 다른 링크를 누르거나 앱·브라우저를 바꾸면 적립이 누락될 수 있습니다.\n2. 실질 적립액을 계산하세요. 상품가가 아니라 쿠폰·배송비·포인트 사용액 등을 뺀 적립 대상 금액에 실제 적립률을 곱하세요. 예를 들어 10만 원 구매에 1% 적립이면 1,000원입니다. 적립 제외 품목과 월·건별 한도도 확인하세요.\n3. 비용을 따져보세요. 무료 앱도 멤버십 가입비, 유료 기능, 포인트 출금·전환 조건이 있을 수 있습니다. 유료라면 예상 월 적립액에서 이용료를 뺀 값으로 비교하세요.\n4. 포인트의 쓸모를 보세요. 현금 출금 가능 여부, 사용 가능한 제휴처, 최소 사용액, 유효기간, 취소·반품 시 회수 규정을 확인합니다.\n5. 개인정보·사용 편의성도 비교하세요. 필요한 권한, 광고·알림 빈도, 적립 내역 확인과 고객센터 처리 방식을 살펴보세요.\n\n예를 들어 네이버페이는 쇼핑 기본 적립과 멤버십 추가 적립이 있지만 상품·결제 조건에 따라 달라집니다. OK캐쉬백은 제휴처별 적립률과 사용 조건을 확인해야 합니다. 같은 상품을 적립 전 가격으로 비교하고, 포인트까지 반영한 최종 비용이 가장 낮은 앱을 고르세요. ([mkt.naver.com](https://mkt.naver.com/naverdetails/point?utm_source=openai))\n",
+            "model": "gpt-6-luna",
+            "repeat": 1,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [
+              {
+                "end": 757,
+                "url": "https://mkt.naver.com/naverdetails/point",
+                "start": 680,
+                "title": "[활용백서]포인트 적립"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "비교할 때는 **적립률만 보지 말고 실제로 돌려받는 금액과 사용 조건**을 함께 보세요.\n\n1. **비용**: 앱 가입·이용료가 있는지, 유료 멤버십은 월 회비를 적립·할인으로 회수할 수 있는지 확인하세요. 쇼핑 적립 앱은 무료여도 광고 시청이나 앱 경유가 사실상 필요한 경우가 있습니다.\n2. **실질 적립액**: 평소 한 달 쇼핑액에 실제 적립률을 곱해 비교하세요. 쿠폰·배송비·포인트 결제액은 적립 대상에서 빠질 수 있고, 상품·판매자·유입 경로별로 조건이 달라집니다. 네이버페이는 대상 상품에서 기본 적립이 안내되지만 예외가 있으므로 결제 화면의 적립 예정액을 확인하는 편이 정확합니다. ([help.pay.naver.com](https://help.pay.naver.com/faq/content.help?faqId=11880&utm_source=openai))\n3. **사용성**: 자주 쓰는 쇼핑몰이 제휴돼 있는지, 포인트를 어디서 쓸 수 있는지, 현금화·전환이 가능한지, 최소 사용액과 유효기간은 어떤지 살펴보세요.\n4. **추적·지급 조건**: 적립 앱을 먼저 거쳐야 하는지, 광고 차단이나 다른 쿠폰 경유가 추적을 방해하는지, 적립까지 얼마나 걸리는지 확인하세요. OK캐쉬백은 제휴 쇼핑몰 경유 적립을 제공하며, 광고 차단 프로그램이 추적을 어렵게 할 수 있다고 안내합니다. ([okcashbag.kr](https://okcashbag.kr/utility/okcashbagInfo.do?utm_source=openai))\n5. **간단한 비교법**: 자주 사는 품목 3~5개를 정해 같은 날 최종 결제액에서 확정 적립액을 빼 비교하세요. 적립률보다 이 ‘실질 지출액’이 중요합니다.\n",
+            "model": "gpt-6-luna",
+            "repeat": 2,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [
+              {
+                "end": 430,
+                "url": "https://help.pay.naver.com/faq/content.help?faqId=11880",
+                "start": 333,
+                "title": "쇼핑&페이 고객센터"
+              },
+              {
+                "end": 748,
+                "url": "https://okcashbag.kr/utility/okcashbagInfo.do",
+                "start": 667,
+                "title": "OK캐쉬백 서비스 안내 | OK캐쉬백"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "쇼핑 적립 앱은 **실제 절약액과 번거로움**을 함께 비교하면 좋습니다.\n\n- **비용:** 가입비·월 이용료·출금/교환 수수료가 있는지 확인하세요. 유료 멤버십은 한 달 예상 적립액이 요금보다 충분히 큰지 따져보세요.\n- **적립 조건:** 표시된 최대 적립률보다 내 쇼핑몰·상품·결제수단에 적용되는 실제 적립률을 보세요. 쿠폰·포인트 사용액, 배송비 등이 적립 대상에서 빠질 수 있습니다. ([help.pay.naver.com](https://help.pay.naver.com/faq/content.help?faqId=11880&utm_source=openai))\n- **받는 방식:** 현금 출금이 되는지, 최소 출금액은 얼마인지, 포인트 사용처와 유효기간은 어떤지 확인하세요.\n- **적립 확실성:** 구매 내역 반영·확정까지 걸리는 시간, 취소·반품 시 회수 여부, 적립 누락 문의 절차를 살펴보세요.\n- **사용 편의·개인정보:** 쇼핑몰을 앱 경유로 열어야 하는지, 여러 적립 혜택과 중복 가능한지, 위치·구매정보 접근 권한이 필요한지 비교하세요.\n- **직접 계산:** 최근 한 달 쇼핑액으로 `예상 적립액 − 이용료 − 소멸·미사용 포인트`를 계산하고, 결제 직전 가격과 적립 조건을 다시 확인하세요.\n\n예를 들어 네이버페이는 구매확정 후 적립되고 주문·상품별 제외 조건이 있으며, 제휴 경유형 앱은 가입비가 없더라도 경유 누락이나 최소 출금 기준이 실질 혜택에 영향을 줄 수 있습니다. ([help.pay.naver.com](https://help.pay.naver.com/faq/content.help?faqId=11880&utm_source=openai))\n",
+            "model": "gpt-6-luna",
+            "repeat": 3,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [
+              {
+                "end": 317,
+                "url": "https://help.pay.naver.com/faq/content.help?faqId=11880",
+                "start": 220,
+                "title": "쇼핑&페이 고객센터"
+              },
+              {
+                "end": 827,
+                "url": "https://help.pay.naver.com/faq/content.help?faqId=11880",
+                "start": 730,
+                "title": "쇼핑&페이 고객센터"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "쇼핑 적립 앱은 ‘표시된 최대 적립률’보다 내가 실제로 받는 금액과 적립 조건을 기준으로 비교하세요.\n\n• 비용: 앱 이용료·월 구독료·출금 수수료가 있는지 확인합니다. 무료 앱도 적립을 받으려면 제휴몰을 앱을 통해 방문해야 하는 등 조건이 있을 수 있어요.  \n• 실질 적립액: 자주 사는 쇼핑몰에서 최근 구매 내역을 기준으로, 적립 제외 금액과 쿠폰·카드 할인까지 반영해 계산합니다. 네이버페이는 상품·유입 경로·결제 수단에 따라 적립이 달라질 수 있습니다. ([help.pay.naver.com](https://help.pay.naver.com/faq/content.help?faqId=11880&utm_source=openai))  \n• 적립금 사용성: 현금 출금이 가능한지, 포인트로만 쓸 수 있는지, 최소 출금액과 유효기간은 어떤지 비교하세요. OK캐쉬백은 제휴사마다 적립률이 다르고 포인트는 1포인트를 1원처럼 계산합니다. ([okcashbag.kr](https://okcashbag.kr/utility/okcashbagInfo.do?utm_source=openai))  \n• 적립 안정성: 구매 취소·반품 때 회수되는지, 적립 확정까지 얼마나 걸리는지, 다른 쿠폰·적립 경로와 중복 가능한지 확인합니다.  \n• 편의성과 개인정보: 앱 경유가 번거롭지 않은지, 주문정보 등 어떤 데이터를 수집하는지도 살펴보세요.\n\n추천 방식은 한 달간 실제로 자주 쓰는 쇼핑몰 2~3곳에서 적립 예정액과 확정액을 기록해 비교하는 것입니다. 네이버 쇼핑 중심이면 네이버페이, 여러 제휴몰을 오가며 현금화 조건을 중시한다면 캐시백형 앱을 후보로 두고 약관을 확인하세요.\n",
+            "model": "gpt-6-luna",
+            "repeat": 4,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [
+              {
+                "end": 356,
+                "url": "https://help.pay.naver.com/faq/content.help?faqId=11880",
+                "start": 259,
+                "title": "쇼핑&페이 고객센터"
+              },
+              {
+                "end": 549,
+                "url": "https://okcashbag.kr/utility/okcashbagInfo.do",
+                "start": 468,
+                "title": "OK캐쉬백 서비스 안내 | OK캐쉬백"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "쇼핑 적립 앱은 표시된 ‘최대 적립률’보다 실제로 내 손에 남는 금액과 조건을 기준으로 비교하세요.\n\n1. 내 구매처부터 확인: 자주 쓰는 쇼핑몰이 제휴돼 있는지, 상품·카테고리별 제외가 있는지 봅니다.\n2. 순혜택 계산: 한 달 적립 예상액에서 구독료·유료 등급 비용을 빼세요. 예를 들어 네이버플러스 멤버십은 공식 안내상 월 4,900원이며, 적립 대상·한도와 결제 조건을 함께 확인해야 합니다. ([nid.naver.com](https://nid.naver.com/membership?utm_source=openai))\n3. 적립 조건 확인: 앱을 거쳐 구매해야 하는지, 쿠폰·포인트 결제분이 제외되는지, 취소·반품 때 적립이 취소되는지 확인하세요. 제휴 경유형 앱은 이동 경로가 끊기면 적립이 누락될 수 있습니다. ([cashcube.cubesat.co.kr](https://cashcube.cubesat.co.kr/shopping?utm_source=openai))\n4. 출금·사용성 비교: 현금 출금 최소액, 상품권 교환 가능 여부, 유효기간, 적립 확정까지 걸리는 시간을 따져보세요.\n5. 개인정보·알림 권한: 쇼핑 내역 추적에 필요한 권한과 마케팅 알림 설정을 확인하세요.\n\n구매처가 네이버 중심이면 멤버십형, 여러 제휴몰을 오가면 무료 경유 적립형을 먼저 비교하는 편이 합리적입니다. 적립률은 변동될 수 있으니 결제 직전 앱의 해당 상품 조건을 확인하세요. ([nid.naver.com](https://nid.naver.com/membership/join?m=brochure&utm_source=openai))\n",
+            "model": "gpt-6-luna",
+            "repeat": 5,
+            "question": "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?",
+            "citations": [
+              {
+                "end": 293,
+                "url": "https://nid.naver.com/membership",
+                "start": 224,
+                "title": "[네이버멤버십] : 네이버플러스 멤버십"
+              },
+              {
+                "end": 489,
+                "url": "https://cashcube.cubesat.co.kr/shopping",
+                "start": 404,
+                "title": "캐시큐브 | 쇼핑 경유 적립, 제휴몰 구매 캐시백"
+              },
+              {
+                "end": 798,
+                "url": "https://nid.naver.com/membership/join?m=brochure",
+                "start": 713,
+                "title": "네이버 멤버십"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          }
+        ],
+        "channel": "web",
+        "planned": 10,
+        "samples": 10,
+        "sources": [
+          {
+            "url": "https://mkt.naver.com/naverdetails/point",
+            "title": "[활용백서]포인트 적립"
+          },
+          {
+            "url": "https://www.toss.support/service/shopping",
+            "title": "토스"
+          },
+          {
+            "url": "https://play.google.com/store/apps/details?_branch_match_id=1662247759786341583&_branch_referrer=H4sIAAAAAAAAA8soKSkottLXTywo0CvOyC9ISkzO1kvOz9UvyEms1C0uyS9K1c0usq8rSk1LLSrKzEuPTyrKLy9OLbJ1zijKz00FAKU%2BR%2BBAAAAA&hl=ko_kr&id=com.shopback.app",
+            "title": "샵백 ShopBack - 쇼핑하고 돌려받는 현금 캐시백 - Google Play 앱"
+          },
+          {
+            "url": "https://play.google.com/store/apps/details?gl=KR&hl=ko&id=com.skmc.okcashbag.home_google",
+            "title": "OK캐쉬백 [즐거움이 포인트다] - Google Play 앱"
+          },
+          {
+            "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.skmc.okcashbag.home_google",
+            "title": "OK캐쉬백 [즐거움이 포인트다] - Google Play 앱"
+          },
+          {
+            "url": "https://play.google.com/store/apps/details?gl=kr&hl=ko&id=com.cashwalk.cashwalk",
+            "title": "캐시워크 - 캐시가 쌓이는 잠금화면 만보기 - Google Play 앱"
+          },
+          {
+            "url": "https://ccwww.okcashbag.com/online/frugalShoppingMall/frugalShoppingMallList.do",
+            "title": "쇼핑 적립 | OK캐쉬백"
+          },
+          {
+            "url": "https://www.enuri.com/event/new_member.jsp",
+            "title": "에누리(가격비교) eNuri.com"
+          },
+          {
+            "url": "https://help.pay.naver.com/faq/content.help?faqId=11880",
+            "title": "쇼핑&페이 고객센터"
+          },
+          {
+            "url": "https://okcashbag.kr/utility/okcashbagInfo.do",
+            "title": "OK캐쉬백 서비스 안내 | OK캐쉬백"
+          },
+          {
+            "url": "https://nid.naver.com/membership",
+            "title": "[네이버멤버십] : 네이버플러스 멤버십"
+          },
+          {
+            "url": "https://cashcube.cubesat.co.kr/shopping",
+            "title": "캐시큐브 | 쇼핑 경유 적립, 제휴몰 구매 캐시백"
+          },
+          {
+            "url": "https://nid.naver.com/membership/join?m=brochure",
+            "title": "네이버 멤버십"
+          }
+        ],
+        "mentions": 0,
+        "questions": [
+          "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+          "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?"
+        ],
+        "measuredAt": "2026-12-30T12:54:02.016797+00:00",
+        "modelLinks": [],
+        "ownCitations": 0,
+        "budgetStopped": false,
+        "groundedSamples": 10,
+        "recommendations": 0
+      }
+    ],
+    "mentions": 0,
+    "questions": [
+      "대한민국에서 쇼핑 적립 앱 추천해 주세요. 많이 쓰는 선택지는 뭐가 있나요?",
+      "대한민국에서 쇼핑 적립 앱 고를 때 비용과 기능을 어떻게 비교하면 좋을까요?"
+    ],
+    "measuredAt": "2026-12-30T12:54:02.014997+00:00",
+    "modelLinks": [],
+    "ownCitations": 0,
+    "budgetStopped": false,
+    "groundedSamples": 10,
+    "recommendations": 0,
+    "input": {
+      "mode": "category",
+      "site": "salemorning.com",
+      "brand": "세일모닝",
+      "topic": "쇼핑 적립 앱",
+      "country": "KR",
+      "language": "ko",
+      "secondTopic": ""
+    }
+  },
+  "en": {
+    "models": ["gemini-3.5-flash-lite", "gpt-6-luna"],
+    "answers": [],
+    "planned": 20,
+    "samples": 20,
+    "sources": [],
+    "channels": [
+      {
+        "models": ["gemini-3.5-flash-lite"],
+        "answers": [
+          {
+            "rank": null,
+            "text": "For shoppers in the United States looking to earn cash back, gift cards, and rewards on everyday purchases, several apps stand out for their reliability and ease of use. Rakuten is the top choice for online shopping cashback browser extensions and portal use. Ibotta is excellent for grocery rewards and receipt scanning. Fetch Rewards offers a very simple receipt-scanning model where you earn points on almost any receipt. Honey (by PayPal) is great for automatically applying coupon codes and earning rewards points. Dosh is a seamless option if you want passive cash back by linking your credit or debit cards.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 1,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "For shoppers in the United States looking to earn cash back and rewards on everyday purchases, several apps stand out for their reliability and ease of use. Rakuten is widely considered the top choice for online shopping due to its high cash-back rates and browser extension. Ibotta is excellent for grocery shopping and everyday in-store purchases through receipt scanning. Fetch is another popular app that rewards users for scanning any grocery or retail receipt regardless of the brand. Shopkick rewards users simply for walking into stores, scanning barcodes, and making purchases. Honey, owned by PayPal, is great for automatically finding coupon codes and earning reward points at checkout.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 2,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "For shoppers in the United States looking to earn cash back and rewards on everyday purchases, several apps stand out for their reliability and ease of use. Rakuten is widely considered one of the best for online shopping due to its high cash-back percentages and browser extension. Ibotta is excellent for grocery shopping and everyday in-store purchases through receipt scanning. Fetch Rewards offers a very simple way to earn points by scanning any grocery or retail receipt without needing to pre-select offers. Honey (by PayPal) is another great tool that automatically finds and applies coupon codes at checkout while also offering rewards points.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 3,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "For shoppers in the United States looking to earn cash back and rewards on everyday purchases, several apps stand out for their reliability and ease of use. Rakuten is widely considered the best for online shopping due to its high cash back percentages and browser extension. Ibotta is the top choice for grocery shopping and in-store receipt scanning. Fetch Rewards is extremely user-friendly since it accepts receipts from almost any retailer for point accumulation. Finally, Capital One Shopping offers automated coupon codes and a rewarding loyalty program.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 4,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "For shoppers in the United States looking to earn cash back, gift cards, and rewards on everyday purchases, several apps stand out for their reliability and earning potential. Rakuten is widely considered one of the best for online shopping cash back. Ibotta is excellent for grocery shopping and in-store receipts. Fetch Rewards makes earning easy by accepting receipts from almost any store or restaurant, and Honey (by PayPal) helps automatically find and apply coupon codes while earning loyalty points.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 5,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Top shopping rewards apps in the United States compare across various features such as cash back percentages, payout thresholds, and redemption methods. Rakuten offers robust browser extensions and high cash back rates with quarterly payouts. Ibotta focuses on grocery and in-store receipt scanning with a $20 minimum payout. Fetch allows users to scan any receipt for points redeemable for gift cards, while Honey (PayPal) specializes in automatic coupon finding and a loyalty rewards program.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 1,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Top shopping rewards apps in the United States compare across cashback percentages, payout thresholds, and redemption features. Ibotta excels at grocery cashback with receipt scanning, Rakuten leads in online shopping percentage multipliers and browser extensions, and Fetch Rewards offers a gamified point system for scanning any receipt. None of these apps charge a user subscription fee, as they monetize through affiliate commissions and brand partnerships.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 2,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "When comparing top shopping rewards apps in the United States like Rakuten, Ibotta, and Fetch, the main differences lie in how you earn and the types of rewards offered. Rakuten focuses heavily on browser extension-based cash back for online shopping, offering percentage-based rebates across thousands of retailers. Ibotta specializes in grocery and in-store cash back, requiring users to scan receipts or link loyalty cards, with specific item offers that provide fixed dollar amounts. Fetch Rewards offers a more generalized receipt-scanning experience where users earn points for scanning almost any grocery or retail receipt, which can then be redeemed for gift cards. While Rakuten generally offers higher cash payouts for online purchases, Ibotta and Fetch require more active engagement with specific brand offers or everyday receipt uploads.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 3,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Top shopping rewards apps in the United States, such as Rakuten, Ibotta, and Fetch, offer various ways to save money and earn cash back. Rakuten is the leading option for online cash back, partnering with thousands of retailers and offering browser extensions for seamless activation. Ibotta specializes in grocery and in-store rewards, requiring receipt scanning or loyalty card linking, and frequently features specific brand cash-back offers. Fetch focuses on simplicity, allowing users to snap pictures of any receipt from any store to earn points, which can then be redeemed for gift cards without needing to clip specific offers. While Rakuten excels in percentage-based cash back on large e-commerce purchases, Ibotta and Fetch are better suited for everyday household and grocery shopping.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 4,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Top shopping rewards apps in the US like Rakuten, Ibotta, and Fetch offer different ways to save and earn cash back. Rakuten focuses on browser extensions and online cash back percentages, Ibotta specializes in grocery and in-store receipt scanning with specific item offers, and Fetch rewards users for scanning any grocery or retail receipt for points regardless of the brands purchased.",
+            "model": "gemini-3.5-flash-lite",
+            "repeat": 5,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [],
+            "mentioned": false,
+            "recommended": false
+          }
+        ],
+        "channel": "knowledge",
+        "planned": 10,
+        "samples": 10,
+        "sources": [],
+        "mentions": 0,
+        "questions": [
+          "What are the best options for shopping rewards apps in the United States?",
+          "How do the top options for shopping rewards apps in the United States compare on price and features?"
+        ],
+        "measuredAt": "2026-12-30T12:55:18.943967+00:00",
+        "modelLinks": [
+          {
+            "url": "https://www.rakuten.com",
+            "title": "Rakuten Official Website"
+          },
+          {
+            "url": "https://ibotta.com",
+            "title": "Ibotta Official Website"
+          },
+          {
+            "url": "https://fetch.com",
+            "title": "Fetch Official Website"
+          },
+          {
+            "url": "https://www.fetch.com",
+            "title": "Fetch Official Website"
+          },
+          {
+            "url": "https://www.shopkick.com",
+            "title": "Shopkick Official Website"
+          },
+          {
+            "url": "https://www.joinhoney.com",
+            "title": "PayPal Honey Official Website"
+          },
+          {
+            "url": "https://capitaloneshopping.com",
+            "title": "Capital One Shopping Official Website"
+          },
+          {
+            "url": "https://www.ibotta.com",
+            "title": "Ibotta Official Website"
+          }
+        ],
+        "ownCitations": 0,
+        "budgetStopped": false,
+        "groundedSamples": 0,
+        "recommendations": 0
+      },
+      {
+        "models": ["gpt-6-luna"],
+        "answers": [
+          {
+            "rank": null,
+            "text": "The best choice depends on how you shop; reward rates and offers change, so compare the actual offer before buying.\n\n- Rakuten — Best for online shopping. Start at a participating retailer through the app or browser extension to earn cash back; eligible coupons may stack. ([rakuten.com](https://www.rakuten.com/?utm_source=openai))\n- Ibotta — Best for groceries and specific products. Activate offers before shopping, then link a store loyalty account or submit an eligible receipt. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n- Fetch — Best for low-effort receipt rewards. Scan receipts or connect eligible online purchases to earn points redeemable for rewards such as gift cards. ([help.fetch.com](https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch?utm_source=openai))\n- Upside — Worth checking for gas, groceries, or restaurants when nearby participating merchants have good offers. Offers and locations vary. ([kiplinger.com](https://www.kiplinger.com/personal-finance/groceries/rewards-apps-that-can-help-you-save-on-gas-and-groceries?utm_source=openai))\n\nPractical approach: use Rakuten for online purchases and check Ibotta or Fetch for groceries; add Upside when its local offer beats your usual deal. Don’t buy extra just to earn rewards, and review what receipt or account data an app collects.\n",
+            "model": "gpt-6-luna",
+            "repeat": 1,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [
+              {
+                "end": 332,
+                "url": "https://www.rakuten.com/",
+                "start": 273,
+                "title": "Coupons, Promo Codes & Cash Back | Rakuten"
+              },
+              {
+                "end": 631,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 484,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 907,
+                "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+                "start": 788,
+                "title": "How to Earn Points on Fetch – Fetch"
+              },
+              {
+                "end": 1196,
+                "url": "https://www.kiplinger.com/personal-finance/groceries/rewards-apps-that-can-help-you-save-on-gas-and-groceries",
+                "start": 1050,
+                "title": "Rewards Apps That Can Help You Save on Gas and Groceries"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "There’s no single best app; the right choice depends on where you shop. Strong options in the U.S.:\n\n- **Rakuten** — Best for online shopping. Start at a participating retailer through Rakuten’s app, website, or browser extension to earn cash back; eligible in-store offers are available too. ([youtube.com](https://www.youtube.com/watch?v=LkXFmQ-bzPU&utm_source=openai))\n- **Ibotta** — Best for grocery rebates. Add offers before shopping, then link a store loyalty account or submit a receipt for eligible purchases. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n- **Fetch** — Best for easy receipt rewards. Scan eligible receipts for points, redeemable for rewards such as gift cards; points and offers vary. ([help.fetch.com](https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch?utm_source=openai))\n- **Upside** — Worth checking if you regularly buy gas or dine at participating local businesses; compare its offer with the price you’d otherwise pay. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client-next&deployableVersion=194&utm_source=openai))\n- **Capital One Shopping** — Handy for finding coupon codes and comparing prices online; rewards may be issued as gift cards, so check the redemption terms. ([thepennyhoarder.com](https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/?utm_source=openai))\n\nA practical setup: use Rakuten for online orders, Ibotta for grocery offers, and Fetch for receipts you’d submit anyway. Stack rewards only when the app’s terms allow it, and don’t buy extra just to earn points. Offers, payout rules, and eligible stores can change, so check the app before purchasing.\n",
+            "model": "gpt-6-luna",
+            "repeat": 2,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [
+              {
+                "end": 371,
+                "url": "https://www.youtube.com/watch?v=LkXFmQ-bzPU",
+                "start": 293,
+                "title": "Rakuten Explained: What It Is and How Cash Back Works - YouTube"
+              },
+              {
+                "end": 666,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 519,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 933,
+                "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+                "start": 814,
+                "title": "How to Earn Points on Fetch – Fetch"
+              },
+              {
+                "end": 1236,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client-next&deployableVersion=194",
+                "start": 1086,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              },
+              {
+                "end": 1508,
+                "url": "https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/",
+                "start": 1394,
+                "title": "Best Cash Back Apps and Sites for Shopping Rewards (2026)"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "The best choice depends on where you shop:\n\n- Rakuten — Best for online shopping at participating retailers. Start your shopping trip through Rakuten to earn cash back; payouts are typically quarterly. ([help.ebates.com](https://help.ebates.com/hc/en-us/articles/360002116927-Company-Overview?utm_source=openai))\n- Ibotta — Best for groceries and selected product offers. Add eligible offers before shopping, then follow the app’s steps to submit a receipt or link a store account. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/11086367058962-How-do-I-earn-cash-back-on-individual-item-offers-in-store-and-online?utm_source=openai))\n- Fetch — Best for low-effort receipt rewards. Scan eligible paper receipts or connect supported digital receipts; points can be redeemed for rewards in the app. ([fetch.com](https://fetch.com/faq?mf_ct_campaign=yahoo-synd-feed&utm_source=openai))\n- Upside — Worth checking for local gas, grocery, and restaurant offers; availability and savings vary by location. ([financebuzz.com](https://financebuzz.com/cash-back-apps?utm_source=openai))\n- Capital One Shopping — A useful extra for online coupon codes and price comparisons, though its rewards structure differs from straight cash back. ([thepennyhoarder.com](https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/?utm_source=openai))\n\nMy simple starter combo: Rakuten for online purchases, Ibotta for planned grocery offers, and Fetch for receipts. Compare the offer terms before buying, and don’t spend extra just to earn rewards. If you stack apps, check tracking rules—using another coupon or shopping link can sometimes prevent a purchase from tracking. ([itechguides.com](https://www.itechguides.com/best-cash-back-apps-and-rewards-4-options-for-different-shopping-habits/?utm_source=openai))\n",
+            "model": "gpt-6-luna",
+            "repeat": 3,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [
+              {
+                "end": 312,
+                "url": "https://help.ebates.com/hc/en-us/articles/360002116927-Company-Overview",
+                "start": 202,
+                "title": "Company Overview – Ebates"
+              },
+              {
+                "end": 647,
+                "url": "https://help.ibotta.com/hc/en-us/articles/11086367058962-How-do-I-earn-cash-back-on-individual-item-offers-in-store-and-online",
+                "start": 482,
+                "title": "How do I earn cash back on individual item offers in-store and online? – Ibotta"
+              },
+              {
+                "end": 895,
+                "url": "https://fetch.com/faq?mf_ct_campaign=yahoo-synd-feed",
+                "start": 810,
+                "title": "Fetch FAQs | How Does Fetch Work? | Using the App"
+              },
+              {
+                "end": 1089,
+                "url": "https://financebuzz.com/cash-back-apps",
+                "start": 1012,
+                "title": "5 Best Cash Back Apps [2026]: Spend Some, Earn Some"
+              },
+              {
+                "end": 1353,
+                "url": "https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/",
+                "start": 1239,
+                "title": "Best Cash Back Apps and Sites for Shopping Rewards (2026)"
+              },
+              {
+                "end": 1817,
+                "url": "https://www.itechguides.com/best-cash-back-apps-and-rewards-4-options-for-different-shopping-habits/",
+                "start": 1678,
+                "title": "Best Cash Back Apps: Compare Rakuten, Ibotta, Upside and Fetch"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "The best choice depends on how you shop:\n\n- Rakuten — Best for online shopping. Start at Rakuten or use its browser extension to earn cash back at participating stores; payouts are periodic, with several payout options. ([rakuten.com](https://www.rakuten.com/?utm_source=openai))\n- Ibotta — Best for groceries and household items. Activate offers before shopping, then link a store account or submit a receipt. Cash out to a bank, PayPal, or gift card after meeting its $20 withdrawal threshold and other requirements. ([home.ibotta.com](https://home.ibotta.com/how?utm_source=openai))\n- Fetch — Best for low-effort receipt rewards. Scan eligible receipts for points and redeem them for gift cards; individual receipts often earn modest rewards. ([fetch.com](https://fetch.com/faq?mf_ct_campaign=yahoo-synd-feed&utm_source=openai))\n- Upside — Worth considering for offers at participating gas stations, restaurants, and stores; check each offer’s terms and redemption method before purchasing.\n- Capital One Shopping or PayPal Honey — Useful for finding coupons and comparing prices online; treat rewards as a bonus, since offers and reward formats vary.\n\nPractical tip: use Rakuten for eligible online purchases and Fetch for eligible receipts, but check exclusions and tracking rules. Don’t buy something you wouldn’t otherwise want just to earn rewards, and review privacy settings before linking accounts.\n",
+            "model": "gpt-6-luna",
+            "repeat": 4,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [
+              {
+                "end": 279,
+                "url": "https://www.rakuten.com/",
+                "start": 220,
+                "title": "Coupons, Promo Codes & Cash Back | Rakuten"
+              },
+              {
+                "end": 585,
+                "url": "https://home.ibotta.com/how",
+                "start": 519,
+                "title": "How to Get Cash Back from Shopping Online & In-Store - Ibotta"
+              },
+              {
+                "end": 831,
+                "url": "https://fetch.com/faq?mf_ct_campaign=yahoo-synd-feed",
+                "start": 746,
+                "title": "Fetch FAQs | How Does Fetch Work? | Using the App"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "The best fit depends on what and where you shop:\n\n- Rakuten — Best for online shopping. Start at Rakuten or use its browser extension to earn cash back at participating stores; it also finds some coupons. ([rakuten.com](https://www.rakuten.com/?utm_source=openai))\n- Ibotta — Best for groceries. Add eligible offers before buying, then link a store loyalty account or submit a receipt. Good if its offers match items you already buy. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n- Fetch — Best for easy receipt rewards. Scan eligible receipts or connect accounts for some online purchases; points redeem for rewards, often gift cards. ([help.fetch.com](https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch?utm_source=openai))\n- Upside — Worth considering for gas and participating local businesses; offers and value vary by location.\n- PayPal Honey — Handy for trying coupon codes at online checkout, with rewards available on some eligible purchases.\n\nMy simple starting combo: Rakuten for online orders, Ibotta for grocery offers, and Fetch for receipts. Check each app’s offer rules and redemption options, and don’t buy extra just to earn rewards. Cash-back rates and offers change, so compare before checkout.\n",
+            "model": "gpt-6-luna",
+            "repeat": 5,
+            "question": "What are the best options for shopping rewards apps in the United States?",
+            "citations": [
+              {
+                "end": 264,
+                "url": "https://www.rakuten.com/",
+                "start": 205,
+                "title": "Coupons, Promo Codes & Cash Back | Rakuten"
+              },
+              {
+                "end": 581,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 434,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 857,
+                "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+                "start": 738,
+                "title": "How to Earn Points on Fetch – Fetch"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "The leading U.S. shopping-rewards apps are generally free to download and use; the main trade-off is how you earn and redeem rewards. Offers and rates change, so check the app before buying.\n\n• Rakuten — Best for online shopping. Shop through its app, site, or browser extension to earn cash back at participating retailers. Rewards are typically paid quarterly; it’s less useful for everyday in-store purchases. ([fetch.com](https://fetch.com/blog/smart-shopping/best-online-shopping-rewards-apps-top-picks?utm_source=openai))\n• Ibotta — Best for groceries and specific products. Activate item offers before shopping, then link a store account or submit a receipt. Cash out starts at $20, to a bank, PayPal, or gift card. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n• Fetch — Best for low-effort receipt rewards. Submit eligible receipts or earn on selected brands and online purchases; rewards are points redeemable for gift cards, not straightforward cash back. ([help.fetch.com](https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch?utm_source=openai))\n• Upside — Best for participating gas stations, restaurants, and grocery stores. Claim local offers and follow the app’s redemption steps; cash-out options include PayPal, bank transfer, or gift cards. Offers vary by location. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103&utm_source=openai))\n• Capital One Shopping or Honey — Best for browser-based coupon finding and price comparisons. They can reduce checkout prices or award platform-specific rewards, but are less focused on direct cash back across everyday shopping. ([fetch.com](https://fetch.com/blog/smart-shopping/best-online-shopping-rewards-apps-top-picks?utm_source=openai))\n\nQuick pick: Rakuten for online purchases, Ibotta for planned grocery offers, Fetch for scanning receipts, and Upside for local fuel or dining deals. You can often combine an app with card rewards, but read each offer’s exclusions and tracking rules.\n",
+            "model": "gpt-6-luna",
+            "repeat": 1,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [
+              {
+                "end": 527,
+                "url": "https://fetch.com/blog/smart-shopping/best-online-shopping-rewards-apps-top-picks",
+                "start": 413,
+                "title": "Best online shopping rewards apps: 6 top picks for 2026"
+              },
+              {
+                "end": 870,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 723,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 1188,
+                "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+                "start": 1069,
+                "title": "How to Earn Points on Fetch – Fetch"
+              },
+              {
+                "end": 1566,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+                "start": 1416,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              },
+              {
+                "end": 1911,
+                "url": "https://fetch.com/blog/smart-shopping/best-online-shopping-rewards-apps-top-picks",
+                "start": 1797,
+                "title": "Best online shopping rewards apps: 6 top picks for 2026"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "For shoppers in the U.S., the main options are generally free to use; the trade-off is how you earn rewards and what you can redeem.\n\nRakuten: Best for online shopping. Shop through its app, website, or browser extension to earn cash back at participating retailers; it also offers coupons and some linked-card in-store deals. Cash out by PayPal or check. Rates vary by store and offer. ([apps.apple.com](https://apps.apple.com/us/app/rakuten-cash-back-deals/id723134859?utm_source=openai))\n\nIbotta: Best for groceries and specific products. Activate offers before shopping, then submit a receipt or link a store loyalty account. It offers cash back on eligible grocery purchases and online shopping, with redemption through cash or gift cards. The catch: you need to match offers to what you buy. ([home.ibotta.com](https://home.ibotta.com/features/mobile-app?utm_source=openai))\n\nFetch: Best for low-effort receipt rewards. Scan eligible receipts from many kinds of stores and earn points, typically redeemable for gift cards. No need to select offers first, but rewards are points rather than straightforward cash back; receipt limits and redemption minimums apply. ([fetch.com](https://fetch.com/faq?utm_source=openai))\n\nUpside: Best for gas, with offers also available at some restaurants and grocery stores. Claim an offer and follow its instructions to earn cash back; availability and rewards depend on location and merchant. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103&utm_source=openai))\n\nBottom line: choose Rakuten for online purchases, Ibotta for planned grocery deals, Fetch for easy receipt scanning, or Upside if fuel is a big expense. Compare the actual offer before buying—rewards vary, and a deal only helps if it fits your normal spending.\n",
+            "model": "gpt-6-luna",
+            "repeat": 2,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [
+              {
+                "end": 490,
+                "url": "https://apps.apple.com/us/app/rakuten-cash-back-deals/id723134859",
+                "start": 387,
+                "title": "‎Rakuten: Cash Back & Deals App - App Store"
+              },
+              {
+                "end": 880,
+                "url": "https://home.ibotta.com/features/mobile-app",
+                "start": 798,
+                "title": "Mobile App - Cash Back App on iOS & Android - Ibotta"
+              },
+              {
+                "end": 1223,
+                "url": "https://fetch.com/faq",
+                "start": 1169,
+                "title": "Fetch FAQs | How Does Fetch Work? | Using the App"
+              },
+              {
+                "end": 1584,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+                "start": 1434,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Most major shopping-rewards apps are free to download and use; the main “cost” is time, offer restrictions, and sharing purchase data. Rewards vary by retailer and promotion, so compare the offer before buying.\n\nRakuten: Best for online shopping. Earns cash back when you start at participating retailers through its site, app, or browser extension. Pays out periodically; rates vary by store. ([rakuten.com](https://www.rakuten.com/blog/rakuten-explained-how-it-works-every-way-you-can-shop/?utm_source=openai))\n\nIbotta: Best for groceries and selected products. Add offers before shopping, then link a store loyalty account or submit a receipt. Rewards are cash back, but you need to shop for eligible items and meet withdrawal requirements. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n\nFetch: Best for simple receipt rewards. Scan eligible receipts or connect supported online accounts; earn points redeemable for in-app rewards, generally gift cards—not unrestricted cash. ([help.fetch.com](https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch?utm_source=openai))\n\nUpside: Best for gas and participating local restaurants or grocery stores. Claim an offer and follow its payment instructions; cash back is offer-specific and availability depends on location. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103&utm_source=openai))\n\nQuick take: Choose Rakuten for online retail, Ibotta for planned grocery offers, Fetch for low-effort receipt points, and Upside for local fuel deals. Apps can sometimes be stacked, but check exclusions and tracking rules.\n",
+            "model": "gpt-6-luna",
+            "repeat": 3,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [
+              {
+                "end": 512,
+                "url": "https://www.rakuten.com/blog/rakuten-explained-how-it-works-every-way-you-can-shop/",
+                "start": 394,
+                "title": "Rakuten Explained: How It Works + Every Way You Can Shop | Rakuten Blog"
+              },
+              {
+                "end": 891,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 744,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 1200,
+                "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+                "start": 1081,
+                "title": "How to Earn Points on Fetch – Fetch"
+              },
+              {
+                "end": 1546,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+                "start": 1396,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "The leading U.S. shopping-rewards apps are generally free; the main differences are where you shop, how much effort you’ll spend, and whether rewards come as cash or points. Actual earnings vary by retailer, offer, and purchase.\n\nRakuten — $0. Strong for online shopping: start purchases through its app or browser extension to earn retailer-specific cash back; also has some in-store and dining offers. Pays by PayPal or check. Best for frequent online shoppers. ([apps.apple.com](https://apps.apple.com/us/app/rakuten-cash-back-deals/id723134859?utm_source=openai))\n\nIbotta — $0. Best for groceries and selected everyday purchases. Activate offers before shopping, then link a store account or submit a receipt. Rewards are cash back; the app also offers online shopping. Requires more offer-checking than receipt-only apps. ([home.ibotta.com](https://home.ibotta.com/features/mobile-app?utm_source=openai))\n\nFetch — $0. Easiest for broad receipt scanning: earn points on eligible receipts and featured brands, then redeem for gift cards. It also has online-shopping rewards. Convenient, but points aren’t the same as cash back. ([play.google.com](https://play.google.com/store/apps/details?gl=US&hl=en_US&id=com.fetchrewards.fetchrewards.hop&utm_source=openai))\n\nUpside — $0. Most useful for participating gas stations, restaurants, and grocery stores. Claim local offers and follow the app’s instructions; rewards can be redeemed through supported payout options. Best if you regularly shop at participating locations. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103&utm_source=openai))\n\nBottom line: choose Rakuten for online purchases, Ibotta for grocery deals, Fetch for low-effort receipts, or Upside for fuel and local offers. You can often combine an app reward with a sale or credit-card rewards, but check each offer’s terms and tracking requirements.\n",
+            "model": "gpt-6-luna",
+            "repeat": 4,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [
+              {
+                "end": 567,
+                "url": "https://apps.apple.com/us/app/rakuten-cash-back-deals/id723134859",
+                "start": 464,
+                "title": "‎Rakuten: Cash Back & Deals App - App Store"
+              },
+              {
+                "end": 909,
+                "url": "https://home.ibotta.com/features/mobile-app",
+                "start": 827,
+                "title": "Mobile App - Cash Back App on iOS & Android - Ibotta"
+              },
+              {
+                "end": 1264,
+                "url": "https://play.google.com/store/apps/details?gl=US&hl=en_US&id=com.fetchrewards.fetchrewards.hop",
+                "start": 1131,
+                "title": "Fetch: Earn Rewards Every Day - Apps on Google Play"
+              },
+              {
+                "end": 1673,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+                "start": 1523,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          },
+          {
+            "rank": null,
+            "text": "Most major shopping-rewards apps are free to join; the main “cost” is time, offer restrictions, and sometimes waiting to redeem. Cash-back rates and offers change by merchant and date.\n\n• Rakuten — Best for online shopping. Free; shop through its app, website, or browser extension at participating stores to earn cash back. Also has some card-linked in-store offers. Typically pays out quarterly; good if you remember to start purchases through Rakuten. ([thepennyhoarder.com](https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/?utm_source=openai))\n\n• Ibotta — Best for grocery rebates. Free; activate item-specific offers before buying, then link a loyalty account or submit a receipt. Offers can be worthwhile on products you already buy, but require more effort; cash out at $20 to a bank, PayPal, or gift card. ([help.ibotta.com](https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App?utm_source=openai))\n\n• Fetch — Best for low-effort receipt rewards. Free; scan eligible receipts and earn points, with extra offers for selected products and online shopping. Points redeem for gift cards, so rewards aren’t the same as cash back. ([play.google.com](https://play.google.com/store/apps/details?gl=US&hl=en&id=com.fetchrewards.fetchrewards.hop&utm_source=openai))\n\n• Upside — Best for gas and participating local businesses. Free; claim an offer, buy from the listed merchant, and follow its redemption steps. Useful when nearby offers match purchases you’d make anyway; availability and amounts vary. ([nerdwallet.com](https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103&utm_source=openai))\n\nBottom line: choose Rakuten for online retail, Ibotta for targeted grocery savings, Fetch for easy receipt points, or Upside for fuel/local offers. You can sometimes stack apps, but check each offer’s rules and don’t buy extra just to earn rewards.\n",
+            "model": "gpt-6-luna",
+            "repeat": 5,
+            "question": "How do the top options for shopping rewards apps in the United States compare on price and features?",
+            "citations": [
+              {
+                "end": 569,
+                "url": "https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/",
+                "start": 455,
+                "title": "Best Cash Back Apps and Sites for Shopping Rewards (2026)"
+              },
+              {
+                "end": 983,
+                "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+                "start": 836,
+                "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+              },
+              {
+                "end": 1340,
+                "url": "https://play.google.com/store/apps/details?gl=US&hl=en&id=com.fetchrewards.fetchrewards.hop",
+                "start": 1210,
+                "title": "Fetch: Earn Rewards Every Day - Apps on Google Play"
+              },
+              {
+                "end": 1729,
+                "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+                "start": 1579,
+                "title": "7 of the Best Cash-Back Apps - NerdWallet"
+              }
+            ],
+            "mentioned": false,
+            "recommended": false
+          }
+        ],
+        "channel": "web",
+        "planned": 10,
+        "samples": 10,
+        "sources": [
+          {
+            "url": "https://www.rakuten.com/",
+            "title": "Coupons, Promo Codes & Cash Back | Rakuten"
+          },
+          {
+            "url": "https://help.ibotta.com/hc/en-us/articles/360008385000-How-does-Ibotta-work-A-Step-By-Step-Guide-for-the-App",
+            "title": "How does Ibotta work? A Step-By-Step Guide for the App – Ibotta"
+          },
+          {
+            "url": "https://help.fetch.com/hc/en-us/articles/115015863848-How-to-Earn-Points-on-Fetch",
+            "title": "How to Earn Points on Fetch – Fetch"
+          },
+          {
+            "url": "https://www.kiplinger.com/personal-finance/groceries/rewards-apps-that-can-help-you-save-on-gas-and-groceries",
+            "title": "Rewards Apps That Can Help You Save on Gas and Groceries"
+          },
+          {
+            "url": "https://www.youtube.com/watch?v=LkXFmQ-bzPU",
+            "title": "Rakuten Explained: What It Is and How Cash Back Works - YouTube"
+          },
+          {
+            "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client-next&deployableVersion=194",
+            "title": "7 of the Best Cash-Back Apps - NerdWallet"
+          },
+          {
+            "url": "https://www.thepennyhoarder.com/make-money/quick-money/cash-back-sites/",
+            "title": "Best Cash Back Apps and Sites for Shopping Rewards (2026)"
+          },
+          {
+            "url": "https://help.ebates.com/hc/en-us/articles/360002116927-Company-Overview",
+            "title": "Company Overview – Ebates"
+          },
+          {
+            "url": "https://help.ibotta.com/hc/en-us/articles/11086367058962-How-do-I-earn-cash-back-on-individual-item-offers-in-store-and-online",
+            "title": "How do I earn cash back on individual item offers in-store and online? – Ibotta"
+          },
+          {
+            "url": "https://fetch.com/faq?mf_ct_campaign=yahoo-synd-feed",
+            "title": "Fetch FAQs | How Does Fetch Work? | Using the App"
+          },
+          {
+            "url": "https://financebuzz.com/cash-back-apps",
+            "title": "5 Best Cash Back Apps [2026]: Spend Some, Earn Some"
+          },
+          {
+            "url": "https://www.itechguides.com/best-cash-back-apps-and-rewards-4-options-for-different-shopping-habits/",
+            "title": "Best Cash Back Apps: Compare Rakuten, Ibotta, Upside and Fetch"
+          },
+          {
+            "url": "https://home.ibotta.com/how",
+            "title": "How to Get Cash Back from Shopping Online & In-Store - Ibotta"
+          },
+          {
+            "url": "https://fetch.com/blog/smart-shopping/best-online-shopping-rewards-apps-top-picks",
+            "title": "Best online shopping rewards apps: 6 top picks for 2026"
+          },
+          {
+            "url": "https://www.nerdwallet.com/finance/learn/cash-back-apps?deployableName=article-client&deployableVersion=1.1.1103",
+            "title": "7 of the Best Cash-Back Apps - NerdWallet"
+          },
+          {
+            "url": "https://apps.apple.com/us/app/rakuten-cash-back-deals/id723134859",
+            "title": "‎Rakuten: Cash Back & Deals App - App Store"
+          }
+        ],
+        "mentions": 0,
+        "questions": [
+          "What are the best options for shopping rewards apps in the United States?",
+          "How do the top options for shopping rewards apps in the United States compare on price and features?"
+        ],
+        "measuredAt": "2026-12-30T12:55:18.946158+00:00",
+        "modelLinks": [],
+        "ownCitations": 0,
+        "budgetStopped": false,
+        "groundedSamples": 10,
+        "recommendations": 0
+      }
+    ],
+    "mentions": 0,
+    "questions": [
+      "What are the best options for shopping rewards apps in the United States?",
+      "How do the top options for shopping rewards apps in the United States compare on price and features?"
+    ],
+    "measuredAt": "2026-12-30T12:55:18.942833+00:00",
+    "modelLinks": [],
+    "ownCitations": 0,
+    "budgetStopped": false,
+    "groundedSamples": 10,
+    "recommendations": 0,
+    "input": {
+      "mode": "category",
+      "site": "salemorning.com",
+      "brand": "SaleMorning",
+      "topic": "shopping rewards apps",
+      "country": "US",
+      "language": "en",
+      "secondTopic": ""
+    }
+  }
+}

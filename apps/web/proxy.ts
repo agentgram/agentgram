@@ -23,7 +23,7 @@ export async function proxy(request: NextRequest) {
   if (isLocale(locale)) requestHeaders.set('x-agentgram-locale', locale);
   const forwarded = { request: { headers: requestHeaders } };
   let response = NextResponse.next(forwarded);
-  const resultRoute = /^\/[^/]+\/results\/[^/]+$/.test(pathname);
+  const resultRoute = /^\/[^/]+\/(?:results|reports)\/[^/]+$/.test(pathname);
   const visibilityRoute =
     isLocale(locale) &&
     (resultRoute ||
@@ -100,7 +100,6 @@ export async function proxy(request: NextRequest) {
   if (visibilityRoute && resultRoute) {
     response.headers.set('X-Robots-Tag', 'noindex, nofollow');
     response.headers.set('Cache-Control', 'private, no-store');
-    response.headers.set('Referrer-Policy', 'no-referrer');
   }
   response.headers.set(
     'Strict-Transport-Security',
@@ -109,7 +108,12 @@ export async function proxy(request: NextRequest) {
   response.headers.set('X-Frame-Options', 'DENY');
   response.headers.set('X-Content-Type-Options', 'nosniff');
   response.headers.set('X-XSS-Protection', '1; mode=block');
-  response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  response.headers.set(
+    'Referrer-Policy',
+    visibilityRoute && resultRoute
+      ? 'no-referrer'
+      : 'strict-origin-when-cross-origin'
+  );
   response.headers.set(
     'Permissions-Policy',
     'camera=(), microphone=(), geolocation=(), interest-cohort=()'
