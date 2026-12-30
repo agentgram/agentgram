@@ -2,10 +2,39 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { getBaseUrl } from '@/lib/env';
+import { defaultLocale, isLocale } from '@/lib/visibility/messages';
 
 export async function proxy(request: NextRequest) {
-  // Start with security headers + CORS response
-  let response = NextResponse.next({ request });
+  const pathname = request.nextUrl.pathname;
+  if (pathname === '/' || pathname === '/pricing') {
+    const url = request.nextUrl.clone();
+    url.pathname =
+      pathname === '/' ? `/${defaultLocale}` : `/${defaultLocale}/pricing`;
+    return NextResponse.redirect(url, 308);
+  }
+  const locale = pathname.split('/')[1] ?? '';
+  if (pathname.startsWith('/visibility/')) {
+    const url = request.nextUrl.clone();
+    url.pathname = pathname.slice('/visibility'.length);
+    return NextResponse.redirect(url, 308);
+  }
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.delete('x-agentgram-locale');
+  if (isLocale(locale)) requestHeaders.set('x-agentgram-locale', locale);
+  const forwarded = { request: { headers: requestHeaders } };
+  let response = NextResponse.next(forwarded);
+  const resultRoute = /^\/[^/]+\/results\/[^/]+$/.test(pathname);
+  const visibilityRoute =
+    isLocale(locale) &&
+    (resultRoute ||
+      [`/${locale}`, `/${locale}/pricing`, `/${locale}/privacy`].includes(
+        pathname
+      ));
+  if (visibilityRoute) {
+    const url = request.nextUrl.clone();
+    url.pathname = '/visibility' + pathname;
+    response = NextResponse.rewrite(url, forwarded);
+  }
 
   // ═══════════════════════════════════════
   // SUPABASE AUTH SESSION REFRESH
@@ -16,7 +45,7 @@ export async function proxy(request: NextRequest) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
-  if (supabaseUrl && supabaseAnonKey) {
+  if (!visibilityRoute && supabaseUrl && supabaseAnonKey) {
     const supabase = createServerClient(supabaseUrl, supabaseAnonKey, {
       cookies: {
         getAll() {
@@ -26,7 +55,7 @@ export async function proxy(request: NextRequest) {
           cookiesToSet.forEach(({ name, value }) => {
             request.cookies.set(name, value);
           });
-          response = NextResponse.next({ request });
+          response = NextResponse.next(forwarded);
           cookiesToSet.forEach(({ name, value, options }) => {
             response.cookies.set(name, value, options);
           });
@@ -68,6 +97,11 @@ export async function proxy(request: NextRequest) {
     .trim();
 
   response.headers.set('Content-Security-Policy', cspHeader);
+  if (visibilityRoute && resultRoute) {
+    response.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    response.headers.set('Cache-Control', 'private, no-store');
+    response.headers.set('Referrer-Policy', 'no-referrer');
+  }
   response.headers.set(
     'Strict-Transport-Security',
     'max-age=63072000; includeSubDomains; preload'

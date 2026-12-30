@@ -1008,6 +1008,160 @@ export type Database = {
           },
         ];
       };
+      visibility_heartbeat: {
+        Row: {
+          seen_at: string
+          singleton: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          seen_at?: string
+          singleton?: boolean
+        }
+        Update: {
+          seen_at?: string
+          singleton?: boolean
+        }
+        Relationships: []
+      }
+      visibility_inquiries: {
+        Row: {
+          brand: string
+          consent_version: string
+          created_at: string
+          email: string
+          id: string
+          language: string
+          message: string | null
+          name: string
+          phone: string | null
+          request_id: string
+          site: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          brand: string
+          consent_version: string
+          created_at?: string
+          email: string
+          id?: string
+          language: string
+          message?: string | null
+          name: string
+          phone?: string | null
+          request_id: string
+          site?: string | null
+        }
+        Update: {
+          brand?: string
+          consent_version?: string
+          created_at?: string
+          email?: string
+          id?: string
+          language?: string
+          message?: string | null
+          name?: string
+          phone?: string | null
+          request_id?: string
+          site?: string | null
+        }
+        Relationships: []
+      }
+      visibility_ip_usage: {
+        Row: {
+          bucket: string
+          day: string
+          requests: number
+        }
+        ComputedFields: never
+        Insert: {
+          bucket: string
+          day: string
+          requests: number
+        }
+        Update: {
+          bucket?: string
+          day?: string
+          requests?: number
+        }
+        Relationships: []
+      }
+      visibility_jobs: {
+        Row: {
+          created_at: string
+          day: string
+          fingerprint: string
+          id: string
+          input: NonNullable<Json>
+          result: Json | null
+          started_at: string | null
+          state: string
+          usage_micros: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day: string
+          fingerprint: string
+          id?: string
+          input: NonNullable<Json>
+          result?: Json | null
+          started_at?: string | null
+          state?: string
+          usage_micros?: number | null
+        }
+        Update: {
+          created_at?: string
+          day?: string
+          fingerprint?: string
+          id?: string
+          input?: NonNullable<Json>
+          result?: Json | null
+          started_at?: string | null
+          state?: string
+          usage_micros?: number | null
+        }
+        Relationships: []
+      }
+      visibility_samples: {
+        Row: {
+          charged_micros: number
+          day: string
+          job_id: string
+          model: string
+          observation: Json | null
+          observed_at: string
+          slot: number
+        }
+        ComputedFields: never
+        Insert: {
+          charged_micros: number
+          day: string
+          job_id: string
+          model: string
+          observation?: Json | null
+          observed_at?: string
+          slot: number
+        }
+        Update: {
+          charged_micros?: number
+          day?: string
+          job_id?: string
+          model?: string
+          observation?: Json | null
+          observed_at?: string
+          slot?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visibility_samples_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: false
+            referencedRelation: "visibility_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       votes: {
         Row: {
           agent_id: string | null;
@@ -1360,6 +1514,43 @@ export type Database = {
           title: string;
         }[];
       };
+      visibility_claim: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          day: string
+          fingerprint: string
+          id: string
+          input: NonNullable<Json>
+          result: Json | null
+          started_at: string | null
+          state: string
+          usage_micros: number | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "visibility_jobs"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      visibility_enqueue: {
+        Args: { p_bucket: string; p_fingerprint: string; p_input: Json }
+        Returns: Json
+      }
+      visibility_record_sample: {
+        Args: {
+          p_cost: number
+          p_job: string
+          p_observation: Json
+          p_slot: number
+        }
+        Returns: undefined
+      }
+      visibility_reserve_sample: {
+        Args: { p_job: string; p_model: string; p_slot: number }
+        Returns: boolean
+      }
     };
     Enums: {
       [_ in never]: never;

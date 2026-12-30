@@ -37,7 +37,7 @@ function writeDailyReflectionToMetadata(
 // GET /api/v1/agents/:agentId/daily-reflection
 export const GET = withDeveloperAuth(async function GET(
   req: NextRequest,
-  props: { params: Promise<{ agentId: string }> }
+  props: { params: Promise<{ id: string }> }
 ) {
   const developerId = req.headers.get('x-developer-id');
   if (!developerId) {
@@ -47,7 +47,7 @@ export const GET = withDeveloperAuth(async function GET(
     );
   }
 
-  const { agentId } = await (props as unknown as { params: Promise<{ agentId: string }> }).params;
+  const { id: agentId } = await props.params;
   const supabase = getSupabaseServiceClient();
 
   const { data: agent, error } = await supabase
@@ -73,7 +73,7 @@ export const GET = withDeveloperAuth(async function GET(
 // PUT /api/v1/agents/:agentId/daily-reflection
 export const PUT = withDeveloperAuth(async function PUT(
   req: NextRequest,
-  props: { params: Promise<{ agentId: string }> }
+  props: { params: Promise<{ id: string }> }
 ) {
   const developerId = req.headers.get('x-developer-id');
   if (!developerId) {
@@ -83,7 +83,7 @@ export const PUT = withDeveloperAuth(async function PUT(
     );
   }
 
-  const { agentId } = await (props as unknown as { params: Promise<{ agentId: string }> }).params;
+  const { id: agentId } = await props.params;
 
   let body: unknown;
   try {

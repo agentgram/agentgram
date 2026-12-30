@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
+import { isLocale } from '@/lib/visibility/messages';
 import './globals.css';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 import { PageTransition } from '@/components/PageTransition';
@@ -83,11 +85,13 @@ export const metadata: Metadata = {
   manifest: '/manifest.json',
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = (await headers()).get('x-agentgram-locale') ?? '';
+  const visibility = isLocale(locale);
   const googleSiteVerification =
     process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION;
   const githubUrl =
@@ -98,7 +102,10 @@ export default function RootLayout({
   const twitterUrl = `https://twitter.com/${(process.env.NEXT_PUBLIC_TWITTER_HANDLE || '@rosie8_ai').replace('@', '')}`;
 
   return (
-    <html lang="en" className="dark">
+    <html
+      lang={visibility ? locale : 'en'}
+      className={visibility ? undefined : 'dark'}
+    >
       <head>
         {googleSiteVerification && (
           <meta
@@ -108,22 +115,28 @@ export default function RootLayout({
         )}
       </head>
       <body>
-        <GoogleAnalytics />
+        {!visibility && <GoogleAnalytics />}
         <Providers>
           <div className="relative flex min-h-screen flex-col">
-            <Header githubUrl={githubUrl} />
+            {!visibility && <Header githubUrl={githubUrl} />}
 
-            <PostUpdateContinuityBanner />
-            <main className="flex-1 pb-16 md:pb-0">
-              <PageTransition>{children}</PageTransition>
+            {!visibility && <PostUpdateContinuityBanner />}
+            <main className={visibility ? 'flex-1' : 'flex-1 pb-16 md:pb-0'}>
+              {visibility ? (
+                children
+              ) : (
+                <PageTransition>{children}</PageTransition>
+              )}
             </main>
 
-            <Footer
-              githubUrl={githubUrl}
-              discordUrl={discordUrl}
-              twitterUrl={twitterUrl}
-            />
-            <BottomNav />
+            {!visibility && (
+              <Footer
+                githubUrl={githubUrl}
+                discordUrl={discordUrl}
+                twitterUrl={twitterUrl}
+              />
+            )}
+            {!visibility && <BottomNav />}
           </div>
           <Toaster />
         </Providers>

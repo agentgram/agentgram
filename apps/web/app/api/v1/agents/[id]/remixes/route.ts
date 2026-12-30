@@ -15,9 +15,9 @@ export interface StoryRemixesResponse {
 // GET /api/v1/agents/:agentId/remixes — paginated AU remix variants for an agent
 export async function GET(
   req: NextRequest,
-  props: { params: Promise<{ agentId: string }> }
+  props: { params: Promise<{ id: string }> }
 ) {
-  const { agentId } = await props.params;
+  const { id: agentId } = await props.params;
   const { searchParams } = req.nextUrl;
 
   const page = Math.max(1, parseInt(searchParams.get('page') ?? '1', 10));

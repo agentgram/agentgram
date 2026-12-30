@@ -73,9 +73,9 @@ function matchRules(rules: LorebookRuleEntry[]): MatchedLorebookEntry[] {
 
 export async function GET(
   req: NextRequest,
-  props: { params: Promise<{ agentId: string }> }
+  props: { params: Promise<{ id: string }> }
 ) {
-  const { agentId } = await props.params;
+  const { id: agentId } = await props.params;
   const message = req.nextUrl.searchParams.get('message') ?? '';
 
   const supabase = getSupabaseServiceClient();
