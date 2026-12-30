@@ -20,7 +20,7 @@ const en = {
   knowledgeTitle: 'What AI already knows',
   webTitle: 'When AI searches the web',
   smallSample:
-    'Five repeats per question and model are a small sample. Treat these counts as a snapshot.',
+    'Five repeats per question and model are a small sample. Treat these counts as a snapshot. Counts are answers whose text names the brand. Recommended means the model also chose that brand as a pick.',
   nextStep: 'One thing to try',
   rank: 'Explicit recommendation rank',
   share: 'Open this result with a private link',
@@ -125,7 +125,7 @@ const en = {
     'The questions, models or method changed since last week, so the change is left blank.',
   compared: 'Both weeks used the same questions, market and models.',
   weeklySample:
-    'Each question is asked five times per model. A few points can move by chance.',
+    'Each question is asked five times per model. A few points can move by chance. Counts are answers whose text names the brand. Recommended means the model also chose that brand as a pick.',
   nextMeasurement: 'Next measurement',
   planned: 'Planned for the week of {date}',
   unfinished: '{count} of {total} questions measured so far.',
@@ -170,7 +170,7 @@ export const messages = {
     knowledgeTitle: 'AI가 이미 알고 있는 정도',
     webTitle: 'AI가 검색해서 답할 때',
     smallSample:
-      '질문과 모델당 5회 반복은 작은 표본입니다. 이 숫자는 이번 측정의 결과로 봐 주세요.',
+      '질문과 모델당 5회 반복은 작은 표본입니다. 이 숫자는 이번 측정의 결과로 봐 주세요. 횟수는 답변 본문에 이름이 나온 답의 수입니다. 추천은 그중 모델이 추천으로 꼽은 답만 셉니다.',
     nextStep: '다음에 해볼 일',
     rank: '답변에 명시된 추천 순위',
     share: '비공개 주소에서 결과 다시 열기',
@@ -276,7 +276,7 @@ export const messages = {
       '지난주와 질문, 모델 또는 측정 방법이 달라 변화량을 비워 두었습니다.',
     compared: '두 주 모두 같은 질문, 시장, 모델로 측정했습니다.',
     weeklySample:
-      '질문마다 모델당 5번 묻습니다. 몇 %p 차이는 우연히 생길 수 있습니다.',
+      '질문마다 모델당 5번 묻습니다. 몇 %p 차이는 우연히 생길 수 있습니다. 횟수는 답변 본문에 이름이 나온 답의 수입니다. 추천은 그중 모델이 추천으로 꼽은 답만 셉니다.',
     nextMeasurement: '다음 측정',
     planned: '{date} 주에 측정 예정',
     unfinished: '질문 {total}개 중 {count}개까지 측정했습니다.',
