@@ -500,3 +500,15 @@
     display: block;
   }
 }
+
+.shared {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.nextStep h4 {
+  font-weight: 700;
+}

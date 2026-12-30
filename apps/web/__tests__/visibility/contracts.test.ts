@@ -87,8 +87,14 @@ describe('measured example', () => {
     for (const locale of locales) {
       const example = saleMorningExamples[locale];
       expect(example.questions).toEqual(buyerQuestions(example.input));
-      expect(example.answers).toHaveLength(example.samples);
-      expect(example.brands.length).toBeGreaterThan(0);
+      expect(example.channels?.map((data) => data.channel)).toEqual([
+        'knowledge',
+        'web',
+      ]);
+      for (const data of example.channels ?? []) {
+        expect(data.answers).toHaveLength(data.samples);
+        expect(data.brands.length).toBeGreaterThan(0);
+      }
     }
   });
 });

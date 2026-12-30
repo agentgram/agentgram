@@ -215,9 +215,7 @@ export function DiagnosticForm({
           <button type="submit">
             {copy.review} <span aria-hidden="true">↗</span>
           </button>
-          <p className={styles.note}>
-            {copy.scope} {copy.channelsPreparing}
-          </p>
+          <p className={styles.note}>{copy.scope}</p>
         </form>
       )}
       {draft && prompts && (

@@ -18,6 +18,10 @@ import type {
 } from '@/lib/visibility/result';
 import styles from './visibility.module.css';
 
+// Providers write citations as Markdown links and use bold marks. Show links and plain words.
+const plain = (text: string) =>
+  text.replace(/\*\*/g, '').replace(/^#{1,6}\s+/gm, '');
+
 function AnswerText({
   text,
   citations = [],
@@ -25,6 +29,7 @@ function AnswerText({
   text: string;
   citations?: Citation[];
 }) {
+  // Offsets count Unicode code points.
   const characters = [...text];
   const fragments: { text: string; citation: Citation }[] = [];
   let cursor = 0;
@@ -35,23 +40,30 @@ function AnswerText({
       citation.end > characters.length
     )
       continue;
-    fragments.push({
-      text: characters.slice(cursor, citation.end).join(''),
-      citation,
-    });
+    const cited = characters.slice(citation.start, citation.end).join('');
+    const end =
+      citation.start >= cursor && cited.includes('](')
+        ? citation.start
+        : citation.end;
+    fragments.push({ text: characters.slice(cursor, end).join(''), citation });
     cursor = citation.end;
   }
   return (
     <p>
       {fragments.map(({ text, citation }, index) => (
         <Fragment key={index}>
-          {text}{' '}
-          <a href={citation.url} target="_blank" rel="noreferrer">
-            {citation.title || citation.url}
+          {plain(text)}{' '}
+          <a
+            href={citation.url}
+            title={citation.title || undefined}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {new URL(citation.url).hostname.replace(/^www\./, '')}
           </a>
         </Fragment>
       ))}
-      {characters.slice(cursor).join('')}
+      {plain(characters.slice(cursor).join(''))}
     </p>
   );
 }
@@ -159,12 +171,10 @@ export function OriginalAnswers({
 
 function ChannelReport({
   data,
-  input,
   locale,
   channel,
 }: {
   data: Measurement;
-  input: Result['input'];
   locale: Locale;
   channel: ReportChannel;
 }) {
@@ -213,15 +223,8 @@ function ChannelReport({
                 : copy.citationUnavailable}
             </dd>
           </div>
-          {typeof data.searchRequests === 'number' && (
-            <div>
-              <dt>{copy.searches}</dt>
-              <dd>{data.searchRequests}</dd>
-            </div>
-          )}
         </dl>
       </div>
-      <p className={styles.note}>{copy.smallSample}</p>
       <div className={styles.reportSections}>
         <div>
           <h4>{copy.competitors}</h4>
@@ -270,30 +273,12 @@ function ChannelReport({
         </div>
         <dl className={styles.details}>
           <div>
-            <dt>{copy.brand}</dt>
-            <dd>
-              {input.brand} · {input.site}
-            </dd>
-          </div>
-          <div>
-            <dt>{copy.market}</dt>
-            <dd>
-              {languageNames[input.language]} · {copy[input.country]}
-            </dd>
-          </div>
-          <div>
             <dt>{copy.model}</dt>
             <dd>{data.models.join(', ')}</dd>
           </div>
           <div>
             <dt>{copy.measured}</dt>
             <dd>{measured} KST</dd>
-          </div>
-          <div>
-            <dt>{copy.prompt}</dt>
-            {data.questions.map((question) => (
-              <dd key={question}>{question}</dd>
-            ))}
           </div>
         </dl>
       </div>
@@ -340,28 +325,52 @@ export function VisibilityReport({
             : ('knowledge' as const),
         },
       ];
-  const step = nextStepFor(channels.map(stepInput), result.input.country);
+  const { input } = result;
+  const step = nextStepFor(channels.map(stepInput), input.country);
+  const copy = messages[locale];
   return (
     <>
-      {result.budgetStopped && <p>{messages[locale].daily_limit}</p>}
+      {result.budgetStopped && <p>{copy.daily_limit}</p>}
       {channels.map((data) => (
         <ChannelReport
           key={data.channel}
           data={data}
-          input={result.input}
           locale={locale}
           channel={data.channel}
         />
       ))}
-      {step && (
-        <NextStepCard
-          step={step}
-          brand={result.input.brand}
-          site={result.input.site}
-          locale={locale}
-          title={messages[locale].nextStep}
-        />
-      )}
+      <div className={styles.shared}>
+        <p className={styles.note}>{copy.smallSample}</p>
+        {step && (
+          <NextStepCard
+            step={step}
+            brand={input.brand}
+            site={input.site}
+            locale={locale}
+            title={copy.nextStep}
+          />
+        )}
+        <dl className={styles.details}>
+          <div>
+            <dt>{copy.brand}</dt>
+            <dd>
+              {input.brand} · {input.site}
+            </dd>
+          </div>
+          <div>
+            <dt>{copy.market}</dt>
+            <dd>
+              {languageNames[input.language]} · {copy[input.country]}
+            </dd>
+          </div>
+          <div>
+            <dt>{copy.prompt}</dt>
+            {result.questions.map((question) => (
+              <dd key={question}>{question}</dd>
+            ))}
+          </div>
+        </dl>
+      </div>
     </>
   );
 }

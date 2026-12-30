@@ -16,11 +16,9 @@ const en = {
   already_measured:
     'This domain already has a diagnostic for this market and answer language. Reopen the saved result or submit the same inputs.',
   original: 'Open all {count} model answers',
-  channelsPreparing: 'Live web search is reported separately when available.',
   resultTitle: 'Your visibility report',
   knowledgeTitle: 'What AI already knows',
-  webTitle: 'Live web search',
-  searches: 'Recorded billable searches',
+  webTitle: 'When AI searches the web',
   smallSample:
     'Five repeats per question and model are a small sample. Treat these counts as a snapshot.',
   nextStep: 'One thing to try',
@@ -52,9 +50,9 @@ const en = {
   failed: 'We couldn’t collect a valid answer. Try again later.',
   disconnect: 'The connection was interrupted. Try again in a moment.',
   scope:
-    'This baseline uses model API answers without live search. It may differ from consumer AI search. Enter public brand information only.',
+    'We measure model API answers in two ways and report them separately: what the model already knows, and what it answers after searching the web. Consumer AI apps may answer differently. Enter public brand information only.',
   unverified: 'Links supplied by the model, without independent verification',
-  citationUnavailable: 'Not measured without live search',
+  citationUnavailable: 'Not applicable without search',
   secondTopic: 'Second question (optional)',
   recommendation: 'Answers recommending the brand',
   ownCitation: 'Answers citing the brand website',
@@ -67,7 +65,7 @@ const en = {
   measured: 'Measured at',
   prompt: 'Question asked',
   methodology:
-    'We repeat two questions five times with each of two models. Mention, recommendation, and first-party citation rates use only valid answers.',
+    'We ask two questions five times with each of two models. One answers from what it already knows and the other searches the web first. Each rate counts valid answers only, and the two are never added together.',
   market: 'Market',
   report: 'Ask about a paid weekly report',
   contact:
@@ -168,12 +166,9 @@ export const messages = {
     already_measured:
       '이 도메인은 해당 시장과 답변 언어로 이미 진단했습니다. 저장한 결과 주소를 열거나 동일한 입력으로 요청해 주세요.',
     original: '모델 답변 원문 {count}개 열어 보기',
-    channelsPreparing:
-      '실시간 웹 검색 측정이 가능한 경우 결과를 따로 표시합니다.',
     resultTitle: '브랜드 노출 진단 결과',
     knowledgeTitle: 'AI가 이미 알고 있는 정도',
-    webTitle: '실시간 웹 검색',
-    searches: '확인된 과금 검색 횟수',
+    webTitle: 'AI가 검색해서 답할 때',
     smallSample:
       '질문과 모델당 5회 반복은 작은 표본입니다. 이 숫자는 이번 측정의 결과로 봐 주세요.',
     nextStep: '다음에 해볼 일',
@@ -206,9 +201,9 @@ export const messages = {
     failed: '유효한 답변을 얻지 못했습니다. 잠시 후 다시 시도해 주세요.',
     disconnect: '연결이 끊겼습니다. 잠시 후 다시 시도해 주세요.',
     scope:
-      '실시간 검색 없이 모델 API 답변을 측정합니다. 실제 AI 검색 화면의 결과와 다를 수 있습니다. 공개 가능한 브랜드 정보만 입력해 주세요.',
+      '모델 API 답변을 두 가지로 나눠 잽니다. AI가 이미 알고 있는 정도와 웹을 검색해서 답할 때입니다. 실제 AI 앱의 답과 다를 수 있습니다. 공개 가능한 브랜드 정보만 입력해 주세요.',
     unverified: '모델이 답변에 제시한 미검증 링크',
-    citationUnavailable: '실시간 검색을 켜지 않아 미측정',
+    citationUnavailable: '검색 없이 답해 해당 없음',
     secondTopic: '두 번째 질문 (선택)',
     recommendation: '브랜드를 추천한 답변',
     ownCitation: '자사 웹사이트를 인용한 답변',
@@ -221,7 +216,7 @@ export const messages = {
     measured: '측정 시각',
     prompt: '측정 질문',
     methodology:
-      '질문 두 개를 두 모델에 다섯 번씩 묻습니다. 언급률, 추천률, 자사 도메인 인용률은 각각 유효 답변만 분모로 삼습니다.',
+      '질문 두 개를 두 모델에 다섯 번씩 묻습니다. 하나는 아는 대로 답하고, 하나는 웹을 검색한 뒤 답합니다. 비율은 유효 답변만으로 계산하고 두 결과를 합치지 않습니다.',
     market: '측정 기준',
     report: '유료 주간 리포트 문의',
     contact:

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { countRecommendedBrands } from '@/lib/visibility/brand-aggregation';
-import observations from '@/lib/visibility/sample-recommendations.json';
+import observations from './fixtures/observed-recommendations.json';
 
 describe('brand aggregation across stored SaleMorning observations', () => {
   it('combines Korean names while removing ranks and descriptive text', () => {
