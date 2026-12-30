@@ -1008,6 +1008,37 @@ export type Database = {
           },
         ];
       };
+      visibility_customers: {
+        Row: {
+          brand: string
+          closed_at: string | null
+          created_at: string
+          id: string
+          is_sample: boolean
+          link_hash: string
+          site: string
+        }
+        ComputedFields: never
+        Insert: {
+          brand: string
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          link_hash: string
+          site: string
+        }
+        Update: {
+          brand?: string
+          closed_at?: string | null
+          created_at?: string
+          id?: string
+          is_sample?: boolean
+          link_hash?: string
+          site?: string
+        }
+        Relationships: []
+      }
       visibility_heartbeat: {
         Row: {
           seen_at: string
@@ -1037,6 +1068,7 @@ export type Database = {
           language: string
           message: string | null
           name: string
+          notified_at: string | null
           phone: string | null
           request_id: string
           site: string | null
@@ -1051,6 +1083,7 @@ export type Database = {
           language: string
           message?: string | null
           name: string
+          notified_at?: string | null
           phone?: string | null
           request_id: string
           site?: string | null
@@ -1064,6 +1097,7 @@ export type Database = {
           language?: string
           message?: string | null
           name?: string
+          notified_at?: string | null
           phone?: string | null
           request_id?: string
           site?: string | null
@@ -1129,6 +1163,51 @@ export type Database = {
         }
         Relationships: []
       }
+      visibility_panels: {
+        Row: {
+          aliases: NonNullable<Json>
+          competitors: NonNullable<Json>
+          country: string
+          created_at: string
+          customer_id: string
+          id: string
+          language: string
+          questions: NonNullable<Json>
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          aliases?: NonNullable<Json>
+          competitors?: NonNullable<Json>
+          country: string
+          created_at?: string
+          customer_id: string
+          id?: string
+          language: string
+          questions: NonNullable<Json>
+          version: number
+        }
+        Update: {
+          aliases?: NonNullable<Json>
+          competitors?: NonNullable<Json>
+          country?: string
+          created_at?: string
+          customer_id?: string
+          id?: string
+          language?: string
+          questions?: NonNullable<Json>
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visibility_panels_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "visibility_customers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       visibility_samples: {
         Row: {
           charged_micros: number
@@ -1164,6 +1243,76 @@ export type Database = {
             columns: ["job_id"]
             isOneToOne: false
             referencedRelation: "visibility_jobs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      visibility_weekly_jobs: {
+        Row: {
+          job_id: string
+          question: number
+          run_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          job_id: string
+          question: number
+          run_id: string
+        }
+        Update: {
+          job_id?: string
+          question?: number
+          run_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visibility_weekly_jobs_job_id_fkey"
+            columns: ["job_id"]
+            isOneToOne: true
+            referencedRelation: "visibility_jobs"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "visibility_weekly_jobs_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "visibility_weekly_runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      visibility_weekly_runs: {
+        Row: {
+          created_at: string
+          id: string
+          next_action: Json | null
+          panel_id: string
+          week: string
+          work_done: Json | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          next_action?: Json | null
+          panel_id: string
+          week: string
+          work_done?: Json | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          next_action?: Json | null
+          panel_id?: string
+          week?: string
+          work_done?: Json | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "visibility_weekly_runs_panel_id_fkey"
+            columns: ["panel_id"]
+            isOneToOne: false
+            referencedRelation: "visibility_panels"
             referencedColumns: ["id"]
           },
         ]
@@ -1558,6 +1707,7 @@ export type Database = {
         Args: { p_job: string; p_model: string; p_slot: number }
         Returns: boolean
       }
+      visibility_weekly_start: { Args: { p_panel: string }; Returns: Json }
     };
     Enums: {
       [_ in never]: never;

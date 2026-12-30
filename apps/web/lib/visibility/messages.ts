@@ -15,7 +15,7 @@ const en = {
   industry: 'Industry or buying need',
   already_measured:
     'This domain already has a diagnostic for this market and answer language. Reopen the saved result or submit the same inputs.',
-  original: 'Model answers',
+  original: 'Open all {count} model answers',
   channelsPreparing: 'Live web search is reported separately when available.',
   resultTitle: 'Your visibility report',
   knowledgeTitle: 'What AI already knows',
@@ -24,10 +24,6 @@ const en = {
   smallSample:
     'Five repeats per question and model are a small sample. Treat these counts as a snapshot.',
   nextStep: 'One thing to try',
-  nextEvidence:
-    '{competitor} appeared in {count} of {total} answers. {brand} did not appear in this sample.',
-  nextAction:
-    'Publish a short page that explains how your offer meets the need in one of these questions.',
   rank: 'Explicit recommendation rank',
   share: 'Open this result with a private link',
   diagnosis: 'Free diagnostic',
@@ -58,7 +54,7 @@ const en = {
   scope:
     'This baseline uses model API answers without live search. It may differ from consumer AI search. Enter public brand information only.',
   unverified: 'Links supplied by the model, without independent verification',
-  citationUnavailable: 'Live citations were not measured.',
+  citationUnavailable: 'Not measured without live search',
   secondTopic: 'Second question (optional)',
   recommendation: 'Answers recommending the brand',
   ownCitation: 'Answers citing the brand website',
@@ -95,6 +91,58 @@ const en = {
   sitePlaceholder: 'salemorning.com',
   topicPlaceholder: 'e.g. shopping rewards apps',
   legacy: 'Account and billing',
+  evidence: 'Evidence',
+  noGuarantee: 'This does not guarantee a recommendation.',
+  stepAccess:
+    'Check that {site}/robots.txt and any noindex tag allow search crawlers such as Googlebot and OAI-SearchBot.',
+  stepAccessWhy:
+    '{brand} was mentioned in {count} of {total} answers. AI that searches the web can only use pages its crawler is allowed to read, so this comes first.',
+  stepCitation:
+    'Check that the pages about your offer on {site} can be crawled and indexed.',
+  stepCitationWhy:
+    '{brand} was mentioned in {count} of {total} answers, and none cited {site}.',
+  stepFacts:
+    'Add figures and their sources to the page that answers this question: “{question}”',
+  stepFactsWhy:
+    '{brand} was mentioned for another question, but in {count} of {total} answers here. In a benchmark study, adding statistics, quotations and sources made a page more visible in generated answers. The effect varied by topic.',
+  stepRecommend:
+    'On your comparison page, back up price, features and conditions with figures and sources.',
+  stepRecommendWhy:
+    'Of {total} answers mentioning {brand}, {count} recommended it. In a benchmark study, adding statistics, quotations and sources made a page more visible in generated answers. The effect varied by topic.',
+  stepVerify:
+    'Open the cited pages and check that prices and features in the answers match them.',
+  stepVerifyWhy:
+    '{count} of {total} answers cited {site}. Research on AI search found that a cited page does not always support the sentence next to it.',
+  weeklyReport: 'Weekly AI visibility report',
+  weekOf: 'Week of {date}',
+  otherWeeks: 'Weeks',
+  sampleData: 'Test data. These numbers were made up to check this screen.',
+  thisWeek: 'This week',
+  lastWeek: 'Last week',
+  change: 'Change',
+  points: '{value} pp',
+  noPrevious:
+    'This is the first comparable measurement. Changes appear after the next one.',
+  conditionsChanged:
+    'The questions, models or method changed since last week, so the change is left blank.',
+  compared: 'Both weeks used the same questions, market and models.',
+  weeklySample:
+    'Each question is asked five times per model. A few points can move by chance.',
+  nextMeasurement: 'Next measurement',
+  planned: 'Planned for the week of {date}',
+  unfinished: '{count} of {total} questions measured so far.',
+  notMeasured: 'No answers have been collected for this week yet.',
+  byQuestion: 'By question',
+  byModel: 'By model',
+  trackedCompetitors: 'Competitors',
+  mentionShort: 'Mentioned',
+  recommendShort: 'Recommended',
+  citeShort: 'Cited our site',
+  workDone: 'Fixed last week',
+  noWorkDone: 'Nothing was recorded.',
+  thisWeekAction: 'One thing to do this week',
+  noAction: 'This result does not support a specific step yet.',
+  item: 'Item',
 };
 
 type Messages = Record<keyof typeof en, string>;
@@ -119,7 +167,7 @@ export const messages = {
     industry: '업종 또는 구매 목적',
     already_measured:
       '이 도메인은 해당 시장과 답변 언어로 이미 진단했습니다. 저장한 결과 주소를 열거나 동일한 입력으로 요청해 주세요.',
-    original: '모델 답변 원문',
+    original: '모델 답변 원문 {count}개 열어 보기',
     channelsPreparing:
       '실시간 웹 검색 측정이 가능한 경우 결과를 따로 표시합니다.',
     resultTitle: '브랜드 노출 진단 결과',
@@ -129,10 +177,6 @@ export const messages = {
     smallSample:
       '질문과 모델당 5회 반복은 작은 표본입니다. 이 숫자는 이번 측정의 결과로 봐 주세요.',
     nextStep: '다음에 해볼 일',
-    nextEvidence:
-      '{competitor}은(는) 유효 응답 {total}개 중 {count}개에 나왔고, {brand}은(는) 이번 표본에 나오지 않았습니다.',
-    nextAction:
-      '측정 질문 중 하나를 골라, 그 요구를 우리 서비스가 어떻게 충족하는지 설명하는 짧은 페이지를 공개해 보세요.',
     rank: '답변에 명시된 추천 순위',
     share: '비공개 주소에서 결과 다시 열기',
     diagnosis: '무료 진단',
@@ -164,7 +208,7 @@ export const messages = {
     scope:
       '실시간 검색 없이 모델 API 답변을 측정합니다. 실제 AI 검색 화면의 결과와 다를 수 있습니다. 공개 가능한 브랜드 정보만 입력해 주세요.',
     unverified: '모델이 답변에 제시한 미검증 링크',
-    citationUnavailable: '실시간 검색 인용은 미측정입니다.',
+    citationUnavailable: '실시간 검색을 켜지 않아 미측정',
     secondTopic: '두 번째 질문 (선택)',
     recommendation: '브랜드를 추천한 답변',
     ownCitation: '자사 웹사이트를 인용한 답변',
@@ -201,8 +245,68 @@ export const messages = {
     sitePlaceholder: 'salemorning.com',
     topicPlaceholder: '예. 쇼핑 리워드 앱',
     legacy: '계정 및 결제',
+    evidence: '근거',
+    noGuarantee: '추천이나 노출을 보장하지는 않습니다.',
+    stepAccess:
+      '{site}/robots.txt와 noindex 설정이 Googlebot, OAI-SearchBot 같은 검색 수집기를 막고 있지 않은지 확인해 보세요.',
+    stepAccessWhy:
+      '유효 응답 {total}개 중 {brand} 언급은 {count}개입니다. 웹을 검색하는 AI는 수집이 허용된 페이지만 쓸 수 있어서 이것부터 확인합니다.',
+    stepCitation:
+      '{site}에서 서비스를 설명하는 페이지가 수집되고 색인되는지 확인해 보세요.',
+    stepCitationWhy:
+      '유효 응답 {total}개 중 {brand} 언급은 {count}개인데, {site} 인용은 없습니다.',
+    stepFacts:
+      '이 질문에 답하는 페이지에 수치와 그 출처를 넣어 보세요. “{question}”',
+    stepFactsWhy:
+      '다른 질문에는 {brand} 언급이 있지만 이 질문에서는 {total}개 중 {count}개입니다. 한 벤치마크 연구에서 통계, 인용문, 출처를 더한 페이지가 생성형 답변에 더 잘 드러났습니다. 효과는 주제마다 달랐습니다.',
+    stepRecommend:
+      '비교 페이지의 가격, 기능, 이용 조건에 수치와 출처를 붙여 보세요.',
+    stepRecommendWhy:
+      '{brand} 언급 답변 {total}개 중 추천은 {count}개입니다. 한 벤치마크 연구에서 통계, 인용문, 출처를 더한 페이지가 생성형 답변에 더 잘 드러났습니다. 효과는 주제마다 달랐습니다.',
+    stepVerify:
+      '인용된 페이지를 열어 답변에 나온 가격과 기능이 맞는지 확인해 보세요.',
+    stepVerifyWhy:
+      '답변 {total}개 중 {count}개에 {site} 인용이 있습니다. AI 검색 연구에서 인용된 페이지가 바로 옆 문장을 뒷받침하지 않는 경우가 확인됐습니다.',
+    weeklyReport: 'AI 검색 노출 주간 리포트',
+    weekOf: '{date} 주',
+    otherWeeks: '주 선택',
+    sampleData: '시험 자료입니다. 화면을 확인하려고 지어낸 숫자입니다.',
+    thisWeek: '이번 주',
+    lastWeek: '지난주',
+    change: '변화',
+    points: '{value}%p',
+    noPrevious:
+      '비교할 지난주 측정이 없습니다. 다음 측정부터 변화가 표시됩니다.',
+    conditionsChanged:
+      '지난주와 질문, 모델 또는 측정 방법이 달라 변화량을 비워 두었습니다.',
+    compared: '두 주 모두 같은 질문, 시장, 모델로 측정했습니다.',
+    weeklySample:
+      '질문마다 모델당 5번 묻습니다. 몇 %p 차이는 우연히 생길 수 있습니다.',
+    nextMeasurement: '다음 측정',
+    planned: '{date} 주에 측정 예정',
+    unfinished: '질문 {total}개 중 {count}개까지 측정했습니다.',
+    notMeasured: '이번 주 답변을 아직 모으지 않았습니다.',
+    byQuestion: '질문별',
+    byModel: '모델별',
+    trackedCompetitors: '경쟁사',
+    mentionShort: '언급',
+    recommendShort: '추천',
+    citeShort: '자사 인용',
+    workDone: '지난주에 고친 일',
+    noWorkDone: '기록한 작업이 없습니다.',
+    thisWeekAction: '이번 주에 할 일 한 가지',
+    noAction: '이번 결과만으로 권할 만한 근거 있는 작업이 없습니다.',
+    item: '항목',
   },
 } satisfies Record<string, Messages>;
+
+export const fill = (
+  template: string,
+  values: Record<string, string | number>
+) =>
+  template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    String(values[key] ?? match)
+  );
 
 export type Locale = keyof typeof messages;
 export const locales = Object.keys(messages) as [Locale, ...Locale[]];

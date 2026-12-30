@@ -5,9 +5,9 @@ import observations from '@/lib/visibility/sample-recommendations.json';
 describe('brand aggregation across stored SaleMorning observations', () => {
   it('combines Korean names while removing ranks and descriptive text', () => {
     const brands = countRecommendedBrands(observations.ko, '세일모닝', 'ko');
-    expect(brands).toContainEqual({ name: '샵백', count: 15 });
-    expect(brands).toContainEqual({ name: '캐시워크', count: 14 });
-    expect(brands).toContainEqual({ name: '엘포인트', count: 6 });
+    expect(brands).toContainEqual({ name: '샵백', count: 14 });
+    expect(brands).toContainEqual({ name: 'OK캐쉬백', count: 11 });
+    expect(brands).toContainEqual({ name: '캐시워크', count: 4 });
     expect(
       brands.some(({ name }) =>
         /\d위|ShopBack|샵백코리아|오케이캐쉬백|[()]/i.test(name)
@@ -18,7 +18,7 @@ describe('brand aggregation across stored SaleMorning observations', () => {
   it('combines English rank variants and aliases while retaining the brand text', () => {
     const brands = countRecommendedBrands(observations.en, 'SaleMorning', 'en');
     expect(brands).toContainEqual({ name: 'Rakuten', count: 20 });
-    expect(brands).toContainEqual({ name: 'Fetch', count: 20 });
+    expect(brands).toContainEqual({ name: 'Fetch', count: 19 });
     expect(
       brands.some(({ name }) => /rank|by PayPal|Fetch Rewards/.test(name))
     ).toBe(false);

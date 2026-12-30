@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buyerQuestions } from '@/lib/visibility/questions';
 
 import { diagnosticInput, inquiryInput } from '@/lib/visibility/input';
-import { messages } from '@/lib/visibility/messages';
+import { saleMorningExamples } from '@/lib/visibility/examples';
+import { locales, messages } from '@/lib/visibility/messages';
 
 const sample = {
   brand: 'SaleMorning',
@@ -78,5 +79,16 @@ describe('buyer questions', () => {
       'What are the best options for expense management software in the United States?',
       'How do the top options for expense management software in the United States compare on price and features?',
     ]);
+  });
+});
+
+describe('measured example', () => {
+  it('shows real answers to the questions the diagnostic asks today', () => {
+    for (const locale of locales) {
+      const example = saleMorningExamples[locale];
+      expect(example.questions).toEqual(buyerQuestions(example.input));
+      expect(example.answers).toHaveLength(example.samples);
+      expect(example.brands.length).toBeGreaterThan(0);
+    }
   });
 });

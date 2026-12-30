@@ -368,3 +368,135 @@
 .site .channelTitle {
   font-size: clamp(19px, 3vw, 26px);
 }
+
+.nextStep a {
+  text-decoration: underline;
+}
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.answers > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  text-decoration: underline;
+}
+.answers h4 {
+  margin-block: 16px 4px;
+  font-weight: 700;
+}
+.weeklyReport {
+  max-width: 960px;
+  margin-inline: auto;
+  padding-block: clamp(28px, 5vw, 64px);
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.weeklyReport h1 {
+  font-size: clamp(30px, 4vw, 48px);
+}
+.weeklyReport h1 span {
+  display: block;
+  font-size: 0.6em;
+  letter-spacing: -0.03em;
+  margin-top: 6px;
+}
+.sampleData {
+  padding: 12px 16px;
+  border: 1px solid #b58a00;
+  border-radius: 10px;
+  background: #fff4cc;
+  font-weight: 700;
+}
+.weeks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+}
+.weeks a {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.weeks a[aria-current] {
+  background: #e1ebd8;
+  font-weight: 700;
+}
+.market {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+  padding: clamp(16px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+}
+.workNotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.workNotes p {
+  white-space: pre-wrap;
+}
+.comparison {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.comparison caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 6px;
+}
+.comparison th,
+.comparison td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: top;
+}
+.comparison thead th,
+.comparison td {
+  overflow-wrap: normal;
+}
+.comparison td:last-child {
+  white-space: nowrap;
+}
+.comparison th:first-child {
+  width: 42%;
+  text-align: left;
+  font-weight: 400;
+}
+.comparison tbody th.group {
+  width: auto;
+  padding-top: 14px;
+  border-bottom: 0;
+  font-weight: 700;
+}
+.comparison thead th {
+  font-size: 13px;
+  color: var(--muted);
+}
+.comparison small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.comparison th small {
+  display: block;
+}
+@media (max-width: 760px) {
+  .workNotes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .comparison td small {
+    display: block;
+  }
+}

@@ -1,9 +1,15 @@
 import { Fragment } from 'react';
 import {
+  fill,
   languageNames,
   messages,
   type Locale,
 } from '@/lib/visibility/messages';
+import {
+  nextStepFor,
+  type NextStep,
+  type StepInput,
+} from '@/lib/visibility/next-step';
 import type {
   Citation,
   Measurement,
@@ -50,6 +56,107 @@ function AnswerText({
   );
 }
 
+const stepCopy = {
+  access: ['stepAccess', 'stepAccessWhy'],
+  citation: ['stepCitation', 'stepCitationWhy'],
+  facts: ['stepFacts', 'stepFactsWhy'],
+  recommend: ['stepRecommend', 'stepRecommendWhy'],
+  verify: ['stepVerify', 'stepVerifyWhy'],
+} as const satisfies Record<
+  NextStep['kind'],
+  readonly [keyof (typeof messages)['en'], keyof (typeof messages)['en']]
+>;
+
+export function NextStepCard({
+  step,
+  brand,
+  site,
+  locale,
+  title,
+}: {
+  step: NextStep;
+  brand: string;
+  site: string;
+  locale: Locale;
+  title: string;
+}) {
+  const copy = messages[locale];
+  const [action, reason] = stepCopy[step.kind];
+  const values = {
+    brand,
+    site,
+    count: step.count,
+    total: step.total,
+    question: step.question ?? '',
+  };
+  return (
+    <aside className={styles.nextStep}>
+      <h4>{title}</h4>
+      <p>{fill(copy[action], values)}</p>
+      <p className={styles.note}>
+        {fill(copy[reason], values)} {copy.noGuarantee}
+      </p>
+      <p className={styles.note}>
+        {copy.evidence} ·{' '}
+        {step.evidence.map((source, index) => (
+          <Fragment key={source.url}>
+            {index > 0 && ', '}
+            <a href={source.url} target="_blank" rel="noreferrer">
+              {source.title}
+            </a>
+          </Fragment>
+        ))}
+      </p>
+    </aside>
+  );
+}
+
+export type OriginalAnswer = {
+  model: string;
+  question: string;
+  repeat: number;
+  text: string;
+  rank?: number | null;
+  citations?: Citation[];
+};
+
+export function OriginalAnswers({
+  answers,
+  locale,
+}: {
+  answers: OriginalAnswer[];
+  locale: Locale;
+}) {
+  const copy = messages[locale];
+  if (!answers.length) return null;
+  const questions = [...new Set(answers.map((answer) => answer.question))];
+  return (
+    <details className={styles.answers}>
+      <summary>{fill(copy.original, { count: answers.length })}</summary>
+      {questions.map((question) => (
+        <section key={question}>
+          <h4>{question}</h4>
+          {answers
+            .filter((answer) => answer.question === question)
+            .map((answer) => (
+              <details key={`${answer.model}-${answer.repeat}`}>
+                <summary>
+                  {answer.model} · {answer.repeat}
+                </summary>
+                {typeof answer.rank === 'number' && (
+                  <p>
+                    {copy.rank} · {answer.rank}
+                  </p>
+                )}
+                <AnswerText text={answer.text} citations={answer.citations} />
+              </details>
+            ))}
+        </section>
+      ))}
+    </details>
+  );
+}
+
 function ChannelReport({
   data,
   input,
@@ -70,20 +177,6 @@ function ChannelReport({
     timeStyle: 'short',
     timeZone: 'Asia/Seoul',
   }).format(new Date(data.measuredAt));
-  const competitor = data.brands[0];
-  const nextStep =
-    data.samples >= 5 && !data.mentions && competitor && competitor.count >= 2
-      ? copy.nextEvidence.replace(
-          /\{(competitor|count|total|brand)\}/g,
-          (_, key: string) =>
-            ({
-              competitor: competitor.name,
-              count: String(competitor.count),
-              total: String(data.samples),
-              brand: input.brand,
-            })[key] ?? ''
-        )
-      : null;
   return (
     <section className={styles.result}>
       <h2 className={styles.channelTitle}>
@@ -129,13 +222,6 @@ function ChannelReport({
         </dl>
       </div>
       <p className={styles.note}>{copy.smallSample}</p>
-      {nextStep && (
-        <aside className={styles.nextStep}>
-          <h4>{copy.nextStep}</h4>
-          <p>{copy.nextAction}</p>
-          <p className={styles.note}>{nextStep}</p>
-        </aside>
-      )}
       <div className={styles.reportSections}>
         <div>
           <h4>{copy.competitors}</h4>
@@ -153,19 +239,23 @@ function ChannelReport({
           ) : (
             <p>{copy.none}</p>
           )}
-          <h4>{copy.sources}</h4>
-          {data.sources.length ? (
-            <ul className={styles.sources}>
-              {data.sources.map((source) => (
-                <li key={source.url}>
-                  <a href={source.url} target="_blank" rel="noreferrer">
-                    {source.title || new URL(source.url).hostname}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p>{data.groundedSamples ? copy.none : copy.citationUnavailable}</p>
+          {!!data.groundedSamples && (
+            <>
+              <h4>{copy.sources}</h4>
+              {data.sources.length ? (
+                <ul className={styles.sources}>
+                  {data.sources.map((source) => (
+                    <li key={source.url}>
+                      <a href={source.url} target="_blank" rel="noreferrer">
+                        {source.title || new URL(source.url).hostname}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p>{copy.none}</p>
+              )}
+            </>
           )}
           {!!data.modelLinks.length && (
             <>
@@ -207,26 +297,30 @@ function ChannelReport({
           </div>
         </dl>
       </div>
-      {!!data.answers.length && (
-        <section className={styles.answers}>
-          <h4>{copy.original}</h4>
-          {data.answers.map((answer, index) => (
-            <details key={`${answer.model}-${index}`}>
-              <summary>
-                {answer.model} · {answer.repeat} · {answer.question}
-              </summary>
-              {answer.rank !== null && (
-                <p>
-                  {copy.rank} · {answer.rank}
-                </p>
-              )}
-              <AnswerText text={answer.text} citations={answer.citations} />
-            </details>
-          ))}
-        </section>
-      )}
+      <OriginalAnswers answers={data.answers} locale={locale} />
     </section>
   );
+}
+
+function stepInput(data: Measurement & { channel: ReportChannel }): StepInput {
+  const judged = data.answers.every(
+    (answer) => typeof answer.mentioned === 'boolean'
+  );
+  return {
+    ...data,
+    questions: judged
+      ? data.questions.map((text) => {
+          const answers = data.answers.filter(
+            (answer) => answer.question === text
+          );
+          return {
+            text,
+            samples: answers.length,
+            mentions: answers.filter((answer) => answer.mentioned).length,
+          };
+        })
+      : undefined,
+  };
 }
 
 export function VisibilityReport({
@@ -246,6 +340,7 @@ export function VisibilityReport({
             : ('knowledge' as const),
         },
       ];
+  const step = nextStepFor(channels.map(stepInput), result.input.country);
   return (
     <>
       {result.budgetStopped && <p>{messages[locale].daily_limit}</p>}
@@ -258,6 +353,15 @@ export function VisibilityReport({
           channel={data.channel}
         />
       ))}
+      {step && (
+        <NextStepCard
+          step={step}
+          brand={result.input.brand}
+          site={result.input.site}
+          locale={locale}
+          title={messages[locale].nextStep}
+        />
+      )}
     </>
   );
 }
