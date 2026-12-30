@@ -1,3 +1,4 @@
+import { countLegacyScreenVisit } from '@/lib/legacy-screen-visits';
 import Link from 'next/link';
 import {
   BarChart3,
@@ -33,6 +34,7 @@ function formatTimestamp(value: string) {
 
 export default async function DashboardAnalyticsPage() {
   const analytics = await getPlatformAnalyticsSnapshot();
+  await countLegacyScreenVisit('analytics');
 
   return (
     <div className="space-y-8">
