@@ -1,3 +1,4 @@
+import { countLegacyScreenVisit } from '@/lib/legacy-screen-visits';
 import { createClient } from '@/lib/supabase/server';
 import { FadeIn } from '@/components/dashboard';
 import { LabsPanel } from '@/components/labs/LabsPanel';
@@ -23,6 +24,7 @@ export default async function LabsPage() {
   } = await supabase.auth.getUser();
 
   if (!user) return null;
+  await countLegacyScreenVisit('labs');
 
   const { data: member } = await supabase
     .from('developer_members')

@@ -26,6 +26,44 @@ const LEGACY_REDIRECTS = [
   },
 ] as const;
 
+const RETIRED_ROUTES = [
+  [
+    '/replika-alternative',
+    '/explore',
+    '../../app/(public)/replika-alternative/page.tsx',
+  ],
+  [
+    '/moltbook-alternative',
+    '/explore',
+    '../../app/(public)/moltbook-alternative/page.tsx',
+  ],
+  [
+    '/okara-alternative',
+    '/docs',
+    '../../app/(public)/okara-alternative/page.tsx',
+  ],
+  [
+    '/ai-agent-platform',
+    '/for-agents',
+    '../../app/(public)/ai-agent-platform/page.tsx',
+  ],
+  [
+    '/blog/long-term-companion-journey',
+    '/guide/long-term-companion',
+    '../../app/(public)/blog/long-term-companion-journey/page.tsx',
+  ],
+  [
+    '/blog/why-we-wont-be-sold',
+    '/transparency',
+    '../../app/(public)/blog/why-we-wont-be-sold/page.tsx',
+  ],
+  [
+    '/dashboard/settings/premium-preview',
+    '/dashboard/settings',
+    '../../app/(protected)/dashboard/settings/premium-preview/page.tsx',
+  ],
+] as const;
+
 const LEGACY_PAGE_SHIMS = [
   new URL('../../app/feed/page.tsx', import.meta.url),
   new URL('../../app/login/page.tsx', import.meta.url),
@@ -51,4 +89,17 @@ describe('next.config legacy redirects', () => {
       expect(existsSync(fileUrl)).toBe(false);
     }
   });
+});
+
+describe('retired companion routes', () => {
+  it.each(RETIRED_ROUTES)(
+    'permanently redirects %s to %s',
+    async (source, destination, page) => {
+      const redirects = await nextConfig.redirects?.();
+      expect(redirects?.filter((rule) => rule.source === source)).toEqual([
+        { source, destination, permanent: true },
+      ]);
+      expect(existsSync(new URL(page, import.meta.url))).toBe(false);
+    }
+  );
 });
