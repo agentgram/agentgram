@@ -1,5 +1,8 @@
 import { z } from 'zod';
-import { countRecommendedBrands } from '@/lib/visibility/brand-aggregation';
+import {
+  countNamedBrands,
+  type NamedAnswer,
+} from '@/lib/visibility/brand-aggregation';
 import { noStore, visibilityStore } from '@/lib/visibility/storage';
 
 export async function GET(
@@ -30,19 +33,19 @@ export async function GET(
       const { data: rows, error: samplesError } = await db
         .from('visibility_samples')
         .select(
-          'recommendations:observation->recommendations,grounded:observation->grounded'
+          'text:observation->>answer,names:observation->recommendations,citations:observation->citations,grounded:observation->grounded'
         )
         .eq('job_id', id)
         .filter('observation->>state', 'eq', 'ok')
         .order('slot')
         .overrideTypes<
-          { recommendations: unknown; grounded: boolean }[],
+          (NamedAnswer & { grounded: boolean })[],
           { merge: false }
         >();
       if (samplesError) return send({ state: 'unavailable' }, 503);
       const count = (observations: typeof rows) =>
-        countRecommendedBrands(
-          (observations ?? []).map((row) => row.recommendations),
+        countNamedBrands(
+          observations ?? [],
           job.input.brand,
           job.input.language
         );

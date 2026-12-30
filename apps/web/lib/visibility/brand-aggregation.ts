@@ -24,7 +24,11 @@ const brandAliases = [
     ko: '네이버페이',
     en: 'Naver Pay',
   },
-  { keys: ['토스', 'Toss'], ko: '토스', en: 'Toss' },
+  {
+    keys: ['토스', 'Toss', '토스쇼핑', '토스페이', 'Toss Pay'],
+    ko: '토스',
+    en: 'Toss',
+  },
   { keys: ['Fetch', 'Fetch Rewards'], ko: 'Fetch', en: 'Fetch' },
   { keys: ['Honey', 'PayPal Honey'], ko: 'PayPal Honey', en: 'PayPal Honey' },
   {
@@ -64,30 +68,74 @@ function identity(raw: string, locale: Locale) {
   return {
     key: match ? keyOf(match.en) : key,
     label: match ? (locale === 'ko' ? match.ko : match.en) : name,
+    forms: match ? match.keys : [name],
   };
 }
 
-export function countRecommendedBrands(
-  responses: readonly unknown[],
+export type NamedAnswer = {
+  text: string;
+  citations?: { start: number; end: number }[] | null;
+  // Names from the model's closing list, which readers do not see.
+  names: unknown;
+};
+
+const fold = (value: string) => value.normalize('NFKC').toLowerCase();
+
+/** What a reader sees as prose. An address or a citation link is not a mention. */
+function body({ text, citations }: NamedAnswer) {
+  // Offsets count Unicode code points.
+  const characters = [...text];
+  for (const { start, end } of [...(citations ?? [])].sort(
+    (a, b) => b.start - a.start
+  ))
+    if (characters.slice(start, end).join('').includes(']('))
+      characters.splice(start, end - start);
+  return fold(characters.join('').replace(/https?:\/\/[^\s)\]]+/gu, ' '));
+}
+
+function appears(form: string, text: string) {
+  const name = fold(form).trim();
+  if (!name) return false;
+  const pattern = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  // Korean particles follow a name directly, so only its start is bounded.
+  return (
+    /[가-힣]/.test(name)
+      ? new RegExp(`(?<![가-힣a-z0-9])${pattern}`, 'u')
+      : new RegExp(`(?<![a-z0-9])${pattern}(?![a-z0-9])`, 'u')
+  ).test(text);
+}
+
+/** Counts answers whose visible text names a brand. The closing lists only suggest names. */
+export function countNamedBrands(
+  answers: readonly NamedAnswer[],
   subject: string,
   locale: Locale
 ) {
   const subjectKey = identity(subject, locale).key;
-  const counts = new Map<string, { name: string; count: number }>();
-  for (const response of responses) {
-    if (!Array.isArray(response)) continue;
-    const seen = new Set<string>();
-    for (const item of response) {
+  const candidates = new Map<string, { name: string; forms: Set<string> }>();
+  for (const { names } of answers) {
+    if (!Array.isArray(names)) continue;
+    for (const item of names) {
       if (typeof item !== 'string') continue;
-      const { key, label } = identity(item, locale);
-      if (!key || key === subjectKey || seen.has(key)) continue;
-      seen.add(key);
-      const existing = counts.get(key);
-      if (existing) existing.count++;
-      else counts.set(key, { name: label, count: 1 });
+      const { key, label, forms } = identity(item, locale);
+      if (!key || key === subjectKey) continue;
+      const candidate = candidates.get(key) ?? {
+        name: label,
+        forms: new Set(),
+      };
+      forms.forEach((form) => candidate.forms.add(form));
+      candidates.set(key, candidate);
     }
   }
-  return [...counts.values()]
+  const texts = answers.map(body);
+  return [...candidates.values()]
+    .map(({ name, forms }) => ({
+      name,
+      count: texts.filter((text) =>
+        [...forms].some((form) => appears(form, text))
+      ).length,
+    }))
+    .filter(({ count }) => count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, locale))
     .slice(0, 12);
 }
