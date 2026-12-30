@@ -1,7 +1,13 @@
 const en = {
+  nativeName: 'English',
+  marketQuestion: 'Answer for buyers in {market}. {topic}',
+  categoryQuestion:
+    'Which services for {topic} would you recommend to buyers in {market}?',
+  comparisonQuestion:
+    'Which services should buyers in {market} shortlist and compare for this need: "{topic}"?',
   title: 'Does AI recommend your software in Korea and the US?',
   description:
-    'Test two buyer questions five times per model. See how often your brand appears, which competitors come up, and which sources the model cites.',
+    'Test two buyer questions five times per model. See how often your brand appears, which competitors come up, and which links the models provide.',
   pricingTitle: 'Weekly AI visibility reports',
   pricingDescription:
     'Track the same questions each week and see what changes in brand mentions, competitors and sources.',
@@ -86,9 +92,15 @@ type Messages = Record<keyof typeof en, string>;
 export const messages = {
   en,
   ko: {
+    nativeName: '한국어',
+    marketQuestion: '{market} 고객 기준으로 답하세요. {topic}',
+    categoryQuestion:
+      '{market} 고객에게 추천할 만한 {topic} 서비스는 무엇인가요?',
+    comparisonQuestion:
+      '{market} 고객이 다음 요구에 맞는 서비스를 비교할 때 어떤 선택지를 추천하나요? "{topic}"',
     title: '한국과 미국에서 AI가 우리 서비스를 추천할까요?',
     description:
-      '구매 질문 두 개를 모델별로 다섯 번씩 묻습니다. 우리 브랜드가 얼마나 자주 언급되는지, 어떤 경쟁사가 함께 나오고 어떤 출처가 인용되는지 확인하세요.',
+      '구매 질문 두 개를 모델별로 다섯 번씩 묻습니다. 우리 브랜드가 얼마나 자주 언급되는지, 어떤 경쟁사가 함께 나오고 어떤 링크를 제시하는지 확인하세요.',
     pricingTitle: 'AI 검색 노출 주간 리포트',
     pricingDescription:
       '매주 같은 질문으로 측정해 브랜드 언급, 경쟁사, 인용 출처의 변화를 확인하세요.',
@@ -172,10 +184,9 @@ export const messages = {
 
 export type Locale = keyof typeof messages;
 export const locales = Object.keys(messages) as [Locale, ...Locale[]];
-export const languageNames: Record<Locale, string> = {
-  ko: '한국어',
-  en: 'English',
-};
+export const languageNames = Object.fromEntries(
+  locales.map((locale) => [locale, messages[locale].nativeName])
+) as Record<Locale, string>;
 export const defaultLocale: Locale = 'ko';
 export const isLocale = (value: string): value is Locale =>
   Object.hasOwn(messages, value);
