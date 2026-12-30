@@ -2,6 +2,7 @@ import 'server-only';
 import { getSupabaseServiceClient } from '@agentgram/db';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Diagnostic } from './input';
+import type { Locale } from './messages';
 import type { Result } from './result';
 
 type Job = {
@@ -10,6 +11,7 @@ type Job = {
   created_at: string;
   result: Omit<Result, 'input'> | null;
   input: Diagnostic;
+  measurement_version: string;
 };
 type Inquiry = {
   id: string;
@@ -22,6 +24,29 @@ type Inquiry = {
   message: string | null;
   language: string;
   consent_version: string;
+};
+type Customer = {
+  id: string;
+  link_hash: string;
+  brand: string;
+  site: string;
+  is_sample: boolean;
+  closed_at: string | null;
+};
+type Panel = {
+  id: string;
+  customer_id: string;
+  country: Diagnostic['country'];
+  language: Diagnostic['language'];
+  version: number;
+  questions: string[];
+};
+type Run = {
+  id: string;
+  panel_id: string;
+  week: string;
+  work_done: Partial<Record<Locale, string>> | null;
+  next_action: Partial<Record<Locale, string>> | null;
 };
 type Table<T> = { Row: T; Insert: T; Update: Partial<T>; Relationships: [] };
 type Enqueue =
@@ -45,6 +70,14 @@ type Schema = {
       }>;
       visibility_heartbeat: Table<{ seen_at: string }>;
       visibility_inquiries: Table<Inquiry>;
+      visibility_customers: Table<Customer>;
+      visibility_panels: Table<Panel>;
+      visibility_weekly_runs: Table<Run>;
+      visibility_weekly_jobs: Table<{
+        run_id: string;
+        question: number;
+        job_id: string;
+      }>;
     };
     Functions: {
       visibility_enqueue: {

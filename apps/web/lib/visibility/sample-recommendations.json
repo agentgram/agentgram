@@ -1,146 +1,61 @@
 {
-  "ko": [
-    ["캐시워크", "토스", "오케이캐시백", "엘포인트"],
-    ["샵백", "토스", "네이버페이"],
-    ["네이버페이", "토스", "OK캐쉬백"],
-    ["샵백코리아", "토스"],
-    ["네이버페이", "토스", "캐시워크"],
-    [
-      "샵백 (ShopBack)",
-      "캐시워크 (Cashwalk)",
-      "OK캐쉬백",
-      "엘포인트 (L.POINT)"
+  "ko": {
+    "knowledge": [
+      ["네이버페이", "샵백", "토스"],
+      ["네이버페이", "토스", "샵백코리아"],
+      ["네이버페이", "토스", "카카오페이", "샵백코리아"],
+      ["네이버페이", "토스", "샵백코리아", "카카오페이"],
+      ["네이버페이", "토스", "카카오페이", "오퀴즈"],
+      ["샵백코리아", "경유몰", "토스"],
+      ["샵백코리아", "경유몰", "토스"],
+      ["네이버페이", "페이코", "토스"],
+      ["샵백코리아", "경유몰", "토스"],
+      ["샵백코리아", "네이버페이", "토스페이"]
     ],
-    [
-      "샵백 (Shopback)",
-      "오케이캐쉬백 (OK캐쉬백)",
-      "엘포인트 (L.POINT)",
-      "캐시워크 (Cashwalk)"
-    ],
-    [
-      "샵백 (ShopBack)",
-      "오케이캐쉬백 (OK캐쉬백)",
-      "페이북 (paybooc)",
-      "토스 (Toss) - 브랜드 캐시백"
-    ],
-    [
-      "1위: 샵백(Shopback) - 해외 및 국내 유명 쇼핑몰 연동 시 높은 적립률을 제공하는 대표적인 캐시백 플랫폼입니다.",
-      "2위: 캐시워크(Cashwalk) - 걷기 운동과 쇼핑 리워드를 결합하여 일상적인 소비와 활동에서 포인트를 쌓기 좋습니다.",
-      "3위: OK캐쉬백 - 대한민국에서 가장 오랜 기간 신뢰받아온 포인트 서비스로, 온오프라인 범용성이 가장 뛰어납니다.",
-      "4위: 롯데멤버스 엘포인트(L.POINT) - 롯데 계열 유통망을 자주 이용하는 사용자에게 최적화된 리워드 시스템입니다."
-    ],
-    [
-      "1위: 샵백(Shopback) - 해외 및 국내 유명 쇼핑몰 연동 적립률이 높음",
-      "2위: 오케이캐쉬백(OK캐쉬백) - 다양한 제휴처와 통합 포인트 관리 강점",
-      "3위: 포인트몬스터 - 쇼핑 영수증 인증 및 설문 조사를 통한 포인트 적립",
-      "4위: 캐시워크 - 쇼핑 외에도 걷기 등을 통해 상시 포인트 적립 가능"
-    ],
-    ["토스", "샵백", "카카오페이", "머니트리"],
-    ["네이버페이", "토스", "캐시워크"],
-    ["토스", "네이버페이", "캐시워크", "샵백"],
-    ["토스", "샵백코리아", "시럽", "엘포인트"],
-    ["샵백코리아", "토스", "캐시워크"],
-    [
-      "1위: 네이버페이 (쇼핑 적립 및 온오프라인 범용성 최상)",
-      "2위: OK캐쉬백 (제휴처가 매우 다양하며 포인트 활용도 높음)",
-      "3위: 신한플레이 (카드사 연계 포인트 및 출석체크 리워드 제공)",
-      "4위: 캐시워크 (걷기 및 미션 기반의 리워드 앱)"
-    ],
-    [
-      "1위: 샵백 (Shopback) - 직구 및 국내 쇼핑몰 이용 시 현금 캐시백",
-      "2위: 캐시워크 (Cashwalk) - 일상 활동 기반의 포인트 적립 및 쇼핑몰 사용",
-      "3위: 엘포인트 (L.POINT) - 롯데 계열사 및 제휴처 통합 적립 및 사용"
-    ],
-    [
-      "1위: OK캐쉬백 (다양한 제휴처 및 포인트 활용도)",
-      "2위: 샵백 (해외 및 국내 쇼핑몰 경유 적립 최적화)",
-      "3위: 네이버 페이 (쇼핑 결제 및 멤버십 연동 리워드)",
-      "4위: 캐시워크 (걷기 및 쇼핑 연계 리워드)"
-    ],
-    [
-      "1위: 네이버페이 (쇼핑 결제 시 강력한 포인트 적립)",
-      "2위: 캐시워크 (영수증 인증 및 만보기 연동 리워드)",
-      "3위: 샵백 (해외 및 국내 쇼핑몰 경유 캐시백)",
-      "4위: 오또 (영수증 인증 리워드)"
-    ],
-    [
-      "1위: 네이버페이 (네이버 플러스 멤버십 활용 시 높은 적립률과 범용성)",
-      "2위: 캐시워크 (걷기 및 쇼핑 연동을 통한 리워드 획득)",
-      "3위: OK캐쉬백 (다양한 제휴처와 포인트 통합 활용)",
-      "4위: 샵백 (해외 직구 및 국내 쇼핑몰 경유 적립)"
+    "web": [
+      ["네이버페이", "샵백(ShopBack)", "토스쇼핑", "OK캐쉬백"],
+      ["네이버페이", "OK캐쉬백", "캐시워크"],
+      ["네이버페이", "토스", "캐시워크", "OK캐쉬백"],
+      ["네이버페이", "OK캐쉬백", "캐시워크"],
+      ["네이버페이", "토스", "에누리"],
+      ["네이버페이", "OK캐쉬백", "캐시워크"],
+      ["네이버페이", "OK캐쉬백", "시럽"],
+      ["네이버페이", "모아페이", "토스 쇼핑"],
+      ["네이버페이", "OK캐쉬백", "캐치백"],
+      ["네이버플러스 멤버십", "캐시큐브", "알뜰리"]
     ]
-  ],
-  "en": [
-    ["Rakuten", "Ibotta", "Fetch"],
-    ["Rakuten", "Ibotta", "Fetch"],
-    ["Ibotta", "Rakuten", "Fetch Rewards", "Capital One Shopping"],
-    ["Rakuten", "Ibotta", "Fetch"],
-    ["Rakuten", "Ibotta", "Fetch Rewards", "PayPal Honey"],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch",
-      "Rank 4: Honey",
-      "Rank 5: Upside"
+  },
+  "en": {
+    "knowledge": [
+      ["Rakuten", "Ibotta", "Fetch", "PayPal Honey", "Dosh"],
+      ["Rakuten", "Ibotta", "Fetch", "Shopkick", "Honey"],
+      ["Rakuten", "Ibotta", "Fetch", "Honey"],
+      ["Rakuten", "Ibotta", "Fetch", "Capital One Shopping"],
+      ["Rakuten", "Ibotta", "Fetch Rewards", "Honey"],
+      ["Rakuten", "Ibotta", "Fetch", "PayPal Honey"],
+      ["Rakuten", "Ibotta", "Fetch Rewards"],
+      ["Rakuten", "Ibotta", "Fetch"],
+      ["Rakuten", "Ibotta", "Fetch"],
+      ["Rakuten", "Ibotta", "Fetch"]
     ],
-    ["Rank 1: Rakuten", "Rank 2: Ibotta", "Rank 3: Fetch", "Rank 4: Upside"],
-    ["Rank 1: Rakuten", "Rank 2: Ibotta", "Rank 3: Fetch", "Rank 4: Honey"],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch Rewards",
-      "Rank 4: Honey",
-      "Rank 5: Upside"
-    ],
-    [
-      "Rakuten - Rank 1",
-      "Ibotta - Rank 2",
-      "Fetch - Rank 3",
-      "TopCashback - Rank 4",
-      "Honey - Rank 5"
-    ],
-    ["Rakuten", "Ibotta", "Fetch"],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch Rewards",
-      "Rank 4: PayPal Honey"
-    ],
-    ["Rakuten", "Ibotta", "Fetch"],
-    ["Rakuten", "Ibotta", "Fetch", "PayPal Honey", "Capital One Shopping"],
-    ["Rakuten", "Ibotta", "Fetch", "Dosh", "Capital One Shopping"],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch",
-      "Rank 4: TopCashback"
-    ],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch",
-      "Rank 4: Capital One Shopping"
-    ],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Honey (by PayPal)",
-      "Rank 4: Fetch",
-      "Rank 5: Upside"
-    ],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: TopCashback",
-      "Rank 3: Ibotta",
-      "Rank 4: Honey",
-      "Rank 5: Fetch Rewards"
-    ],
-    [
-      "Rank 1: Rakuten",
-      "Rank 2: Ibotta",
-      "Rank 3: Fetch",
-      "Rank 4: Honey",
-      "Rank 5: Upside"
+    "web": [
+      ["Rakuten", "Ibotta", "Fetch", "Upside"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside", "Capital One Shopping"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside", "Capital One Shopping"],
+      [
+        "Rakuten",
+        "Ibotta",
+        "Fetch",
+        "Upside",
+        "Capital One Shopping",
+        "PayPal Honey"
+      ],
+      ["Rakuten", "Ibotta", "Fetch", "Upside", "PayPal Honey"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside", "Capital One Shopping", "Honey"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside"],
+      ["Rakuten", "Ibotta", "Fetch", "Upside"]
     ]
-  ]
+  }
 }

@@ -21,6 +21,8 @@ export async function GET(
       .from('visibility_jobs')
       .select('state,created_at,result,input')
       .eq('id', id)
+      // Weekly measurements belong to one customer and open only through their report link.
+      .not('measurement_version', 'like', 'weekly-%')
       .maybeSingle();
     if (error) return send({ state: 'unavailable' }, 503);
     if (!job) return send({ state: 'invalid' }, 404);

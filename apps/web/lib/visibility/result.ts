@@ -11,6 +11,8 @@ export type Measurement = {
     text: string;
     rank: number | null;
     citations?: Citation[];
+    mentioned?: boolean;
+    recommended?: boolean;
   }[];
   questions: string[];
   models: string[];
