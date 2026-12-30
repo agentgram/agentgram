@@ -1,4 +1,4 @@
-import { countRecommendedBrands } from './brand-aggregation';
+import { countNamedBrands } from './brand-aggregation';
 import type { Locale } from './messages';
 import type { Measurement, ReportChannel, Result } from './result';
 import recommendations from './sample-recommendations.json';
@@ -17,8 +17,12 @@ function example(locale: Locale): Result {
     brands: [],
     channels: stored.channels.map((data) => ({
       ...data,
-      brands: countRecommendedBrands(
-        recommendations[locale][data.channel],
+      brands: countNamedBrands(
+        // Both files keep the measured order.
+        (data.answers ?? []).map((answer, index) => ({
+          ...answer,
+          names: recommendations[locale][data.channel][index],
+        })),
         stored.input.brand,
         locale
       ),
