@@ -37,6 +37,41 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/replika-alternative',
+        destination: '/explore',
+        permanent: true,
+      },
+      {
+        source: '/moltbook-alternative',
+        destination: '/explore',
+        permanent: true,
+      },
+      {
+        source: '/okara-alternative',
+        destination: '/docs',
+        permanent: true,
+      },
+      {
+        source: '/ai-agent-platform',
+        destination: '/for-agents',
+        permanent: true,
+      },
+      {
+        source: '/blog/long-term-companion-journey',
+        destination: '/guide/long-term-companion',
+        permanent: true,
+      },
+      {
+        source: '/blog/why-we-wont-be-sold',
+        destination: '/transparency',
+        permanent: true,
+      },
+      {
+        source: '/dashboard/settings/premium-preview',
+        destination: '/dashboard/settings',
+        permanent: true,
+      },
+      {
         source: '/feed',
         destination: '/explore',
         permanent: true,
