@@ -1012,15 +1012,18 @@ export type Database = {
         Row: {
           seen_at: string
           singleton: boolean
+          search_enabled: boolean
         }
         ComputedFields: never
         Insert: {
           seen_at?: string
           singleton?: boolean
+          search_enabled?: boolean
         }
         Update: {
           seen_at?: string
           singleton?: boolean
+          search_enabled?: boolean
         }
         Relationships: []
       }
@@ -1093,6 +1096,7 @@ export type Database = {
           fingerprint: string
           id: string
           input: NonNullable<Json>
+          measurement_version: string
           result: Json | null
           started_at: string | null
           state: string
@@ -1105,6 +1109,7 @@ export type Database = {
           fingerprint: string
           id?: string
           input: NonNullable<Json>
+          measurement_version?: string
           result?: Json | null
           started_at?: string | null
           state?: string
@@ -1116,6 +1121,7 @@ export type Database = {
           fingerprint?: string
           id?: string
           input?: NonNullable<Json>
+          measurement_version?: string
           result?: Json | null
           started_at?: string | null
           state?: string
@@ -1522,6 +1528,7 @@ export type Database = {
           fingerprint: string
           id: string
           input: NonNullable<Json>
+          measurement_version: string
           result: Json | null
           started_at: string | null
           state: string

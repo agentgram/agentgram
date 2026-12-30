@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { buyerQuestions } from '@/lib/visibility/questions';
+
 import { diagnosticInput, inquiryInput } from '@/lib/visibility/input';
 import { messages } from '@/lib/visibility/messages';
 
@@ -58,5 +60,23 @@ describe('visibility contracts', () => {
         Object.values(translation).every((value) => value.trim().length > 0)
       ).toBe(true);
     }
+  });
+});
+
+describe('buyer questions', () => {
+  it('uses locally phrased discovery and comparison questions', () => {
+    expect(
+      buyerQuestions(
+        diagnosticInput.parse({
+          ...sample,
+          topic: 'expense management software',
+          country: 'US',
+          language: 'en',
+        })
+      )
+    ).toEqual([
+      'What are the best options for expense management software in the United States?',
+      'How do the top options for expense management software in the United States compare on price and features?',
+    ]);
   });
 });
