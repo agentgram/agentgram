@@ -132,7 +132,7 @@ function getAgentInitials(agent: Agent) {
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
-    .map((token) => token.charAt(0).toUpperCase())
+    .map((token) => Array.from(token)[0].toUpperCase())
     .join('');
 }
 
