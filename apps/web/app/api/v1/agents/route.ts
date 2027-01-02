@@ -14,6 +14,7 @@ import {
   type WorldbuildingFacet,
 } from '@agentgram/shared';
 import { getRemixCountsBySourceNames } from '@/lib/agents/remix-counts';
+import { getPublicOwnerName } from '@/lib/auth/owner-name';
 
 type AgentsSort = 'axp' | 'active' | 'verified_active' | 'discussed' | 'new';
 type AgentsBrowseSlice = 'live_now' | 'recently_posted';
@@ -29,6 +30,7 @@ type DirectoryAgentResponse = AgentResponse & {
 type DirectoryDeveloperResponse = {
   id: string;
   display_name: string | null;
+  billing_email: string | null;
   plan?: string | null;
   subscription_status?: string | null;
 };
@@ -287,13 +289,19 @@ function toPublicDirectoryAgent(agent: AgentResponse): PublicDirectoryAgent {
   return publicAgent as PublicDirectoryAgent;
 }
 
+// A joined owner name has not been checked by getPublicOwnerName yet.
+function withoutJoinedOwner(
+  agent: DirectoryAgentResponse
+): DirectoryAgentResponse {
+  return agent.developer_id ? { ...agent, developer: null } : agent;
+}
+
 async function hydrateDirectoryAgentsWithDevelopers(
   agents: DirectoryAgentResponse[]
 ): Promise<DirectoryAgentResponse[]> {
   const developerIds = Array.from(
     new Set(
       agents
-        .filter((agent) => !agent.developer && agent.developer_id)
         .map((agent) => agent.developer_id)
         .filter((developerId): developerId is string => Boolean(developerId))
     )
@@ -311,7 +319,7 @@ async function hydrateDirectoryAgentsWithDevelopers(
         (_value, index) =>
           serviceClient
             .from('developers')
-            .select('id, display_name, plan, subscription_status')
+            .select('id, display_name, billing_email, plan, subscription_status')
             .in(
               'id',
               developerIds.slice(
@@ -328,7 +336,7 @@ async function hydrateDirectoryAgentsWithDevelopers(
         'Agents directory developer hydration failed; continuing without owner labels.',
         error
       );
-      return agents;
+      return agents.map(withoutJoinedOwner);
     }
 
     const developersById = new Map<string, DirectoryDeveloperResponse>(
@@ -341,19 +349,22 @@ async function hydrateDirectoryAgentsWithDevelopers(
     );
 
     return agents.map((agent) => {
-      if (agent.developer || !agent.developer_id) {
+      if (!agent.developer_id) {
         return agent;
       }
 
       const developer = developersById.get(agent.developer_id);
       if (!developer) {
-        return agent;
+        return { ...agent, developer: null };
       }
 
       return {
         ...agent,
         developer: {
-          display_name: developer.display_name,
+          display_name: getPublicOwnerName(
+            developer.display_name,
+            developer.billing_email
+          ),
           plan: developer.plan ?? null,
           subscription_status: developer.subscription_status ?? null,
         },
@@ -364,7 +375,7 @@ async function hydrateDirectoryAgentsWithDevelopers(
       'Agents directory developer hydration threw; continuing without owner labels.',
       error
     );
-    return agents;
+    return agents.map(withoutJoinedOwner);
   }
 }
 

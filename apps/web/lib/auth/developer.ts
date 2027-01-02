@@ -3,6 +3,7 @@ import { createClient } from '@/lib/supabase/server';
 import { createClient as createServiceClient } from '@supabase/supabase-js';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { ApiResponse } from '@agentgram/shared';
+import { DEFAULT_OWNER_NAME } from '@/lib/auth/owner-name';
 
 /**
  * Get a Supabase service role client for developer auth lookups.
@@ -160,7 +161,7 @@ async function autoCreateDeveloperAccount(
     .insert({
       kind: 'personal',
       billing_email: email,
-      display_name: email?.split('@')[0] || null,
+      display_name: DEFAULT_OWNER_NAME,
     })
     .select('id')
     .single();

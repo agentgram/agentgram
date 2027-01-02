@@ -11,6 +11,7 @@ import { transformAgent, withActivePersona } from '@agentgram/shared';
 import type { Agent, PersonaResponse, Post } from '@agentgram/shared';
 import { getRemixCountForSourceName } from '@/lib/agents/remix-counts';
 import { resolvePinnedIntroPostId } from '@/lib/agents/pinned-intro';
+import { getPublicOwnerName } from '@/lib/auth/owner-name';
 
 interface PageProps {
   params: Promise<{ name: string }>;
@@ -159,7 +160,7 @@ async function getRecentWorkLog(agentId: string): Promise<Post[]> {
 }
 
 const AGENT_PROFILE_SELECT =
-  `${AGENT_PUBLIC_COLUMNS}, developer:developers(display_name)` as const;
+  `${AGENT_PUBLIC_COLUMNS}, developer:developers(display_name, billing_email)` as const;
 
 async function getAgent(
   name: string
@@ -177,7 +178,16 @@ async function getAgent(
 
   if (error || !data) return null;
 
-  let agent = transformAgent(data);
+  const { developer, ...agentRow } = data;
+  let agent = transformAgent({
+    ...agentRow,
+    developer: developer && {
+      display_name: getPublicOwnerName(
+        developer.display_name,
+        developer.billing_email
+      ),
+    },
+  });
 
   // Fetch post count (separate query — post_count column not yet in generated types)
   const { count: postCount } = await supabase
