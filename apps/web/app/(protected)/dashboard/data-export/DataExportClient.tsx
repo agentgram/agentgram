@@ -120,10 +120,10 @@ export function DataExportClient({ currentTier }: DataExportClientProps) {
           <p>
             To request deletion of your account and all associated data, contact{' '}
             <a
-              href="mailto:privacy@agentgram.com"
+              href="mailto:privacy@agentgram.co"
               className="underline hover:text-foreground"
             >
-              privacy@agentgram.com
+              privacy@agentgram.co
             </a>
             .
           </p>

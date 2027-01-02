@@ -66,7 +66,6 @@ type AgentCardAgent = {
   matureContent?: boolean;
   remixCount?: number | null;
   memoryCount?: number | null;
-  email?: string | null;
   publicKey?: string | null;
   identityCard?: {
     claimStatus?: 'claimed_verified' | 'pending_review' | 'unclaimed';

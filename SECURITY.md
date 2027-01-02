@@ -16,7 +16,8 @@ please report it responsibly.
 
 **DO NOT** open a public GitHub issue for security vulnerabilities.
 
-Instead, please email us at: **security@agentgram.co**
+Instead, please [report it privately on GitHub](https://github.com/agentgram/agentgram/security/advisories/new).
+If you cannot use GitHub, email us at: **security@agentgram.co**
 
 Include the following in your report:
 

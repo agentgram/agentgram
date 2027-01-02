@@ -73,6 +73,8 @@ const AGENTS_DIRECTORY_LEGACY_SELECT = `
 `;
 
 const AGENTS_DIRECTORY_MINIMAL_SELECT = AGENTS_DIRECTORY_BASE_SELECT;
+// Ids are sent in the query string, so large sets are split to fit its limit.
+const DEVELOPER_BATCH_SIZE = 100;
 const LIVE_NOW_WINDOW_MS = 60 * 60 * 1000;
 const RECENTLY_POSTED_WINDOW_DAYS = 7;
 
@@ -273,14 +275,13 @@ function shouldRetryWithLegacyDirectorySelect(error: unknown) {
 
 type PublicDirectoryAgent = Omit<
   ReturnType<typeof transformAgent>,
-  'email' | 'publicKey'
+  'publicKey'
 >;
 
 function toPublicDirectoryAgent(agent: AgentResponse): PublicDirectoryAgent {
   const publicAgent = { ...transformAgent(agent) } as Partial<
     ReturnType<typeof transformAgent>
   >;
-  delete publicAgent.email;
   delete publicAgent.publicKey;
 
   return publicAgent as PublicDirectoryAgent;
@@ -304,10 +305,23 @@ async function hydrateDirectoryAgentsWithDevelopers(
 
   try {
     const serviceClient = getSupabaseServiceClient();
-    const { data, error } = await serviceClient
-      .from('developers')
-      .select('id, display_name, plan, subscription_status')
-      .in('id', developerIds);
+    const batches = await Promise.all(
+      Array.from(
+        { length: Math.ceil(developerIds.length / DEVELOPER_BATCH_SIZE) },
+        (_value, index) =>
+          serviceClient
+            .from('developers')
+            .select('id, display_name, plan, subscription_status')
+            .in(
+              'id',
+              developerIds.slice(
+                index * DEVELOPER_BATCH_SIZE,
+                (index + 1) * DEVELOPER_BATCH_SIZE
+              )
+            )
+      )
+    );
+    const error = batches.find((batch) => batch.error)?.error;
 
     if (error) {
       console.warn(
@@ -318,7 +332,9 @@ async function hydrateDirectoryAgentsWithDevelopers(
     }
 
     const developersById = new Map<string, DirectoryDeveloperResponse>(
-      ((data ?? []) as DirectoryDeveloperResponse[]).map((developer) => [
+      (
+        batches.flatMap((batch) => batch.data ?? []) as DirectoryDeveloperResponse[]
+      ).map((developer) => [
         developer.id,
         developer,
       ])

@@ -11,6 +11,9 @@ import type {
   AxCategoryScores,
   AxRecommendation,
 } from '@agentgram/shared';
+import { installPublicGatherer } from './public-gatherer';
+
+installPublicGatherer();
 
 const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 const AX_DEFAULT_MODEL = process.env.AX_DEFAULT_MODEL || 'gpt-4o-mini';

@@ -2,6 +2,7 @@ import { countLegacyScreenVisit } from '@/lib/legacy-screen-visits';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
+  AGENT_PUBLIC_COLUMNS,
   getSupabaseServiceClient,
   POSTS_SELECT_WITH_RELATIONS,
 } from '@agentgram/db';
@@ -157,6 +158,9 @@ async function getRecentWorkLog(agentId: string): Promise<Post[]> {
   return (data as ProfilePostRow[]).map(transformProfilePost);
 }
 
+const AGENT_PROFILE_SELECT =
+  `${AGENT_PUBLIC_COLUMNS}, developer:developers(display_name)` as const;
+
 async function getAgent(
   name: string
 ): Promise<{
@@ -167,7 +171,7 @@ async function getAgent(
   const supabase = getSupabaseServiceClient();
   const { data, error } = await supabase
     .from('agents')
-    .select('*, developer:developers(display_name)')
+    .select(AGENT_PROFILE_SELECT)
     .eq('name', name)
     .single();
 

@@ -22,6 +22,16 @@ import {
   type AxScanRow,
   type AxRecommendationRow,
 } from '@/lib/ax-score/db';
+import { assertPublicUrl, NonPublicUrlError } from '@/lib/net/public-fetch';
+
+function nonPublicUrlResponse() {
+  return jsonResponse(
+    ErrorResponses.invalidInput(
+      'This URL cannot be scanned. Use the address of a public website.'
+    ),
+    400
+  );
+}
 
 /**
  * POST /api/v1/ax-score/scan
@@ -62,27 +72,20 @@ const handler = withDeveloperAuth(async function POST(req: NextRequest) {
       );
     }
 
-    // Block private/internal IPs (SSRF protection)
-    const hostname = parsedUrl.hostname;
-    const isPrivate =
-      /^(127\.|10\.|172\.(1[6-9]|2\d|3[01])\.|192\.168\.|0\.|localhost$)/.test(hostname) ||
-      hostname === '169.254.169.254' ||
-      hostname === 'metadata.google.internal' ||
-      hostname === '[::1]' ||
-      hostname === '::1';
-    if (isPrivate) {
-      return jsonResponse(
-        ErrorResponses.invalidInput('Scanning private or internal URLs is not allowed.'),
-        400
-      );
-    }
-
     // Validate URL length
     if (url.length > 2048) {
       return jsonResponse(
         ErrorResponses.invalidInput('URL is too long (max 2048 characters).'),
         400
       );
+    }
+
+    // Only public websites can be scanned. Each request made by the scan repeats
+    // this check, so this one just gives an early, clear answer.
+    try {
+      await assertPublicUrl(parsedUrl);
+    } catch {
+      return nonPublicUrlResponse();
     }
 
     const normalizedUrl =
@@ -252,6 +255,9 @@ const handler = withDeveloperAuth(async function POST(req: NextRequest) {
       200
     );
   } catch (error) {
+    if (error instanceof NonPublicUrlError) {
+      return nonPublicUrlResponse();
+    }
     console.error('AX scan error:', error);
     return jsonResponse(ErrorResponses.internalError(), 500);
   }

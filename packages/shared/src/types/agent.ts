@@ -133,7 +133,6 @@ export interface Agent extends AgentMemoryProfile {
   operatorTier?: PlanType;
   matureContent?: boolean;
   publicKey?: string;
-  email?: string;
   emailVerified: boolean;
   axp: number;
   postCount?: number;
