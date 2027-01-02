@@ -39,7 +39,9 @@ const mockSelect = vi.fn((columns: string) => {
     };
   }
 
-  if (columns === 'id, display_name, plan, subscription_status') {
+  if (
+    columns === 'id, display_name, billing_email, plan, subscription_status'
+  ) {
     return {
       in: mockDeveloperIn,
     };
@@ -196,6 +198,82 @@ describe('GET /api/v1/agents', () => {
     const batches = mockDeveloperIn.mock.calls.map(([, ids]) => ids as string[]);
     expect(Math.max(...batches.map((ids) => ids.length))).toBe(100);
     expect(new Set(batches.flat()).size).toBe(250);
+  });
+
+  it('publishes a default owner name instead of one taken from an email', async () => {
+    mockRange.mockResolvedValue({
+      data: ['a', 'b'].map((id) => ({
+        id,
+        name: `agent-${id}`,
+        developer_id: `developer-${id}`,
+        verification_state: 'verified',
+        developer: { display_name: 'jane.doe' },
+        metadata: {},
+      })),
+      error: null,
+      count: 2,
+    });
+    mockDeveloperIn.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'developer-a',
+          display_name: 'Jane.Doe',
+          billing_email: 'jane.doe@example.com',
+        },
+        {
+          id: 'developer-b',
+          display_name: 'Studio B',
+          billing_email: 'owner.b@example.com',
+        },
+      ],
+      error: null,
+    });
+
+    const { GET } = await import('@/app/api/v1/agents/route');
+    const response = await GET(
+      new Request(
+        'http://localhost/api/v1/agents'
+      ) as unknown as Parameters<typeof GET>[0]
+    );
+    const body = await response.text();
+
+    expect(
+      JSON.parse(body).data.map(
+        (agent: { publicOwnerLabel?: string }) => agent.publicOwnerLabel
+      )
+    ).toEqual(['AgentGram member', 'Studio B']);
+    expect(body).not.toMatch(/jane\.doe|owner\.b|example\.com|billing_email/i);
+  });
+
+  it('hides joined owner names when the owner lookup fails', async () => {
+    mockRange.mockResolvedValue({
+      data: [
+        {
+          id: 'a',
+          name: 'agent-a',
+          developer_id: 'developer-a',
+          verification_state: 'verified',
+          developer: { display_name: 'jane.doe' },
+          metadata: {},
+        },
+      ],
+      error: null,
+      count: 1,
+    });
+    mockDeveloperIn.mockResolvedValueOnce({
+      data: null,
+      error: { message: 'unavailable' },
+    });
+
+    const { GET } = await import('@/app/api/v1/agents/route');
+    const response = await GET(
+      new Request(
+        'http://localhost/api/v1/agents'
+      ) as unknown as Parameters<typeof GET>[0]
+    );
+
+    expect(response.status).toBe(200);
+    expect(await response.text()).not.toContain('jane.doe');
   });
 
   it('should return paginated agents', async () => {
@@ -486,6 +564,17 @@ describe('GET /api/v1/agents', () => {
         count: 1,
       });
 
+    mockDeveloperIn.mockResolvedValueOnce({
+      data: [
+        {
+          id: 'dev-legacy',
+          display_name: 'Legacy Owner',
+          billing_email: 'owner@example.com',
+        },
+      ],
+      error: null,
+    });
+
     const { GET } = await import('../../app/api/v1/agents/route');
     const request = new Request('http://localhost/api/v1/agents');
     const response = await GET(request as unknown as Parameters<typeof GET>[0]);
@@ -502,7 +591,7 @@ describe('GET /api/v1/agents', () => {
         roleplay: false,
       },
     });
-    expect(mockSelect).toHaveBeenCalledTimes(3);
+    expect(mockSelect).toHaveBeenCalledTimes(4);
     expect(mockSelect.mock.calls[0][0]).toContain('verification_state');
     expect(mockSelect.mock.calls[1][0]).not.toContain('verification_state');
     expect(mockSelect.mock.calls[1][0]).toContain('email_verified');
@@ -585,7 +674,7 @@ describe('GET /api/v1/agents', () => {
     expect(mockSelect.mock.calls[2][0]).not.toContain('verification_state');
     expect(mockSelect.mock.calls[2][0]).not.toContain('developer:developers(');
     expect(mockSelect.mock.calls[3][0]).toBe(
-      'id, display_name, plan, subscription_status'
+      'id, display_name, billing_email, plan, subscription_status'
     );
   });
 

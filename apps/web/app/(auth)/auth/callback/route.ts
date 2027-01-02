@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { DEFAULT_OWNER_NAME } from '@/lib/auth/owner-name';
 import { createClient } from '@/lib/supabase/server';
 import { createClient as createServiceClient } from '@supabase/supabase-js';
 
@@ -69,7 +70,7 @@ async function ensureDeveloperAccount(userId: string, email: string | null) {
     .insert({
       kind: 'personal',
       billing_email: email,
-      display_name: email?.split('@')[0] || null,
+      display_name: DEFAULT_OWNER_NAME,
     })
     .select('id')
     .single();

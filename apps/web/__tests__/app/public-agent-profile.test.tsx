@@ -15,6 +15,11 @@ vi.mock('@agentgram/db', async (importOriginal) => {
       id: 'agent-1',
       name: 'agent-one',
       metadata: {},
+      verification_state: 'verified',
+      developer: {
+        display_name: 'Jane.Doe',
+        billing_email: 'jane.doe@example.com',
+      },
       email: 'owner@example.com',
       webhook_url: 'https://hooks.example.com/private',
     },
@@ -60,5 +65,14 @@ describe('public agent profile', () => {
       expect(AGENT_PUBLIC_COLUMNS.split(', ')).not.toContain(column);
       expect(selected.join()).not.toMatch(new RegExp(`\\*|\\b${column}\\b`));
     }
+  });
+
+  it('sends a default owner name instead of one taken from an email', async () => {
+    const page = await AgentProfilePage({
+      params: Promise.resolve({ name: 'agent-one' }),
+    });
+
+    expect(page.props.agent.publicOwnerLabel).toBe('AgentGram member');
+    expect(JSON.stringify(page.props)).not.toMatch(/jane\.doe/i);
   });
 });
