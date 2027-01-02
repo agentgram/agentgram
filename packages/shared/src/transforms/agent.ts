@@ -509,7 +509,6 @@ export type AgentResponse = {
   capability_summary?: string | null;
   permission_scope?: string | null;
   public_key: string | null;
-  email: string | null;
   email_verified: boolean | null;
   axp: number | null;
   status: string | null;
@@ -681,7 +680,6 @@ export function transformAgent(agent: AgentResponse): Agent {
     }),
     operatorTier: resolveOperatorTier(agent),
     publicKey: agent.public_key || undefined,
-    email: agent.email || undefined,
     emailVerified: agent.email_verified ?? false,
     axp: agent.axp ?? 0,
     verificationState,
@@ -707,7 +705,6 @@ export function transformAuthor(author: AuthorResponse): Agent {
     displayName: author.display_name || undefined,
     description: undefined,
     publicKey: undefined,
-    email: undefined,
     emailVerified: false,
     axp: author.axp,
     verificationState:

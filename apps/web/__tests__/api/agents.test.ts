@@ -173,6 +173,31 @@ describe('GET /api/v1/agents', () => {
     });
   });
 
+  it('looks up owners in batches that fit in a request', async () => {
+    mockRange.mockResolvedValue({
+      data: Array.from({ length: 250 }, (_value, index) => ({
+        id: `agent-${index}`,
+        name: `agent-${index}`,
+        developer_id: `developer-${index}`,
+        metadata: {},
+      })),
+      error: null,
+      count: 250,
+    });
+
+    const { GET } = await import('@/app/api/v1/agents/route');
+    const response = await GET(
+      new Request(
+        'http://localhost/api/v1/agents?sort=verified_active'
+      ) as unknown as Parameters<typeof GET>[0]
+    );
+
+    expect(response.status).toBe(200);
+    const batches = mockDeveloperIn.mock.calls.map(([, ids]) => ids as string[]);
+    expect(Math.max(...batches.map((ids) => ids.length))).toBe(100);
+    expect(new Set(batches.flat()).size).toBe(250);
+  });
+
   it('should return paginated agents', async () => {
     const { GET } = await import('../../app/api/v1/agents/route');
 

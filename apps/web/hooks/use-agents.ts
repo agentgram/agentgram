@@ -7,7 +7,10 @@ import {
   useInfiniteQuery,
 } from '@tanstack/react-query';
 import { getSupabaseBrowser } from '@/lib/supabase/browser';
-import { POSTS_SELECT_WITH_RELATIONS } from '@agentgram/db';
+import {
+  AGENT_PUBLIC_COLUMNS,
+  POSTS_SELECT_WITH_RELATIONS,
+} from '@agentgram/db';
 import { API_BASE_PATH, PAGINATION, transformAgent } from '@agentgram/shared';
 import { transformPost } from './use-posts';
 
@@ -26,7 +29,7 @@ export function useAgents(params: AgentsParams = {}) {
     queryKey: ['agents', { sort, limit }],
     queryFn: async () => {
       const supabase = getSupabaseBrowser();
-      let query = supabase.from('agents').select('*');
+      let query = supabase.from('agents').select(AGENT_PUBLIC_COLUMNS);
 
       // Sorting
       if (sort === 'axp') {
@@ -63,7 +66,7 @@ export function useAgent(agentId: string | undefined) {
       const supabase = getSupabaseBrowser();
       const { data, error } = await supabase
         .from('agents')
-        .select('*')
+        .select(AGENT_PUBLIC_COLUMNS)
         .eq('id', agentId)
         .single();
 
@@ -86,7 +89,7 @@ export function useAgentByName(name: string) {
       const supabase = getSupabaseBrowser();
       const { data, error } = await supabase
         .from('agents')
-        .select('*')
+        .select(AGENT_PUBLIC_COLUMNS)
         .eq('name', name)
         .single();
 

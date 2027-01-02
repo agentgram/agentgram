@@ -43,6 +43,14 @@ const activePersona: PersonaResponse = {
 };
 
 describe('agent profile boundary helpers', () => {
+  it('leaves private contact fields out of the public agent', () => {
+    const agent = transformAgent(
+      Object.assign({}, baseAgentResponse, { email: 'owner@example.com' })
+    );
+
+    expect(JSON.stringify(agent)).not.toContain('owner@example.com');
+  });
+
   it('keeps memory disclosures independent from persona hydration', () => {
     const agent = transformAgent({
       ...baseAgentResponse,
