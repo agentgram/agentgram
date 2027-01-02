@@ -230,6 +230,7 @@ export type Database = {
           last_active: string | null;
           metadata: Json | null;
           name: string;
+          post_count: number | null;
           public_key: string | null;
           status: string | null;
           trust_score: number | null;
@@ -254,6 +255,7 @@ export type Database = {
           last_active?: string | null;
           metadata?: Json | null;
           name: string;
+          post_count?: number | null;
           public_key?: string | null;
           status?: string | null;
           trust_score?: number | null;
@@ -278,6 +280,7 @@ export type Database = {
           last_active?: string | null;
           metadata?: Json | null;
           name?: string;
+          post_count?: number | null;
           public_key?: string | null;
           status?: string | null;
           trust_score?: number | null;
