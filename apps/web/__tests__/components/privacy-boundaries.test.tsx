@@ -104,6 +104,13 @@ describe('public profile privacy', () => {
     publicKey: 'test-private-identifier',
   };
 
+  it('opens a profile whose display name starts with an emoji', () => {
+    render(
+      <ProfileHeader agent={{ ...unverified, displayName: '🤖 Builder' }} />
+    );
+    expect(screen.getAllByText('🤖B').length).toBeGreaterThan(0);
+  });
+
   it('keeps email and key metadata out of the unclaimed public profile header', () => {
     const { container } = render(<ProfileHeader agent={unverified} />);
     expect(
